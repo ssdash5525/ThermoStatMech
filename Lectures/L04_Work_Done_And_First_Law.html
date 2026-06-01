@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>L04 – Work Done &amp; First Law of Thermodynamics</title>
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script>
+(function(){
+  function getPreferredTheme(){
+    try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  function updateToggleButtons(){
+    var isDark = document.documentElement.classList.contains('dark');
+    var label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    var icon = isDark ? '☀' : '🌙';
+    document.querySelectorAll('.theme-toggle').forEach(function(btn){
+      btn.textContent = icon;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
+  var theme = getPreferredTheme();
+  if (theme === 'dark') document.documentElement.classList.add('dark');
+  window.toggleTheme = function(){
+    var isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    updateToggleButtons();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateToggleButtons);
+  } else {
+    updateToggleButtons();
+  }
+})();
+</script>
+<link rel="stylesheet" href="../lectures.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html">← Index</a>
+  |
+  <a href="L03_Introduction_To_Thermodynamics.html">← L03</a>
+  |
+  <a href="L05_Isothermal_Process.html">L05 →</a>
+  |
+  <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+</nav>
+
+<h1>Lecture 4 – Work Done &amp; First Law of Thermodynamics</h1>
+<p><em>CSIR NET Physical Science — Thermodynamics, KTG &amp; Statistical Mechanics</em></p>
+
+<!-- ===================== SECTION 1 ===================== -->
+<h2>1. Recap: Heat Capacity Relations</h2>
+
+<div class="result">
+$$Q = C\,\Delta T, \quad C = nC_m$$
+$$C_p - C_V = nR \quad \Longrightarrow \quad C_{p,m} - C_{V,m} = R$$
+</div>
+<p>Where $C_p = nC_{p,m}$ and $C_V = nC_{V,m}$. Dividing by $n$ gives the molar form.</p>
+
+<!-- ===================== SECTION 2 ===================== -->
+<h2>2. Work Done in Thermodynamics</h2>
+
+<div class="note">
+<strong>Work done by a gas:</strong> Consider a gas in a cylinder with a movable piston of area $A$. When the gas expands by $dx$:
+$$dW = F\,dx = PA\,dx = P\,dV$$
+Integrating:
+$$W = \int P\,dV = \text{Area under the } P\text{-}V \text{ graph}$$
+</div>
+
+<p><em>[Diagram: $P$ vs $V$ graph. A curved path from $(V_1, P_1)$ to $(V_2, P_2)$. The area under the curve (shaded) represents the work done $W = \int P\,dV$. Analogy: just as the area under a $y$ vs $x$ graph is $A = \int y\,dx$.]</em></p>
+
+<h3>Special Case: Constant Pressure (Isobaric)</h3>
+<div class="result">
+$$W = P\int_{V_1}^{V_2} dV = P(V_2 - V_1)$$
+</div>
+
+<h3>Sign Convention</h3>
+<div class="note">
+<table>
+<tr><th>Process</th><th>Condition</th><th>Sign of $W$</th></tr>
+<tr><td>Expansion (work done <em>by</em> system)</td><td>$V_2 > V_1$</td><td>$W = (+)$ve</td></tr>
+<tr><td>Compression (work done <em>on</em> system)</td><td>$V_2 < V_1$</td><td>$W = (-)$ve</td></tr>
+<tr><td>Constant volume (isochoric)</td><td>$V = \text{const}$</td><td>$W = 0$</td></tr>
+</table>
+<p><strong>Note on sign conventions:</strong></p>
+<ul>
+<li><strong>Physics convention:</strong> $\Delta U = Q - W$ (work done <em>by</em> system is positive)</li>
+<li><strong>Chemistry convention:</strong> $\Delta U = Q + W$ (work done <em>on</em> system is positive)</li>
+</ul>
+<p>In these notes we use the <strong>physics convention</strong>: $\Delta U = Q - W$.</p>
+</div>
+
+<!-- ===================== SECTION 3 ===================== -->
+<h2>3. Zeroth Law of Thermodynamics</h2>
+
+<div class="note">
+<strong>Statement:</strong> If system A is in thermal equilibrium with system C, and system B is also in thermal equilibrium with system C, then A and B are in thermal equilibrium with each other.
+<br><br>
+<em>Implication:</em> This law introduces the concept of <strong>temperature</strong> as a state variable. Two systems in thermal equilibrium have the same temperature.
+</div>
+<p><em>[Diagram: Three boxes A, B, C. A ↔ C (thermal equilibrium), B ↔ C (thermal equilibrium) ⟹ A ↔ B (thermal equilibrium).]</em></p>
+
+<!-- ===================== SECTION 4 ===================== -->
+<h2>4. First Law of Thermodynamics (Conservation of Energy)</h2>
+
+<div class="result">
+$$\Delta U = Q - W \quad \Longrightarrow \quad Q = \Delta U + W$$
+$$dU = dQ - dW$$
+</div>
+
+<div class="note">
+<ul>
+<li>$Q$ = heat supplied <em>to</em> the system</li>
+<li>$W$ = work done <em>by</em> the system</li>
+<li>$\Delta U$ = change in internal energy (state function)</li>
+<li>For a <strong>cyclic process</strong>: $\Delta U = 0 \Rightarrow Q = W$</li>
+</ul>
+</div>
+
+<!-- ===================== SECTION 5 ===================== -->
+<h2>5. Reversible and Irreversible Processes</h2>
+
+<h3>Reversible Process</h3>
+<div class="note">
+A process that can be reversed at any point, and equilibrium is maintained throughout (quasi-static).
+<br><br>
+<em>Example:</em> Removing one grain of sand at a time from a piston: 1000 → 999 → 998 → 997 particles — each step is in equilibrium.
+</div>
+
+<h3>Irreversible Process</h3>
+<div class="note">
+A process that cannot be reversed. Equilibrium is <em>not</em> maintained throughout.
+<br><br>
+<em>Example:</em> Suddenly removing 500 grains of sand from a piston at once — the system is violently disturbed and cannot be simply reversed.
+</div>
+
+<div class="note">
+<strong>Quasi-Static Process:</strong> An infinitely slow process. At every instant the system is in equilibrium.
+<br><br>
+<strong>Key relationship:</strong>
+<ul>
+<li>All reversible processes are quasi-static.</li>
+<li>NOT all quasi-static processes are reversible (e.g., quasi-static process with friction).</li>
+</ul>
+</div>
+
+<!-- ===================== SECTION 6 ===================== -->
+<h2>6. Internal Energy $U$ (State Variable)</h2>
+
+<div class="note">
+$U$ is a state function: $U = f(V, T)$. Its total differential is:
+$$dU = \left(\frac{\partial U}{\partial V}\right)_T dV + \left(\frac{\partial U}{\partial T}\right)_V dT$$
+</div>
+
+<h3>Joule's Experiment: $(\partial U/\partial V)_T = 0$ for Ideal Gas</h3>
+
+<div class="derivation">
+<p><strong>Setup:</strong> Two containers inside a thermally insulated jacket. One container holds a gas at $P = 2$ atm; the other is a vacuum ($P = 0$). A stopcock connects them. A thermometer measures temperature of the outer water bath.</p>
+<p><strong>Observation:</strong> When the stopcock is opened, gas expands into the vacuum. The thermometer registers <em>no temperature change</em>: $dT = 0$.</p>
+<p><strong>Analysis:</strong>
+<ul>
+<li>Gas expands against vacuum: $dW = P_{\text{ext}}\,dV = 0$ (since $P_{\text{ext}} = 0$)</li>
+<li>System is insulated: $dQ = 0$</li>
+<li>First Law: $dU = dQ - dW = 0$</li>
+</ul>
+Now from the total differential:
+$$dU = \left(\frac{\partial U}{\partial V}\right)_T dV + \left(\frac{\partial U}{\partial T}\right)_V dT = 0$$
+Since $dT = 0$ (observed) and $dV \neq 0$:
+</p>
+</div>
+
+<div class="result">
+$$\boxed{\left(\frac{\partial U}{\partial V}\right)_T = 0}$$
+<p style="font-size:.9rem;margin:.3rem 0"><em>U is independent of volume for an ideal gas.</em></p>
+</div>
+
+<h3>Consequence: $(\partial U/\partial T)_V = C_V$</h3>
+
+<div class="derivation">
+<p>Since $(\partial U/\partial V)_T = 0$ for ideal gas:</p>
+$$dU = \left(\frac{\partial U}{\partial T}\right)_V dT$$
+<p>At constant volume, from First Law: $dU = dQ - dW = (dQ)_V$ (since $dW = 0$)</p>
+$$\Rightarrow\quad (dQ)_V = \left(\frac{\partial U}{\partial T}\right)_V dT = C_V\,dT$$
+$$\therefore\quad \left(\frac{\partial U}{\partial T}\right)_V = C_V$$
+</div>
+
+<div class="result">
+$$dU = C_V\,dT \quad \Longrightarrow \quad \Delta U = C_V\,\Delta T = nC_{V,m}\,\Delta T$$
+<p style="font-size:.9rem;margin:.3rem 0"><em>This holds for an ideal gas in <strong>any</strong> process (not just isochoric), since $U$ is a state function depending only on $T$.</em></p>
+</div>
+
+<!-- ===================== SECTION 7 ===================== -->
+<h2>7. Worked Problems</h2>
+
+<div class="problem">
+<strong>Q1:</strong> Consider the process shown on a PV curve from A to B (curve dips below then rises). During the process, the work done by the system is:<br>
+(a) continuously increasing &nbsp; (b) continuously decreasing &nbsp; (c) first inc. then dec. &nbsp; (d) first dec. then inc.
+</div>
+<div class="solution">
+$W = \int P\,dV = $ area under the PV curve. As we trace the path from A to B, the height $P$ first decreases then increases. Since $W$ is the running area (integral), the work done up to any point $V$ is the area swept so far. The rate of change is $dW/dV = P$, which first decreases (as P drops) then increases (as P rises). So $W$ is: first increasing slowly (small $P$), but the total integral continuously increases since $dV > 0$ always. The correct answer depends on shape, but typically: <strong>(a) continuously increasing</strong> (since we always add positive area as $V$ increases from $A$ to $B$).
+</div>
+
+<div class="problem">
+<strong>Q2:</strong> An ideal gas goes from state $i$ to state $f$ as shown on a $P$-$T$ diagram (linear path from $i$ to $f$, not through origin). The work done by the gas during this process is:<br>
+(i) $(+)$ve &nbsp; (ii) $(-)$ve &nbsp; (iii) 0 &nbsp; (iv) cannot be obtained from this information.
+</div>
+<div class="solution">
+From $PV = nRT$: $V = nRT/P$. Along the linear path (not through origin), both $P$ and $T$ change. Since the path is a straight line not through the origin, $P/T \neq \text{const}$, so $V$ is not constant. We need the actual $P(V)$ relationship to compute $W = \int P\,dV$, which cannot be determined from a PT diagram alone without knowing the functional form of the path.<br>
+<strong>Answer: (iv) Cannot be obtained from this information.</strong>
+<br><em>Note: If the line passed through the origin on a PT graph, then $P/T = \text{const} \Rightarrow V = \text{const} \Rightarrow W = 0$.</em>
+</div>
+
+<div class="problem">
+<strong>Q3:</strong> A thermodynamic system is taken through the cycle $a \to b \to c \to d \to a$.<br>
+PV diagram: rectangle with $a = (100\,\text{m}^3,\;100\,\text{Pa})$, $b = (300\,\text{m}^3,\;100\,\text{Pa})$, $c = (300\,\text{m}^3,\;200\,\text{Pa})$, $d = (100\,\text{m}^3,\;200\,\text{Pa})$.<br>
+(a) Calculate work done in each segment. (b) Find total heat rejected.
+</div>
+<div class="solution">
+<p><strong>(a) Work done in each segment:</strong></p>
+$$W_{ab} = P(V_2-V_1) = 100\times(300-100) = 100\times200 = +20{,}000\text{ J}$$
+$$W_{bc} = 0 \quad(\text{constant volume: }V = 300\text{ m}^3)$$
+$$W_{cd} = P(V_2-V_1) = 200\times(100-300) = 200\times(-200) = -40{,}000\text{ J}$$
+$$W_{da} = 0 \quad(\text{constant volume: }V = 100\text{ m}^3)$$
+$$W_{\text{net}} = 20{,}000 + 0 - 40{,}000 + 0 = -20{,}000\text{ J}$$
+
+<p><strong>(b) Total heat rejected (cyclic process):</strong></p>
+<p>For a cyclic process: $\Delta U = 0$, so $Q = W$:</p>
+$$Q_{\text{net}} = W_{\text{net}} = -20{,}000\text{ J}$$
+<p>The negative sign means the gas <em>rejects</em> (releases) $20{,}000\text{ J}$ of heat net over the cycle.</p>
+</div>
+
+<div class="problem">
+<strong>Q4:</strong> Figure shows two processes A and B connecting the same initial and final states on a PV diagram. Process A has a larger area under the curve than B. Let $Q_1$ and $Q_2$ be the heat given to the system in A and B respectively. Then:<br>
+(i) $Q_1 > Q_2$ &nbsp; (ii) $Q_1 = Q_2$ &nbsp; (iii) $Q_1 < Q_2$ &nbsp; (iv) $Q_1 \leq Q_2$
+</div>
+<div class="solution">
+<p>Since both processes connect the same initial and final states: $\Delta U_1 = \Delta U_2$ (state function).</p>
+$$\Delta U_1 = Q_1 - W_1 \quad\text{and}\quad \Delta U_2 = Q_2 - W_2$$
+$$\Rightarrow\quad Q_1 - W_1 = Q_2 - W_2 \quad\Rightarrow\quad W_1 - W_2 = Q_1 - Q_2$$
+<p>Since process A has larger area: $W_1 > W_2$ $\Rightarrow$ $Q_1 - Q_2 > 0$.</p>
+<strong>Answer: (i) $Q_1 > Q_2$</strong>
+</div>
+
+<div class="problem">
+<strong>Q5:</strong> Calculate the increase in internal energy of 1 kg of water at 100°C when it is converted into steam at the same temperature and at 1 atm (100 kPa). Density of water = 1000 kg/m³, density of steam = 0.6 kg/m³. Latent heat of vaporisation = $2.25\times10^6$ J/kg.
+</div>
+<div class="solution">
+$$Q = L\times m = 2.25\times10^6\times1 = 2.25\times10^6\text{ J}$$
+$$W = P(V_2-V_1) = P\left(\frac{m}{\rho_{\text{steam}}} - \frac{m}{\rho_{\text{water}}}\right) = 10^5\left(\frac{1}{0.6} - \frac{1}{1000}\right)$$
+$$= 10^5\times(1.667 - 0.001) = 10^5\times1.666 = 1.67\times10^5\text{ J}$$
+$$\Delta U = Q - W = 2.25\times10^6 - 1.67\times10^5 = 2.083\times10^6\text{ J}$$
+<strong>Answer: (a) $\approx 2.08\times10^6\text{ J}$</strong>
+</div>
+
+<div class="problem">
+<strong>Q6 (Ice melting):</strong> An iron rod is placed in water. When ice melts to water at 0°C and 1 atm, what is the work done?
+</div>
+<div class="solution">
+<p>Since $m_{\text{ice}} = m_{\text{water}}$ (conservation of mass) and $\rho_{\text{ice}} < \rho_{\text{water}}$:</p>
+$$V_1 = \frac{m_{\text{ice}}}{\rho_{\text{ice}}}, \quad V_2 = \frac{m_{\text{water}}}{\rho_{\text{water}}} = \frac{m_{\text{ice}}}{\rho_{\text{water}}}$$
+<p>Since $\rho_{\text{ice}} < \rho_{\text{water}}$: $V_1 > V_2$, so $W = P(V_2 - V_1) < 0$ (compression, volume decreases on melting).</p>
+<p><em>Note: Ice is less dense than water, so water occupies less volume than ice. The system does negative work (surroundings do work on system).</em></p>
+</div>
+
+<div class="problem">
+<strong>Q7 (Important):</strong> Pressure of a liquid is related to its number density as $P = a\rho + b\rho^2$, where $a$ and $b$ are constants. If initial volume is $V_0$, find the work done <em>on</em> the system when it is compressed so as to increase number density from $\rho_0$ to $2\rho_0$.
+</div>
+<div class="solution">
+<p>Since $\rho = N/V$: $V = N/\rho$ and $dV = -(N/\rho^2)\,d\rho$. Also $N = \rho_0 V_0$.</p>
+$$W = \int P\,dV = \int (a\rho + b\rho^2)\left(-\frac{N}{\rho^2}\right)d\rho = -N\int_{\rho_0}^{2\rho_0}\left(\frac{a}{\rho} + b\right)d\rho$$
+$$= -N\left[a\ln\rho + b\rho\right]_{\rho_0}^{2\rho_0} = -N\left(a\ln 2 + b\rho_0\right)$$
+$$= -\rho_0 V_0\left(a\ln 2 + b\rho_0\right)$$
+<strong>Answer: (d) $W = -\rho_0 V_0(a\ln 2 + b\rho_0)$</strong>
+<p><em>(Negative means work is done ON the system — compression.)</em></p>
+</div>
+
+<div class="problem">
+<strong>Q8 (Important):</strong> Calculate the work done by 1 mole of an ideal gas when temperature increases from $T_0$ to $2T_0$ through the process $PT^2 = C$ (constant).
+</div>
+<div class="solution">
+<p>From $PV = RT$ (1 mole): $P = RT/V$. From process: $P = C/T^2$, so $C/T^2 = RT/V \Rightarrow V = RT^3/C$.</p>
+$$dV = \frac{3RT^2}{C}\,dT$$
+$$W = \int P\,dV = \int \frac{C}{T^2}\cdot\frac{3RT^2}{C}\,dT = \int_{T_0}^{2T_0} 3R\,dT = 3R\cdot T_0$$
+<div class="result">$$W = 3RT_0$$</div>
+<strong>Answer: (c) $3RT_0$</strong>
+</div>
+
+<div class="problem">
+<strong>Q9:</strong> The pressure $P$ and volume $V$ of an ideal gas both increase in a process. Which statement is correct?<br>
+(a) Such a process is not possible. &nbsp; <strong>(b) The work done by system is $(+)$ve and temperature must increase.</strong> &nbsp; (c) Heat supplied = change in internal energy. &nbsp; (d) Final internal energy = initial internal energy.
+</div>
+<div class="solution">
+<p>Since both $P$ and $V$ increase: $PV = nRT$ increases, so $T$ increases → $\Delta U = C_V\Delta T > 0$. Work done $W = \int P\,dV > 0$ (expansion). Heat: $Q = \Delta U + W > 0$. The process is entirely possible.</p>
+<p>(a) Wrong — it is possible. (c) Wrong — $Q = \Delta U + W \neq \Delta U$ since $W \neq 0$. (d) Wrong — $T$ changes so $U$ changes.</p>
+<strong>Answer: (b)</strong>
+</div>
+
+</body>
+</html>

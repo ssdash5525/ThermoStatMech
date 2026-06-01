@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>L08 – Carnot Engine &amp; Second Law Proof</title>
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script>
+(function(){
+  function getPreferredTheme(){
+    try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  function updateToggleButtons(){
+    var isDark = document.documentElement.classList.contains('dark');
+    var label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    var icon = isDark ? '☀' : '🌙';
+    document.querySelectorAll('.theme-toggle').forEach(function(btn){
+      btn.textContent = icon;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
+  var theme = getPreferredTheme();
+  if (theme === 'dark') document.documentElement.classList.add('dark');
+  window.toggleTheme = function(){
+    var isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    updateToggleButtons();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateToggleButtons);
+  } else {
+    updateToggleButtons();
+  }
+})();
+</script>
+<link rel="stylesheet" href="../lectures.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html">← Index</a>
+  |
+  <a href="L07_Adiabatic_And_Polytropic_Process.html">← L07</a>
+  |
+  <a href="L09_Carnot_Engine_Problems.html">L09 →</a>
+  |
+  <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+</nav>
+
+<h1>Lecture 8 – Carnot Engine &amp; Proof of Second Law Consequences</h1>
+<p><em>CSIR NET Physical Science — Thermodynamics</em></p>
+
+<!-- ===================== SECTION 1 ===================== -->
+<h2>1. Proof: $\eta_{\text{rev}} > \eta_{\text{irr}}$ (Carnot's Theorem)</h2>
+
+<div class="note">
+<strong>Efficiency of a heat engine:</strong>
+$$\eta = \frac{W}{Q_{\text{abs}}} = \frac{Q_H - Q_C}{Q_H} = 1 - \frac{Q_C}{Q_H}$$
+where $Q_H$ = heat absorbed from hot source, $Q_C$ = heat rejected to cold sink, $W = Q_H - Q_C$.
+</div>
+
+<div class="derivation">
+<p><em>[Setup diagram: Source at $T_H$, Sink at $T_C$ ($T_H > T_C$). Engine (1) is irreversible: absorbs $Q_H$ from source, rejects $Q_C$ to sink, does work $W = Q_H - Q_C$. Engine (2) is the reversible engine running as a refrigerator: receives work $W$ from (1), takes $Q_C'$ from sink, delivers $Q_H' = W + Q_C'$ to source.]</em></p>
+
+<p><strong>Assume for contradiction:</strong> $\eta_{\text{irr}} \geq \eta_{\text{rev}}$</p>
+$$\frac{W}{Q_H} \geq \frac{W}{Q_H'} \implies Q_H' \geq Q_H \implies Q_H' - Q_H \geq 0 \quad\cdots(1)$$
+
+<p>Energy conservation for the refrigerator:</p>
+$$W + Q_C' = Q_H' \implies Q_C' = Q_H' - W = Q_H' - (Q_H - Q_C) = Q_H' - Q_H + Q_C$$
+$$Q_C' - Q_C = Q_H' - Q_H \geq 0 \quad[\text{from (1)}] \implies Q_C' \geq Q_C \quad\cdots(2)$$
+
+<p><strong>Net effect of combined system (1) + (2):</strong></p>
+<ul>
+  <li>Net work: $W - W = 0$ (engine's work fully drives the refrigerator)</li>
+  <li>Net heat given to source: $Q_H' - Q_H = Q_C' - Q_C > 0$</li>
+  <li>Net heat taken from sink: $Q_C' - Q_C > 0$</li>
+</ul>
+<p><em>[Diagram: Combined box between Source $T_H$ and Sink $T_C$. Net: $\uparrow (Q_H'-Q_H)$ to source, $\downarrow (Q_C'-Q_C)$ from sink, $W = 0$. This transfers heat from cold to hot with NO work input — a <strong>violation of Clausius statement</strong>!]</em></p>
+
+<p>Contradiction → our assumption was wrong:</p>
+</div>
+
+<div class="result">
+$$\boxed{\eta_{\text{rev}} > \eta_{\text{irr}}}$$
+<p style="font-size:.9rem;margin:.2rem 0">The reversible (Carnot) engine has greater efficiency than any irreversible engine working between the same reservoirs.</p>
+</div>
+
+<!-- ===================== SECTION 2 ===================== -->
+<h2>2. All Reversible Engines Have Equal Efficiency</h2>
+
+<div class="derivation">
+<p>Consider two reversible engines (1) and (2) between the same $T_H$ and $T_C$:</p>
+<ul>
+  <li>H.E. = Engine 1 (irreversible), Ref. = Engine 2 (reversible) → $\eta_2 > \eta_1$ [from Carnot's theorem]</li>
+  <li>H.E. = Engine 1 (reversible), Ref. = Engine 2 (irreversible) → $\eta_1 > \eta_2$ [same argument]</li>
+  <li>H.E. = Engine 1 (reversible), Ref. = Engine 2 (reversible) → $\eta_1 = \eta_2$ [the only non-contradictory case]</li>
+</ul>
+</div>
+
+<div class="result">
+All reversible heat engines operating between the same two temperatures have the <strong>same (Carnot) efficiency</strong>, independent of the working substance.
+</div>
+
+<!-- ===================== SECTION 3 ===================== -->
+<h2>3. The Carnot Engine (Reversible Cycle)</h2>
+
+<p>The Carnot engine is the ideal reversible engine consisting of four reversible steps on a PV diagram:</p>
+
+<p><em>[Diagram: PV graph with 4 points A, B, C, D connected by:
+- A→B: Reversible Isothermal Expansion at $T_1$ (gas absorbs $Q_1$ from hot source, expands along isotherm)
+- B→C: Reversible Adiabatic Expansion ($T_1 \to T_2$, no heat exchange)
+- C→D: Reversible Isothermal Compression at $T_2$ (gas rejects $Q_2$ to cold sink)
+- D→A: Reversible Adiabatic Compression ($T_2 \to T_1$, no heat exchange)
+Also shown: Source $T_1 \to Q_1 \to$ Heat Engine $\to W \to$, and $Q_2 \to$ Sink $T_2$. The area enclosed ABCDA = net work $W$ done.]</em></p>
+
+<div class="note">
+Since it is a cyclic process: $\Delta U = 0 \Rightarrow Q = W$ (net heat = net work)
+$$Q_1 = W + Q_2 \quad \Rightarrow \quad W = Q_1 - Q_2$$
+</div>
+
+<h3>Efficiency Formula</h3>
+<div class="result">
+$$\eta = \frac{W}{Q_{\text{abs}}} = \frac{|Q_1| - |Q_2|}{|Q_1|} = 1 - \frac{|Q_2|}{|Q_1|}$$
+</div>
+
+<h3>Calculation of $Q_1$ (A→B: Reversible Isothermal Expansion at $T_1$)</h3>
+<div class="derivation">
+$\Delta U = 0 \Rightarrow Q_1 = W_{AB} = \displaystyle\int_{V_A}^{V_B} P\,dV = nRT_1\ln\frac{V_B}{V_A}$
+$$Q_1 = nRT_1\ln\frac{V_B}{V_A}$$
+</div>
+
+<h3>Calculation of $Q_2$ (C→D: Reversible Isothermal Compression at $T_2$)</h3>
+<div class="derivation">
+$\Delta U = 0 \Rightarrow Q_2 = W_{CD} = nRT_2\ln\frac{V_D}{V_C}$
+<p>Note: $V_D < V_C$ (compression), so $\ln(V_D/V_C) < 0$ — heat is released.</p>
+$$|Q_2| = nRT_2\ln\frac{V_C}{V_D}$$
+$$\eta = 1 - \left|\frac{T_2\ln(V_D/V_C)}{T_1\ln(V_B/V_A)}\right|$$
+</div>
+
+<h3>Using Adiabatic Relations to Simplify</h3>
+<div class="derivation">
+<p><strong>B→C (Adiabatic Expansion):</strong> $TV^{\gamma-1} = \text{const}$</p>
+$$T_1(V_B)^{\gamma-1} = T_2(V_C)^{\gamma-1} \implies \frac{T_2}{T_1} = \left(\frac{V_B}{V_C}\right)^{\gamma-1} \quad\cdots(i)$$
+
+<p><strong>D→A (Adiabatic Compression):</strong> $TV^{\gamma-1} = \text{const}$</p>
+$$T_2(V_D)^{\gamma-1} = T_1(V_A)^{\gamma-1} \implies \frac{T_2}{T_1} = \left(\frac{V_A}{V_D}\right)^{\gamma-1} \quad\cdots(ii)$$
+
+<p>Equating (i) and (ii):</p>
+$$\left(\frac{V_B}{V_C}\right)^{\gamma-1} = \left(\frac{V_A}{V_D}\right)^{\gamma-1} \implies \frac{V_B}{V_C} = \frac{V_A}{V_D} \implies \frac{V_D}{V_C} = \frac{V_A}{V_B}$$
+
+<p>Therefore $\ln(V_D/V_C) = \ln(V_A/V_B) = -\ln(V_B/V_A)$, and the logarithms cancel:</p>
+$$\eta = 1 - \left|\frac{T_2\cdot(-\ln(V_B/V_A))}{T_1\cdot\ln(V_B/V_A)}\right| = 1 - \frac{T_2}{T_1}$$
+</div>
+
+<div class="result">
+$$\boxed{\eta_{\text{Carnot}} = 1 - \frac{T_2}{T_1}} \quad (0 < \eta < 1)$$
+<p style="font-size:.9rem;margin:.3rem 0">This is <strong>independent of the working substance</strong> — it depends only on the temperatures of the hot and cold reservoirs. $T_1 > T_2 > 0$ ensures $0 < \eta < 1$.</p>
+</div>
+
+<!-- ===================== SECTION 4 ===================== -->
+<h2>4. Worked Problems</h2>
+
+<div class="problem">
+<strong>Q1:</strong> A Carnot engine operates between temperatures 600 K and 400 K. The engine performs 1000 J of work per cycle. What is the heat extracted per cycle from the high-temperature reservoir?
+</div>
+<div class="solution">
+$$\eta = 1 - \frac{T_2}{T_1} = 1 - \frac{400}{600} = 1 - \frac{2}{3} = \frac{1}{3}$$
+$$\eta = \frac{W}{Q_{\text{abs}}} \implies Q_{\text{abs}} = \frac{W}{\eta} = \frac{1000}{1/3} = \boxed{3000\text{ J}}$$
+</div>
+
+<div class="problem">
+<strong>Q2:</strong> A Carnot engine operates between a source at $T_1 = 300\text{ K}$ and a sink at $T_2 = 200\text{ K}$. Let $\eta'$ be the efficiency when the temperatures of both source and sink are decreased by the same amount. Then:
+<br>(a) $\eta' = 1/3$ &nbsp; <strong>(b) $\eta' > 1/3$</strong> &nbsp; (c) $\eta' < 1/3$ &nbsp; (d) $\eta' = 1/2$
+</div>
+<div class="solution">
+<p>Original: $\eta = 1 - \dfrac{200}{300} = 1 - \dfrac{2}{3} = \dfrac{1}{3} \approx 0.333$</p>
+<p><strong>Example: decrease by 50 K</strong> → $T_1' = 250\text{ K}$, $T_2' = 150\text{ K}$:</p>
+$$\eta' = 1 - \frac{150}{250} = 1 - \frac{3}{5} = \frac{2}{5} = 0.4 > \frac{1}{3} ✓$$
+<p><strong>Example: decrease by 100 K</strong> → $T_1' = 200\text{ K}$, $T_2' = 100\text{ K}$:</p>
+$$\eta' = 1 - \frac{100}{200} = \frac{1}{2} > \frac{1}{3} ✓$$
+<p><strong>General proof:</strong> Let both decrease by $\Delta T$. New efficiency:
+$$\eta' = 1 - \frac{T_2 - \Delta T}{T_1 - \Delta T}$$
+Compare $\eta'$ with $\eta = 1 - T_2/T_1$:
+$$\eta' - \eta = \frac{T_2}{T_1} - \frac{T_2-\Delta T}{T_1-\Delta T} = \frac{T_2(T_1-\Delta T) - T_1(T_2-\Delta T)}{T_1(T_1-\Delta T)} = \frac{\Delta T(T_1-T_2)}{T_1(T_1-\Delta T)} > 0$$
+since $T_1 > T_2$ and $\Delta T > 0$.</p>
+<strong>Answer: (b) $\eta' > 1/3$</strong>
+<p><em>Physical insight: Decreasing both temperatures by the same amount increases the ratio $(T_1-T_2)/(T_1-\Delta T)$ since the difference stays the same but the denominator shrinks.</em></p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>L18 – Microstates, Combinatorics &amp; Classical Ideal Gas (Microcanonical)</title>
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script>
+(function(){
+  function getPreferredTheme(){
+    try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  function updateToggleButtons(){
+    var isDark = document.documentElement.classList.contains('dark');
+    var label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    var icon = isDark ? '☀' : '🌙';
+    document.querySelectorAll('.theme-toggle').forEach(function(btn){
+      btn.textContent = icon;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
+  var theme = getPreferredTheme();
+  if (theme === 'dark') document.documentElement.classList.add('dark');
+  window.toggleTheme = function(){
+    var isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    updateToggleButtons();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateToggleButtons);
+  } else {
+    updateToggleButtons();
+  }
+})();
+</script>
+<link rel="stylesheet" href="../lectures.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html">← Index</a> |
+  <a href="L17_Microcanonical_Ensemble.html">← L17</a> |
+  <a href="L19_Canonical_Ensemble.html">L19 →</a>
+  |
+  <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+</nav>
+
+<h1>L18 – Microstates, Combinatorics &amp; Classical Ideal Gas (Microcanonical)</h1>
+<p><em>Topics: Spin-½ microstates, Stirling's approximation, entropy maximisation, two-level systems, Gibbs paradox, Sackur-Tetrode equation</em></p>
+
+<h2>1. Stirling's Approximation</h2>
+<div class="box">
+<p>For very large $N$:</p>
+$$\boxed{\ln N! = N\ln N - N}$$
+<p><strong>Derivation:</strong></p>
+$$\ln N! = \sum_{x=1}^{N}\ln x \approx \int_1^N \ln x\,dx = \bigl[x\ln x\bigr]_1^N - \int_1^N dx = N\ln N - N$$
+</div>
+
+<h2>2. N Spin-½ Particles in Magnetic Field</h2>
+<div class="box">
+<p><strong>Problem:</strong> $N$ spin-½ particles placed in uniform magnetic field $B$ along z-direction. Find the number of microstates with $N_1$ particles in the $+\frac{1}{2}$ state.</p>
+
+<p>Let $\uparrow \Rightarrow N_1$ particles, $\downarrow \Rightarrow N_2 = N - N_1$ particles.</p>
+$$\boxed{\Omega = \binom{N}{N_1} = \frac{N!}{N_1!\,(N-N_1)!}}$$
+$$S = k_B\ln\Omega = k_B\ln\frac{N!}{N_1!\,(N-N_1)!} = k_B\left[\ln N! - \ln N_1! - \ln(N-N_1)!\right]$$
+
+<p>Applying Stirling's approximation:</p>
+$$S = k_B\left[N\ln N - N_1\ln N_1 - (N-N_1)\ln(N-N_1)\right]$$
+
+<h3>Finding $N_1$ for maximum entropy:</h3>
+$$\frac{dS}{dN_1} = 0 \Rightarrow k_B\left[-\ln N_1 - 1 + \ln(N-N_1) + 1\right] = k_B\ln\frac{N-N_1}{N_1} = 0$$
+$$\Rightarrow \frac{N-N_1}{N_1} = 1 \Rightarrow \boxed{N_1 = \frac{N}{2}}$$
+
+<div class="result">At maximum entropy (equilibrium), exactly half the spins are in each state.</div>
+</div>
+
+<h2>3. Two Non-Degenerate Energy Levels</h2>
+<div class="example">
+<strong>Problem:</strong> $N$ non-interacting <u>distinguishable</u> atoms, each with only two non-degenerate energy levels $0$ and $\varepsilon$. Find the entropy of the system if $E/N$ is the mean energy per atom.
+
+<p><strong>Solution:</strong> Let $N_1$ atoms occupy level $\varepsilon$, $N_2 = N - N_1$ atoms occupy level $0$.</p>
+$$\Omega = \binom{N}{N_1} = \frac{N!}{N_1!\,(N-N_1)!}$$
+Mean energy constraint: $\frac{E}{N} \times N = N_1\varepsilon + N_2 \times 0 \Rightarrow N_1 = \frac{E}{\varepsilon}$
+$$\boxed{\Omega = \frac{N!}{\left(\frac{E}{\varepsilon}\right)!\left(N - \frac{E}{\varepsilon}\right)!}}$$
+$$S = k_B\ln\Omega = k_B\ln\frac{N!}{\left(\frac{E}{\varepsilon}\right)!\left(N-\frac{E}{\varepsilon}\right)!}$$
+</div>
+
+<h2>4. PYQ Practice</h2>
+
+<div class="pyq">
+<strong>[GATE-2015]</strong> The entropy of a gas containing $N$ particles enclosed in volume $V$ is $S = Nk_B\ln\!\left(\dfrac{aVE^{3/2}}{N^{5/2}}\right)$, where $E$ is total energy, $a$ is a constant. Find the chemical potential $\mu$ at temperature $T$.
+
+<p>Using $TdS = dU + PdV - \mu\,dN$: $\mu = -T\left(\dfrac{\partial S}{\partial N}\right)_{E,V}$</p>
+$$\frac{\partial S}{\partial N} = k_B\ln\frac{aVE^{3/2}}{N^{5/2}} + Nk_B\cdot\frac{N^{5/2}}{aVE^{3/2}}\cdot aVE^{3/2}\cdot\left(-\frac{5}{2}\right)N^{-7/2} = k_B\left[\ln\frac{aVE^{3/2}}{N^{5/2}} - \frac{5}{2}\right]$$
+$$\boxed{\mu = -k_BT\left[\ln\frac{aVE^{3/2}}{N^{5/2}} - \frac{5}{2}\right]} \quad\textbf{Answer: (a)}$$
+
+Also from thermodynamics: $P = T\!\left(\dfrac{\partial S}{\partial V}\right)_{E,N} = \dfrac{Nk_BT}{V}$ (ideal gas law, confirmed).
+</div>
+
+<div class="pyq">
+<strong>Q:</strong> $N$ non-interacting distinguishable spin-1 particles in equilibrium. Find entropy.
+
+<p>Each spin-1 particle has $2s+1 = 3$ states ($m_s = -1, 0, +1$).</p>
+$$\Omega = 3^N \Rightarrow S = k_B\ln 3^N = \boxed{Nk_B\ln 3} \quad\textbf{Answer: (d)}$$
+</div>
+
+<div class="pyq">
+<strong>Q:</strong> The entropy $S$ is related to accessible phase space volume $\Gamma$ by $S = k_B\ln\Gamma(\varepsilon,V,N)$. From this one can conclude that $\Gamma$:
+<br>(a) Does not change during evolution to equilibrium.
+<br>(b) Oscillates during evolution to equilibrium.
+<br><strong>(c) Is maximum at equilibrium. ✓</strong>
+<br>(d) Is minimum at equilibrium.
+
+Since $S = k_B\ln\Omega$ and equilibrium corresponds to maximum entropy, $\Omega = \Gamma$ is maximum at equilibrium.
+</div>
+
+<h2>5. Classical Ideal Gas — Microcanonical Approach</h2>
+<div class="box">
+<p>Consider $N$ monoatomic non-interacting molecules in volume $V$ with total energy $E$ (3D).</p>
+<p>Using the general phase space formula for $d = 3N$ dimensions (treating all $N$ particles as one system in 3N-D phase space):</p>
+
+$$\Omega_{3N} = \frac{V^N \cdot \pi^{3N/2} \cdot (2mE)^{3N/2}}{h^{3N}\,\left(\frac{3N}{2}\right)!}$$
+
+$$S = k_B\ln\Omega_{3N} = Nk_B\ln\left[\frac{V}{h^3}(2\pi mE)^{3/2}\right] - \frac{3N}{2}k_B\ln\frac{3N}{2} + \frac{3Nk_B}{2}$$
+
+Simplifying (combining logarithms):
+$$\boxed{S = Nk_B\ln\left[\frac{V}{h^3}\!\left(\frac{4\pi mE}{3N}\right)^{\!3/2}\right] + \frac{3Nk_B}{2}}$$
+
+<h3>Deriving temperature:</h3>
+$$\frac{1}{T} = \left(\frac{\partial S}{\partial E}\right)_{V,N} = \frac{Nk_B \cdot \frac{3}{2}}{E} \Rightarrow \boxed{E = \frac{3}{2}Nk_BT}$$
+
+<h3>Deriving pressure (ideal gas law):</h3>
+$$\frac{P}{T} = \left(\frac{\partial S}{\partial V}\right)_{E,N} = \frac{Nk_B}{V} \Rightarrow \boxed{PV = Nk_BT = nRT}$$
+
+<h3>Heat capacities:</h3>
+$$C_V = \left(\frac{\partial E}{\partial T}\right)_V = \frac{3}{2}Nk_B, \quad H = U+PV = \frac{3}{2}Nk_BT + Nk_BT = \frac{5}{2}Nk_BT$$
+$$C_P = \frac{5}{2}Nk_B, \quad \gamma = \frac{C_P}{C_V} = \frac{5}{3}$$
+</div>
+
+<h2>6. Gibbs Paradox &amp; Sackur-Tetrode Equation</h2>
+<div class="box">
+<h3>The Problem (Gibbs Paradox)</h3>
+<p>The entropy $S = Nk_B\ln\left[\frac{V}{h^3}\left(\frac{4\pi mE}{3N}\right)^{3/2}\right] + \frac{3Nk_B}{2}$ is <strong>not extensive</strong>. Scaling $V\to\alpha V$, $N\to\alpha N$, $E\to\alpha E$:</p>
+$$S' = \alpha Nk_B\ln\alpha + \alpha S \neq \alpha S$$
+<p>The extra $\alpha Nk_B\ln\alpha$ term violates extensivity. This is the <strong>Gibbs Paradox</strong>, arising from treating identical particles as distinguishable.</p>
+
+<h3>Gibbs' Fix: Indistinguishability</h3>
+<p>For indistinguishable particles, divide phase space by $N!$ (all permutations give the same state):</p>
+$$\Omega_\text{corrected} = \frac{\Omega_{3N}}{N!}$$
+$$S = Nk_B\ln\left[\frac{V}{h^3}\!\left(\frac{4\pi mE}{3N}\right)^{\!3/2}\right] + \frac{3Nk_B}{2} - k_B\ln N!$$
+<p>Using Stirling and substituting $E = \frac{3}{2}Nk_BT$:</p>
+$$\boxed{S = Nk_B\ln\frac{V}{N} + Nk_B\ln\!\left(\frac{2\pi mk_BT}{h^2}\right)^{\!3/2} + \frac{5}{2}Nk_B}$$
+<div class="result">
+<strong>Sackur-Tetrode Equation</strong> — now $S \propto N$ (extensive ✓), since $V/N$ scales as constant under $V\to\alpha V,\, N\to\alpha N$.
+</div>
+</div>
+
+<nav style="margin-top:2rem;">
+  <a href="../index.html">← Index</a> |
+  <a href="L17_Microcanonical_Ensemble.html">← L17</a> |
+  <a href="L19_Canonical_Ensemble.html">L19 →</a>
+</nav>
+</body>
+</html>

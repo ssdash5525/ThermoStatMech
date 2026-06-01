@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>L13 – Applications of Maxwell Relations &amp; TdS Equations</title>
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script>
+(function(){
+  function getPreferredTheme(){
+    try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  function updateToggleButtons(){
+    var isDark = document.documentElement.classList.contains('dark');
+    var label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    var icon = isDark ? '☀' : '🌙';
+    document.querySelectorAll('.theme-toggle').forEach(function(btn){
+      btn.textContent = icon;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
+  var theme = getPreferredTheme();
+  if (theme === 'dark') document.documentElement.classList.add('dark');
+  window.toggleTheme = function(){
+    var isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    updateToggleButtons();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateToggleButtons);
+  } else {
+    updateToggleButtons();
+  }
+})();
+</script>
+<link rel="stylesheet" href="../lectures.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html">← Index</a>
+  |
+  <a href="L12_Degrees_Of_Freedom_Polyatomic_Molecules.html">← L12</a>
+  |
+  <a href="L14_Thermodynamics_Practice_Problems.html">L14 →</a>
+  |
+  <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+</nav>
+<h1>Lecture 13 – Applications of Maxwell Relations &amp; TdS Equations</h1>
+<p><em>CSIR NET Physical Science — Thermodynamics</em></p>
+
+<h2>Applications of Maxwell Relations</h2>
+
+<h3>Application (1): $(\partial U/\partial V)_T = 0$ for Ideal Gas</h3>
+<div class="derivation">
+From $dU = T\,dS - P\,dV$: $\displaystyle\left(\frac{\partial U}{\partial V}\right)_T = T\left(\frac{\partial S}{\partial V}\right)_T - P$
+<br>Using 3rd Maxwell relation $(\partial S/\partial V)_T = (\partial P/\partial T)_V$:
+$$\left(\frac{\partial U}{\partial V}\right)_T = T\left(\frac{\partial P}{\partial T}\right)_V - P$$
+For ideal gas: $PV = nRT \Rightarrow (\partial P/\partial T)_V = nR/V$:
+$$\left(\frac{\partial U}{\partial V}\right)_T = T\cdot\frac{nR}{V} - P = \frac{nRT}{V} - P = P - P = \boxed{0}$$
+</div>
+
+<h3>Application (2): $(\partial H/\partial P)_T = 0$ for Ideal Gas</h3>
+<div class="derivation">
+From $dH = T\,dS + V\,dP$: $\displaystyle\left(\frac{\partial H}{\partial P}\right)_T = T\left(\frac{\partial S}{\partial P}\right)_T + V$
+<br>Using 4th Maxwell relation $(\partial S/\partial P)_T = -(\partial V/\partial T)_P$:
+$$\left(\frac{\partial H}{\partial P}\right)_T = -T\left(\frac{\partial V}{\partial T}\right)_P + V$$
+For ideal gas: $PV = nRT \Rightarrow (\partial V/\partial T)_P = nR/P$:
+$$\left(\frac{\partial H}{\partial P}\right)_T = -T\cdot\frac{nR}{P} + V = -\frac{nRT}{P} + V = -V + V = \boxed{0}$$
+</div>
+
+<h3>Application (3): Derivation of $C_p - C_V = nR$</h3>
+<div class="derivation">
+<p>Since $U = U(V,T)$: $dU = \left(\dfrac{\partial U}{\partial V}\right)_T dV + \left(\dfrac{\partial U}{\partial T}\right)_V dT = \left(\dfrac{\partial U}{\partial V}\right)_T dV + C_V\,dT$</p>
+From First Law: $dQ = dU + P\,dV = \left[\left(\frac{\partial U}{\partial V}\right)_T + P\right]dV + C_V\,dT$
+<p>Dividing by $dT$ at constant $P$:</p>
+$$C_p = \left(\frac{\partial Q}{\partial T}\right)_P = C_V + \left[\left(\frac{\partial U}{\partial V}\right)_T + P\right]\left(\frac{\partial V}{\partial T}\right)_P$$
+$$C_p - C_V = \left[\underbrace{\left(\frac{\partial U}{\partial V}\right)_T}_{=\,0\text{ (ideal gas)}} + P\right]\left(\frac{\partial V}{\partial T}\right)_P = P\left(\frac{\partial V}{\partial T}\right)_P$$
+<p>For ideal gas: $(\partial V/\partial T)_P = nR/P$:</p>
+</div>
+<div class="result">$$C_p - C_V = P\cdot\frac{nR}{P} = \boxed{nR}$$</div>
+
+<h2>TdS Equations</h2>
+
+<h3>1st TdS Equation: $S = f(V,T)$</h3>
+<div class="derivation">
+$$dS = \left(\frac{\partial S}{\partial V}\right)_T dV + \left(\frac{\partial S}{\partial T}\right)_V dT$$
+Applying 3rd Maxwell $(\partial S/\partial V)_T = (\partial P/\partial T)_V$ and $T(\partial S/\partial T)_V = C_V$:
+</div>
+<div class="result">$$\boxed{T\,dS = C_V\,dT + T\left(\frac{\partial P}{\partial T}\right)_V dV} \quad \text{(1st TdS equation)}$$</div>
+
+<h3>2nd TdS Equation: $S = f(P,T)$</h3>
+<div class="derivation">
+$$dS = \left(\frac{\partial S}{\partial P}\right)_T dP + \left(\frac{\partial S}{\partial T}\right)_P dT$$
+Applying 4th Maxwell $(\partial S/\partial P)_T = -(\partial V/\partial T)_P$ and $T(\partial S/\partial T)_P = C_p$:
+</div>
+<div class="result">$$\boxed{T\,dS = C_p\,dT - T\left(\frac{\partial V}{\partial T}\right)_P dP} \quad \text{(2nd TdS equation)}$$</div>
+
+<h3>Using TdS equations to derive $C_p - C_V$</h3>
+<div class="derivation">
+<p><strong>From 1st TdS equation</strong> (divide by $dT$ at const $P$):</p>
+$$\left(\frac{\partial Q}{\partial T}\right)_P = C_p = C_V + T\left(\frac{\partial P}{\partial T}\right)_V\left(\frac{\partial V}{\partial T}\right)_P$$
+$$C_p - C_V = T\left(\frac{\partial P}{\partial T}\right)_V\left(\frac{\partial V}{\partial T}\right)_P = T\cdot\frac{nR}{V}\cdot\frac{nR}{P} = T\cdot\frac{n^2R^2}{PV} = T\cdot\frac{n^2R^2}{nRT} = nR\checkmark$$
+</div>
+
+<h2>Thermodynamic Coefficients (Ideal Gas)</h2>
+
+<h3>Volume Expansion Coefficient $\alpha$</h3>
+<div class="note">
+$$\alpha = \frac{1}{V}\left(\frac{\partial V}{\partial T}\right)_P$$
+For ideal gas: $(\partial V/\partial T)_P = nR/P$:
+<div class="result">$$\alpha = \frac{1}{V}\cdot\frac{nR}{P} = \frac{nRT}{PV} = \boxed{\frac{1}{T}}$$</div>
+</div>
+
+<h3>Isothermal Compressibility $\beta$ (Bulk Modulus $B = 1/\beta$)</h3>
+<div class="note">
+$$\beta = -\frac{1}{V}\left(\frac{\partial V}{\partial P}\right)_T$$
+For ideal gas: $V = nRT/P \Rightarrow (\partial V/\partial P)_T = -nRT/P^2$:
+<div class="result">$$\beta = \frac{1}{V}\cdot\frac{nRT}{P^2} = \frac{nRT}{VP^2} = \frac{PV}{VP^2} = \boxed{\frac{1}{P}}$$</div>
+</div>
+
+<h2>Worked Problems</h2>
+
+<div class="problem">
+<strong>Q1:</strong> A container is divided into two compartments by a movable, thermally insulating partition. Left: $n=1$ mol ideal gas ($C_V=2R$), $T_0$, $V_0$, with a heater. Right: $n=1$ mol ideal gas ($C_V=2R$), $T_0$, $V_0$, thermally insulated. Heat exchange occurs only between the left compartment and the heater. After switching on the heater, the partition moves right and the volume of the right compartment becomes $V_0/2$.
+<br>(a) Find the final temperature of the right compartment. (b) Find the final temperature and pressure of the left compartment.
+</div>
+<div class="solution">
+<p><em>[Diagram: Box divided by movable partition. Left: heater, n=1, T₀, V₀ → final 3V₀/2, T_L. Right: n=1, T₀, V₀ → final V₀/2, T_R. γ = C_p/C_V = 3R/2R = 1.5]</em></p>
+
+<p><strong>(a) Right compartment</strong> (adiabatic compression from $V_0$ to $V_0/2$):</p>
+$$T_0(V_0)^{\gamma-1} = T_R\left(\frac{V_0}{2}\right)^{\gamma-1}$$
+$$T_R = T_0\left(\frac{V_0}{V_0/2}\right)^{\gamma-1} = T_0\cdot 2^{\gamma-1} = T_0\cdot 2^{0.5}$$
+$$\boxed{T_R = \sqrt{2}\,T_0}$$
+
+<p><strong>(b) Left compartment</strong>: volume increased to $3V_0/2$ (since total volume $= 2V_0 = V_L + V_0/2$, so $V_L = 3V_0/2$). The pressures must be equal at equilibrium. From right compartment:</p>
+$$P = \frac{nRT_R}{V_R} = \frac{R\cdot\sqrt{2}T_0}{V_0/2} = \frac{2\sqrt{2}RT_0}{V_0} = \frac{2\sqrt{2}P_0 V_0}{V_0} \cdot \frac{1}{1}$$
+<p>Using $P_0V_0 = nRT_0 = RT_0$ (for $n=1$): $P = 2\sqrt{2}P_0$.</p>
+$$T_L = \frac{P\cdot(3V_0/2)}{nR} = \frac{2\sqrt{2}P_0\cdot(3V_0/2)}{R} = 3\sqrt{2}\cdot\frac{P_0V_0}{R} = \boxed{3\sqrt{2}\,T_0}$$
+$$\boxed{P = 2\sqrt{2}\,P_0}$$
+</div>
+
+<div class="problem">
+<strong>Q2:</strong> A container has three regions A, B, C. A (n=2, $P_0$, $2V_0$, with heater) is separated from B and C by a fixed, heat-conducting wall. B and C ($n=1$ each, $P_0$, $V_0$) are separated by a moving adiabatic wall (AC). Another fixed adiabatic wall separates A from B/C. When $P_B = 2P_0$, find the final temperatures of regions A, B, and C. ($\gamma = 1.5$)
+</div>
+<div class="solution">
+<p><strong>C compartment</strong> (adiabatic compression by the moving wall):</p>
+$$P_0(V_0)^\gamma = 2P_0(V_C)^\gamma \implies V_C = \frac{V_0}{2^{1/\gamma}} = \frac{V_0}{2^{2/3}} \approx \frac{V_0}{1.587} \approx 0.625V_0$$
+
+<p><strong>B compartment</strong>: volume gained = $V_0 - 0.625V_0 = 0.375V_0$</p>
+$$V_B = V_0 + 0.375V_0 = 1.375V_0$$
+$$T_B = \frac{P_B V_B}{n_B R} = \frac{2P_0 \times 1.375V_0}{R} \quad (\text{using } n_B = 1)$$
+<p>Since A is connected to B via heat-conducting wall: $T_A = T_B$ (thermal equilibrium).</p>
+$$T_C = \frac{P_C V_C}{n_C R} = \frac{2P_0 \times 0.625V_0}{R}$$
+
+<p><strong>Heat supplied by heater</strong>: Since heater is the only energy source and the outer walls are adiabatic:</p>
+$$Q = (\Delta U)_A + (\Delta U)_B + (\Delta U)_C \quad\text{where } \Delta U = nC_{V,m}\Delta T = n\frac{R}{\gamma-1}\Delta T$$
+</div>
+
+</body>
+</html>

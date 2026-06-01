@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CSIR NET – Thermodynamics &amp; Statistical Mechanics</title>
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script>
+(function(){
+  function getPreferredTheme(){
+    try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  function updateToggleButtons(){
+    var isDark = document.documentElement.classList.contains('dark');
+    var label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    var icon = isDark ? '☀' : '🌙';
+    document.querySelectorAll('.theme-toggle').forEach(function(btn){
+      btn.textContent = icon;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
+  var theme = getPreferredTheme();
+  if (theme === 'dark') document.documentElement.classList.add('dark');
+  window.toggleTheme = function(){
+    var isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    updateToggleButtons();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateToggleButtons);
+  } else {
+    updateToggleButtons();
+  }
+})();
+</script>
+<style>
+:root {
+  --bg: #eff4ff;
+  --text: #0f172a;
+  --header-from: #07182f;
+  --header-to: #0c1a39;
+  --header-color: #e2e8f0;
+  --badge-bg: rgba(203,213,230,.2);
+  --badge-border: rgba(203,213,230,.4);
+  --badge-text: #e2e8f0;
+  --card-bg: #ffffff;
+  --card-title: #0f172a;
+  --card-desc: #334155;
+  --footer-text: #475569;
+  --tag-bg: #e0f2fe;
+  --tag-text: #0c4a6e;
+  --tag-hot-bg: #fee2e2;
+  --tag-hot-text: #b91c1c;
+  --tag-sm-bg: #dcfce7;
+  --tag-sm-text: #166534;
+  --toggle-bg: #0a244e;
+  --toggle-text: #dbeafe;
+  --toggle-border: #7b9cf0;
+}
+html.dark {
+  --bg: #020617;
+  --text: #e2e8f0;
+  --header-from: #020617;
+  --header-to: #08122c;
+  --header-color: #e2e8f0;
+  --badge-bg: rgba(226,232,240,.14);
+  --badge-border: rgba(226,232,240,.25);
+  --badge-text: #e2e8f0;
+  --card-bg: #08112a;
+  --card-title: #e2e8f0;
+  --card-desc: #cbd5e1;
+  --footer-text: #94a3b8;
+  --tag-bg: #172554;
+  --tag-text: #93c5fd;
+  --tag-hot-bg: #4d151d;
+  --tag-hot-text: #fb7185;
+  --tag-sm-bg: #052e14;
+  --tag-sm-text: #4ade80;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+header{background:linear-gradient(135deg,var(--header-from),var(--header-to));color:var(--header-color);padding:2.5rem 2rem 2rem;text-align:center;}
+header h1{font-size:1.9rem;margin-bottom:.4rem;letter-spacing:.5px;color:var(--header-color);}
+header p{opacity:.95;font-size:.95rem;color:var(--header-color);}
+.badge{display:inline-block;background:var(--badge-bg);border:1px solid var(--badge-border);border-radius:20px;padding:.25rem .9rem;font-size:.8rem;margin:.5rem .3rem 0;letter-spacing:.5px;color:var(--badge-text);}
+main{max-width:1100px;margin:0 auto;padding:2rem 1.5rem 4rem;}
+.section-title{font-size:1.25rem;font-weight:700;color:#1d3557;border-left:5px solid #e63946;padding-left:.75rem;margin:2.5rem 0 1.2rem;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem;}
+a.card{background:var(--card-bg);border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.1);padding:1.1rem 1.2rem;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s;border-top:3px solid #457b9d;}
+html.dark a.card{background:#112a3a;border-top-color:#60a5fa;color:#e2e8f0;box-shadow:0 1px 4px rgba(0,0,0,.4);}
+a.card:hover{transform:translateY(-3px);box-shadow:0 4px 12px rgba(0,0,0,.15);}
+a.card.stat{border-top-color:#2d6a4f;}
+a.card.ktg{border-top-color:#e63946;}
+div.card{background:var(--card-bg);border-radius:8px;padding:1.1rem 1.2rem;display:flex;flex-direction:column;border-top:3px solid #c8c8c8;opacity:.7;cursor:default;}
+html.dark div.card{background:#112a3a;border-top-color:#334155;opacity:.85;}
+div.card .card-title{color:var(--card-title);}
+html.dark div.card .card-title{color:#e2e8f0;}
+div.card .card-desc{color:var(--card-desc);}
+html.dark div.card .card-desc{color:#cbd5e1;}
+.tag{display:inline-block;background:var(--tag-bg);color:var(--tag-text);border-radius:12px;padding:.1rem .55rem;font-size:.72rem;margin-top:.5rem;margin-right:.25rem;}
+.tag.hot{background:var(--tag-hot-bg);color:var(--tag-hot-text);}
+.tag.sm{background:var(--tag-sm-bg);color:var(--tag-sm-text);}
+.coming-soon-label{font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#bbb;margin-top:.65rem;}
+.theme-toggle{border:1px solid var(--toggle-border);background:var(--toggle-bg);color:var(--toggle-text);border-radius:999px;padding:.35rem .85rem;cursor:pointer;font-size:.9rem;margin-top:.75rem;}
+.theme-toggle:hover{opacity:.9;}
+footer{text-align:center;font-size:.8rem;color:var(--footer-text);padding:2rem;border-top:1px solid #ddd;margin-top:2rem;}
+html.dark footer{border-color:#334155;}
+</style>
+    <link rel="stylesheet" href="lectures.css">
+</head>
+<body>
+
+<header>
+  <h1>Thermodynamics &amp; Statistical Mechanics</h1>
+  <p>CSIR NET / IIT JAM / CUET PG — Digitized Handwritten Lecture Notes</p>
+  <div>
+    <span class="badge">40 Lectures</span>
+    <span class="badge">~600 Content Pages</span>
+    <span class="badge">MathJax Equations</span>
+    <span class="badge">Worked PYQs</span>
+    <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+  </div>
+</header>
+
+<main id="main"></main>
+
+<footer>CSIR NET Physical Science — Thermodynamics &amp; Statistical Mechanics · Digitized Notes</footer>
+
+<script>
+const sections = [
+  {
+    title: "Part I \u2014 Kinetic Theory of Gases (KTG)",
+    lectures: [
+      { num:"01", file:"Lectures/L01_Course_Overview_And_Introduction.html", color:"ktg",
+        title:"Course Overview &amp; Introduction to KTG",
+        desc:"Syllabus structure, reference books, assumptions of KTG, pressure derivation $P = \\frac{1}{3}\\rho\\overline{v^2}$, RMS speed, $\\langle KE\\rangle = \\frac{3}{2}k_BT$, mean free path $\\lambda$.",
+        tags:[["KTG","ktg"],["Overview",""]] },
+      { num:"02", file:"Lectures/L02_Maxwell_Boltzmann_Speed_Distribution.html", color:"ktg",
+        title:"Maxwell-Boltzmann Speed Distribution &amp; Mean Free Path",
+        desc:"$f_v$ formula, normalization proof (\u0393-function), $v_{rms}$, $\\bar{v}$, $v_{mp}$ derivations, comparison table, mean free path $\\lambda = k_BT/(\\sqrt{2}\\pi d^2 P)$, worked PYQs.",
+        tags:[["KTG","ktg"],["Distributions",""]] },
+    ]
+  },
+  {
+    title: "Part II \u2014 Thermodynamics",
+    lectures: [
+      { num:"03", file:"Lectures/L03_Introduction_To_Thermodynamics.html", color:"",
+        title:"Introduction to Thermodynamics",
+        desc:"System &amp; surroundings, mechanical / thermal / chemical / thermodynamic equilibrium, state functions vs path functions, extensive vs intensive variables, $C$, $s$, $C_m$, latent heat.",
+        tags:[["Foundations",""]] },
+      { num:"04", file:"Lectures/L04_Work_Done_And_First_Law.html", color:"",
+        title:"Work Done &amp; First Law of Thermodynamics",
+        desc:"$W = \\int P\\,dV$, Zeroth Law, First Law $\\Delta U = Q - W$, Joule's experiment $(\\partial U/\\partial V)_T = 0$, $dU = C_V\\,dT$, reversible vs irreversible processes. 7 worked problems.",
+        tags:[["First Law",""]] },
+      { num:"05", file:"Lectures/L05_Isothermal_Process.html", color:"",
+        title:"Isothermal Process &amp; Degrees of Freedom",
+        desc:"Reversible ($W = nRT\\ln V_2/V_1$) &amp; irreversible isothermal; comparison of isothermal/adiabatic; degrees of freedom $f = dN - K$; DOF table for mono/di/triatomic molecules.",
+        tags:[["Processes",""],["DOF",""]] },
+      { num:"06", file:"Lectures/L06_Equipartition_Theorem.html", color:"",
+        title:"Equipartition Theorem &amp; Adiabatic Process",
+        desc:"Equipartition ($k_BT/2$ per DOF), $U = fnRT/2$, $C_V = fnR/2$, $\\gamma = 1 + 2/f$, $PV^\\gamma = C$ derivation, adiabatic work, irreversible adiabatic, atmosphere.",
+        tags:[["Adiabatic","hot"],["Equipartition",""]] },
+      { num:"07", file:"Lectures/L07_Adiabatic_And_Polytropic_Process.html", color:"",
+        title:"Polytropic Process &amp; Second Law Intro",
+        desc:"$PV^n = C$, work $W = (P_2V_2 - P_1V_1)/(1-n)$, free expansion $T = \\text{const}$, Kelvin-Planck &amp; Clausius statements, equivalence proof, Carnot consequences.",
+        tags:[["Polytropic",""],["2nd Law","hot"]] },
+      { num:"08", file:"Lectures/L08_Second_Law_And_Carnot_Engine_Proof.html", color:"",
+        title:"Carnot Engine &amp; Second Law Proof",
+        desc:"Rigorous proof $\\eta_\\text{rev} > \\eta_\\text{irr}$ by contradiction; Carnot cycle (4 steps); $\\eta_\\text{Carnot} = 1 - T_2/T_1$; worked problems.",
+        tags:[["Carnot","hot"],["Proof",""]] },
+      { num:"09", file:"Lectures/L09_Carnot_Engine_Problems.html", color:"",
+        title:"Carnot Engine \u2014 Numerical Problems",
+        desc:"CSIR NET &amp; IIT JAM problems on Carnot efficiency, heat absorbed/rejected, refrigerator COP, multiple engine cycles, coupled engines.",
+        tags:[["PYQs","hot"],["Carnot","hot"]] },
+      { num:"10", file:"Lectures/L10_Clausius_Inequality.html", color:"",
+        title:"Clausius Inequality",
+        desc:"$\\oint dQ/T \\leq 0$ derivation; irreversible vs reversible cycles on PV diagrams; entropy definition from inequality.",
+        tags:[["2nd Law","hot"],["Entropy",""]] },
+      { num:"11", file:"Lectures/L11_Entropy_Calculations.html", color:"",
+        title:"Entropy Calculations &amp; T-S Diagram",
+        desc:"$dS = dQ_\\text{rev}/T$; $\\Delta S$ for solids/liquids/gases in various processes; TS diagram; entropy of mixing; worked problems.",
+        tags:[["Entropy",""],["TS Diagram",""]] },
+      { num:"12", file:"Lectures/L12_Degrees_Of_Freedom_Polyatomic_Molecules.html", color:"",
+        title:"Degrees of Freedom \u2014 Polyatomic Molecules",
+        desc:"Hamiltonian for di/triatomic molecules; translational + rotational + vibrational modes; normal modes of vibration; $C_V$ for complex molecules.",
+        tags:[["DOF",""],["Equipartition",""]] },
+      { num:"13", file:"Lectures/L13_Applications_Of_Maxwell_Relations.html", color:"",
+        title:"Applications of Maxwell Relations",
+        desc:"Maxwell relations from thermodynamic potentials; TdS equations; $(\\partial U/\\partial V)_T = T(\\partial P/\\partial T)_V - P$; Joule-Thomson coefficient.",
+        tags:[["Maxwell Relations",""]] },
+      { num:"14", file:"Lectures/L14_Thermodynamics_Practice_Problems.html", color:"",
+        title:"Thermodynamics Practice Problems",
+        desc:"Piston-cylinder problems, pressure equilibrium, work calculations, First Law applications, multi-step process problems, CSIR NET PYQs.",
+        tags:[["PYQs","hot"]] },
+      { num:"15", file:"Lectures/L15_Practice_Problems_Calorimetry.html", color:"",
+        title:"Practice Problems \u2014 Calorimetry &amp; Mixed",
+        desc:"Flow calorimeter (specific heat of liquids), mixed process cycles, heat capacity problems, phase change calculations, CSIR NET / JEST problems.",
+        tags:[["PYQs","hot"],["Calorimetry",""]] },
+    ]
+  },
+  {
+    title: "Part III \u2014 Statistical Mechanics",
+    lectures: [
+      { num:"16", file:"Lectures/L16_Entropy_In_Statistical_Mechanics.html", color:"stat",
+        title:"Entropy in Statistical Mechanics",
+        desc:"Boltzmann entropy $S = k_B\\ln\\Omega$; macrostates vs microstates; ergodic hypothesis.",
+        tags:[["Stat Mech","sm"],["Foundations",""]] },
+      { num:"17", file:"Lectures/L17_Microcanonical_Ensemble.html", color:"stat",
+        title:"Microcanonical Ensemble",
+        desc:"Two systems in contact ($\\Omega = \\Omega_1\\Omega_2$); equilibrium from $\\partial\\ln\\Omega/\\partial E = 0$; derivation of $T$, $P$, $\\mu$ from entropy.",
+        tags:[["Ensembles","sm"]] },
+      { num:"18", file:"Lectures/L18_Microstates_And_Combinatorics.html", color:"stat",
+        title:"Microstates &amp; Combinatorics",
+        desc:"Spin-\u00bd in magnetic field; $\\Omega = N!/(N_\\uparrow!\\,N_\\downarrow!)$; entropy maximisation; Stirling's approximation.",
+        tags:[["Microstates","sm"]] },
+      { num:"19", file:"Lectures/L19_Canonical_Ensemble.html", color:"stat",
+        title:"Canonical Ensemble",
+        desc:"$(N,V,T)$ system in heat bath; $Z_c = \\sum_i e^{-\\beta E_i}$; Helmholtz free energy $F = -k_BT\\ln Z_c$.",
+        tags:[["Ensembles","sm"],["Partition Function",""]] },
+      { num:"20", file:"Lectures/L20_Classical_Ideal_Gas_Partition_Function.html", color:"stat",
+        title:"Classical Ideal Gas Partition Function",
+        desc:"Single-particle partition function; $Z_N = (V/\\lambda_\\text{th}^3)^N/N!$; pressure, energy, entropy from $Z_N$; Gibbs paradox.",
+        tags:[["Classical","sm"],["Ideal Gas",""]] },
+      { num:"21", file:"Lectures/L21_Classical_Harmonic_Oscillator.html", color:"stat",
+        title:"Classical Harmonic Oscillator",
+        desc:"Partition function for distinguishable classical oscillators; $U = Nk_BT$, $C_V = Nk_B$ (Dulong-Petit); Einstein &amp; Debye models overview.",
+        tags:[["Oscillators","sm"]] },
+      { num:"22", file:"Lectures/L22_Two_Level_System.html", color:"stat",
+        title:"Two-Level System",
+        desc:"Particles in energy levels $\\{0, \\varepsilon\\}$; $Z = 1 + e^{-\\beta\\varepsilon}$; average energy, heat capacity, Schottky anomaly.",
+        tags:[["Two-Level","sm"]] },
+      { num:"23", file:"Lectures/L23_Energy_Fluctuations_Canonical_Ensemble.html", color:"stat",
+        title:"Energy Fluctuations in Canonical Ensemble",
+        desc:"$\\langle E^2\\rangle - \\langle E\\rangle^2 = k_BT^2 C_V$; relative fluctuations $\\propto 1/\\sqrt{N}$; thermodynamic limit.",
+        tags:[["Fluctuations","sm"],["PYQs","hot"]] },
+      { num:"24", file:"Lectures/L24_Two_Level_System_Entropy_PYQs.html", color:"stat",
+        title:"Two-Level System \u2014 Entropy &amp; PYQs",
+        desc:"Entropy of two-level system; Stirling approximation; NET-2023 problem on $N$ particles with levels $\\{0, \\varepsilon\\}$.",
+        tags:[["Two-Level","sm"],["NET-2023","hot"]] },
+      { num:"25", file:"Lectures/L25_Probability_And_Bayes_Theorem.html", color:"stat",
+        title:"Probability &amp; Bayes' Theorem",
+        desc:"Conditional probability $P(A|B)$; Bayes' theorem; CSIR NET June 2023 problem; combinatorics relevant to statistical mechanics.",
+        tags:[["PYQs","hot"],["Probability",""]] },
+      { num:"26", file:"Lectures/L26_Boltzmann_Statistics_Examples.html", color:"stat",
+        title:"Boltzmann Statistics \u2014 Examples",
+        desc:"6 distinguishable particles in 3 levels; $\\Omega = 3^6 = 729$; most probable distribution; canonical ensemble PYQs.",
+        tags:[["Boltzmann","sm"],["PYQs","hot"]] },
+      { num:"27", file:"Lectures/L27_Ising_Model.html", color:"stat",
+        title:"Ising Model",
+        desc:"1D/2D/3D Ising model; $\\mathcal{H} = -J\\sum s_is_j - B\\sum s_i$; partition function for 1D chain; spontaneous magnetisation.",
+        tags:[["Ising","sm"],["Phase Transitions",""]] },
+      { num:"28", file:"Lectures/L28_Grand_Canonical_Ensemble_And_Fugacity.html", color:"stat",
+        title:"Grand Canonical Ensemble &amp; Fugacity",
+        desc:"$(V, T, \\mu)$ system; $\\mathcal{Z} = \\sum_{N,r} z^N e^{-\\beta E_r}$; fugacity $z = e^{\\beta\\mu}$; grand potential $\\Omega = -k_BT\\ln\\mathcal{Z}$.",
+        tags:[["Ensembles","sm"],["Grand Canonical",""]] },
+      { num:"29", file:"Lectures/L29_Two_Level_Quantum_System_PYQs.html", color:"stat",
+        title:"Two-Level Quantum System \u2014 PYQs",
+        desc:"$F = -k_BT\\ln(1 + e^{-\\varepsilon/k_BT})$; heat capacity; multiple CSIR NET / JEST problems on two-level systems.",
+        tags:[["Quantum","sm"],["PYQs","hot"]] },
+      { num:"30", file:"Lectures/L30_Classical_And_Quantum_Statistics_Problems.html", color:"stat",
+        title:"Classical &amp; Quantum Statistics \u2014 Problems",
+        desc:"QHO with modes $\\omega_1$ and $2\\omega_2$; BE vs FD vs MB statistics; CSIR NET June 2012 problems.",
+        tags:[["Quantum Stats","sm"],["NET-2012","hot"]] },
+      { num:"31", file:"Lectures/L31_Bose_Einstein_Condensation.html", color:"stat",
+        title:"Bose-Einstein Condensation",
+        desc:"Bose-Einstein distribution; critical temperature $T_c$; condensate fraction $n_0/n = 1 - (T/T_c)^{3/2}$; density of states for bosons.",
+        tags:[["BEC","sm"],["Bosons",""]] },
+      { num:"32", file:"Lectures/L32_Fermi_Gas_Fermi_Dirac_Distribution.html", color:"stat",
+        title:"Fermi Gas \u2014 Fermi-Dirac Distribution",
+        desc:"$f(\\varepsilon) = 1/(e^{(\\varepsilon-\\mu)/k_BT}+1)$; Fermi energy $\\varepsilon_F$; $T = 0$ filling; chemical potential vs temperature.",
+        tags:[["Fermions","sm"],["Fermi-Dirac",""]] },
+      { num:"33", file:"Lectures/L33_Fermi_Gas_Density_Of_States_And_Fermi_Energy.html", color:"stat",
+        title:"Fermi Gas II \u2014 Density of States &amp; Fermi Energy",
+        desc:"$g(\\varepsilon) \\propto \\varepsilon^{1/2}$; $\\varepsilon_F = (\\hbar^2/2m)(3\\pi^2 n)^{2/3}$; Sommerfeld expansion; worked PYQs.",
+        tags:[["Fermions","sm"],["PYQs","hot"]] },
+      { num:"34", file:"Lectures/L34_Fermi_Gas_Problems_And_Random_Walk.html", color:"stat",
+        title:"Fermi Gas Problems &amp; Random Walk",
+        desc:"Fermi energy scaling PYQs; random walker on 2D triangular lattice; $P(\\text{return in 3 steps}) = 1/18$; intro to stochastic processes.",
+        tags:[["PYQs","hot"],["Random Walk",""]] },
+      { num:"35", file:"Lectures/L35_Random_Walk_Problems_And_Black_Body_Radiation.html", color:"stat",
+        title:"Random Walk Problems &amp; Black-Body Radiation",
+        desc:"Random walk problems; energy density $u_\\lambda$; Rayleigh-Jeans law; ultraviolet catastrophe; Planck quantisation.",
+        tags:[["Random Walk",""],["Black-Body",""]] },
+      { num:"36", file:"Lectures/L36_Phase_Transitions_Classification.html", color:"stat",
+        title:"Phase Transitions \u2014 Classification",
+        desc:"Ehrenfest classification; 1st order vs 2nd order; $g$ vs $T$ diagrams; $P$-$T$ phase diagram overview.",
+        tags:[["Phase Transitions",""]] },
+      { num:"37", file:"Lectures/L37_First_Order_Phase_Transition.html", color:"stat",
+        title:"1st Order Phase Transition",
+        desc:"Liquid-vapour equilibrium; Gibbs potential at coexistence; Clausius-Clapeyron equation; latent heat.",
+        tags:[["1st Order PT",""]] },
+      { num:"38", file:"Lectures/L38_First_Order_Phase_Transition_Continued.html", color:"stat",
+        title:"1st Order Phase Transition \u2014 Continued",
+        desc:"Derivatives of Gibbs free energy; $P$-$T$ diagrams; triple point; Maxwell construction (equal-area rule).",
+        tags:[["1st Order PT",""],["Clausius-Clapeyron",""]] },
+      { num:"39", file:"Lectures/L39_Brownian_Motion.html", color:"stat",
+        title:"Brownian Motion",
+        desc:"Velocity fluctuations; Langevin equation; mean-square displacement $\\langle x^2\\rangle = 2Dt$.",
+        tags:[["Stochastic","sm"]] },
+      { num:"40", file:"Lectures/L40_Diffusion_Equation.html", color:"stat",
+        title:"Diffusion Equation",
+        desc:"$D = \\Delta^2/2t$; Einstein-Stokes $D = k_BT/(6\\pi\\eta r)$; $\\partial f/\\partial t = D\\,\\partial^2 f/\\partial x^2$; relation to random walk.",
+        tags:[["Stochastic","sm"],["Diffusion",""]] },
+    ]
+  }
+];
+
+// ── Build DOM ─────────────────────────────────────────────────────────────────
+const main = document.getElementById('main');
+
+sections.forEach(section => {
+  const heading = document.createElement('div');
+  heading.className = 'section-title';
+  heading.textContent = section.title;
+  main.appendChild(heading);
+
+  const grid = document.createElement('div');
+  grid.className = 'grid';
+  main.appendChild(grid);
+
+  section.lectures.forEach(lec => {
+    const tags = lec.tags.map(([label, cls]) =>
+      `<span class="tag ${cls}">${label}</span>`
+    ).join('');
+
+    const card = document.createElement('div');
+    card.className = `card ${lec.color} checking`.trim();
+    card.dataset.file  = lec.file;
+    card.dataset.color = lec.color;
+    card.innerHTML = `
+      <div class="card-num">Lecture ${lec.num}</div>
+      <div class="card-title">${lec.title}</div>
+      <div class="card-desc">${lec.desc}</div>
+      <div>${tags}</div>
+    `;
+    grid.appendChild(card);
+  });
+});
+
+// ── Probe each file ───────────────────────────────────────────────────────────
+async function probe(card) {
+  const file  = card.dataset.file;
+  const color = card.dataset.color;
+  let found = false;
+  try {
+    const r = await fetch(file, { method: 'HEAD' });
+    found = r.ok;
+  } catch(_) { found = false; }
+
+  card.classList.remove('checking');
+
+  if (found) {
+    // Promote to <a>
+    const a = document.createElement('a');
+    a.href      = file;
+    a.className = `card ${color}`.trim();
+    while (card.firstChild) a.appendChild(card.firstChild);
+    card.replaceWith(a);
+    if (window.MathJax) MathJax.typesetPromise([a]);
+  } else {
+    // Keep as div, add label
+    card.classList.add('unavailable');
+    const lbl = document.createElement('div');
+    lbl.className   = 'coming-soon-label';
+    lbl.textContent = '⏳ Coming soon';
+    card.appendChild(lbl);
+    if (window.MathJax) MathJax.typesetPromise([card]);
+  }
+}
+
+document.querySelectorAll('.card[data-file]').forEach((card, i) => {
+  setTimeout(() => probe(card), i * 25);
+});
+</script>
+</body>
+</html>

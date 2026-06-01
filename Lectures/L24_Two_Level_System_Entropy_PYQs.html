@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>L24 – Two-Level System Entropy PYQ &amp; Classical Magnetic Dipoles</title>
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script>
+(function(){
+  function getPreferredTheme(){
+    try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  function updateToggleButtons(){
+    var isDark = document.documentElement.classList.contains('dark');
+    var label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    var icon = isDark ? '☀' : '🌙';
+    document.querySelectorAll('.theme-toggle').forEach(function(btn){
+      btn.textContent = icon;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
+  var theme = getPreferredTheme();
+  if (theme === 'dark') document.documentElement.classList.add('dark');
+  window.toggleTheme = function(){
+    var isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    updateToggleButtons();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateToggleButtons);
+  } else {
+    updateToggleButtons();
+  }
+})();
+</script>
+<link rel="stylesheet" href="../lectures.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html">← Index</a> |
+  <a href="L23_Energy_Fluctuations_Canonical_Ensemble.html">← L23</a> |
+  <a href="L25_Probability_And_Bayes_Theorem.html">L25 →</a>
+  |
+  <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+</nav>
+
+<h1>L24 – Two-Level System Entropy PYQ &amp; Classical Magnetic Dipoles</h1>
+<p><em>Topics: NET-2023 entropy formula for degenerate two-level system, Bayes theorem (CSIR NET 2023), classical magnetic dipoles, Langevin function, magnetisation, Curie law</em></p>
+
+<h2>1. NET-2023: Entropy of a Two-Level System with Degeneracy</h2>
+<div class="problem">
+$N$ non-interacting distinguishable particles are distributed in two energy levels: level $\varepsilon$ (doubly degenerate, $g=2$) and level $0$ (non-degenerate, $g=1$). Let $N_2$ particles occupy level $\varepsilon$ and $N_1$ particles occupy level $0$, with $N_1 + N_2 = N$. If $U$ is the total energy of the system, show that for large $N$ the entropy is:
+$$S = k_B\!\left[N\ln N - \!\left(N-\frac{U}{\varepsilon}\right)\ln\!\left(N-\frac{U}{\varepsilon}\right) + X\right]$$
+and find $X$.
+</div>
+<div class="solution">
+<h3>Setting up the constraints</h3>
+<p>Total energy: $U = N_2\cdot\varepsilon + N_1\cdot 0 = N_2\varepsilon$. Therefore:</p>
+$$N_2 = \frac{U}{\varepsilon}, \qquad N_1 = N - \frac{U}{\varepsilon}$$
+
+<h3>Counting microstates</h3>
+<p>For classical distinguishable particles:</p>
+<ul>
+  <li>Choose which $N_2$ particles go to level $\varepsilon$: ${}^NC_{N_2}$ ways</li>
+  <li>Each of the $N_2$ particles independently chooses one of 2 sub-levels: $(g_2)^{N_2} = 2^{N_2}$ ways</li>
+  <li>Level $0$ has $g_1 = 1$ sub-level: $(1)^{N_1} = 1$ way</li>
+</ul>
+$$\Omega = \frac{N!}{N_1!\,N_2!}\times 2^{N_2}$$
+
+<h3>Entropy via Stirling's approximation</h3>
+<div class="derivation">
+$$S = k_B\ln\Omega = k_B\!\left[\ln N! - \ln N_1! - \ln N_2! + N_2\ln 2\right]$$
+$$= k_B\!\left[N\ln N - N - N_1\ln N_1 + N_1 - N_2\ln N_2 + N_2 + N_2\ln 2\right]$$
+
+The $-N + N_1 + N_2 = 0$ terms cancel. Substituting $N_1 = N - U/\varepsilon$, $N_2 = U/\varepsilon$:
+$$S = k_B\!\left[N\ln N - \!\left(N-\frac{U}{\varepsilon}\right)\ln\!\left(N-\frac{U}{\varepsilon}\right) - \frac{U}{\varepsilon}\ln\frac{U}{\varepsilon} + \frac{U}{\varepsilon}\ln 2\right]$$
+$$= k_B\!\left[N\ln N - \!\left(N-\frac{U}{\varepsilon}\right)\ln\!\left(N-\frac{U}{\varepsilon}\right) + \frac{U}{\varepsilon}\ln\frac{2\varepsilon}{U}\right]$$
+</div>
+
+<div class="result">
+$$\boxed{X = \frac{U}{\varepsilon}\ln\frac{2\varepsilon}{U} = -\frac{U}{\varepsilon}\ln\frac{U}{2\varepsilon}}$$
+</div>
+</div>
+
+<h2>2. Classical Magnetic Dipoles</h2>
+
+<h3>Quantum vs Classical Dipoles</h3>
+<div class="box">
+<p>A magnetic moment $\vec{\mu}_\ell = -g_e\dfrac{e}{2m}\vec{L}$ has $z$-component $L_z = m_\ell\hbar$, so:</p>
+<table>
+<tr><th>Type</th><th>$\theta$ (angle with $B$)</th><th>$m_\ell$ values (p-shell, $\ell=1$)</th></tr>
+<tr><td><strong>Quantum</strong></td><td>Discrete: $\cos\theta = m_\ell\hbar/\sqrt{\ell(\ell+1)}\hbar$</td><td>$m_\ell = -1, 0, +1$</td></tr>
+<tr><td><strong>Classical</strong></td><td>Continuous: $\theta \in [0,\pi]$</td><td>—</td></tr>
+</table>
+</div>
+
+<h3>Setup: $N$ Classical Magnetic Dipoles</h3>
+<div class="box">
+<p><strong>System:</strong> $N$ identical, non-interacting, localised classical magnetic dipoles (each with magnitude $\mu$) in external field $B$. Localised $\Rightarrow$ distinguishable.</p>
+<p>Energy of a dipole at angle $\theta$ to $B$: $\varepsilon = -\vec{\mu}\cdot\vec{B} = -\mu B\cos\theta$</p>
+<p>$\theta$ is continuous. The solid angle element is $d\Omega = \sin\theta\,d\theta\,d\phi$. Total solid angle $= 4\pi$.</p>
+</div>
+
+<h3>Single-dipole partition function $Z_1$</h3>
+<div class="box">
+<div class="derivation">
+$$Z_1 = \int_0^{2\pi}\int_0^{\pi} e^{-\beta\varepsilon}\sin\theta\,d\theta\,d\phi = 2\pi\int_0^{\pi} e^{\beta\mu B\cos\theta}\sin\theta\,d\theta$$
+
+Substitution: $t = \beta\mu B\cos\theta$, $-\sin\theta\,d\theta = dt/(\beta\mu B)$:
+
+$$Z_1 = 2\pi\cdot\frac{1}{\beta\mu B}\int_{-\beta\mu B}^{\beta\mu B} e^t\,dt = \frac{2\pi}{\beta\mu B}\left[e^{\beta\mu B} - e^{-\beta\mu B}\right] = \frac{4\pi\sinh(\beta\mu B)}{\beta\mu B}$$
+</div>
+$$\boxed{Z_1 = \frac{4\pi\sinh(\beta\mu B)}{\beta\mu B}}, \qquad Z_N = [Z_1]^N = \left[\frac{4\pi\sinh(\beta\mu B)}{\beta\mu B}\right]^N$$
+</div>
+
+<h3>Internal energy &amp; Langevin function</h3>
+<div class="box">
+$$U = -\frac{\partial\ln Z_N}{\partial\beta} = -N\frac{\partial}{\partial\beta}\!\left[\ln\!\left(\frac{4\pi}{\beta\mu B}\right) + \ln\sinh(\beta\mu B)\right]$$
+$$= -N\!\left[-\frac{1}{\beta} + \mu B\coth(\beta\mu B)\right] = N\mu B\!\left[\frac{1}{\beta\mu B} - \coth(\beta\mu B)\right]$$
+
+Define the <strong>Langevin function</strong>: $L(x) = \coth(x) - \dfrac{1}{x}$, where $x = \beta\mu B = \dfrac{\mu B}{k_BT}$.
+
+$$\boxed{U = -N\mu B\,L(x)}$$
+
+Helmholtz free energy:
+$$A = -Nk_BT\ln\!\left[\frac{4\pi\sinh(\beta\mu B)}{\beta\mu B}\right]$$
+</div>
+
+<h3>Magnetisation</h3>
+<div class="box">
+<p>Magnetisation is the total average magnetic moment along $B$:</p>
+$$M = -\left(\frac{\partial A}{\partial B}\right)_T = \frac{1}{\beta}\frac{\partial\ln Z_N}{\partial B} = \frac{N}{\beta}\frac{\partial}{\partial B}\!\left[\ln\sinh(\beta\mu B) - \ln(\beta\mu B)\right]$$
+$$= \frac{N}{\beta}\!\left[\beta\mu\coth(\beta\mu B) - \frac{\mu}{B}\cdot\frac{1}{1}\right]$$
+
+Using chain rule on $x = \beta\mu B$: $\partial x/\partial B = \beta\mu$, $\partial\ln Z_1/\partial B = \beta\mu\,L(x)$:
+
+$$\boxed{M = N\mu\,L(x) = N\mu\!\left[\coth(\beta\mu B) - \frac{1}{\beta\mu B}\right]}$$
+</div>
+
+<h3>Limits &amp; Curie Law</h3>
+<div class="box">
+<table>
+<tr><th>Regime</th><th>Condition</th><th>$L(x)$</th><th>Result</th></tr>
+<tr><td>Strong field / Low $T$</td><td>$x = \mu B/k_BT \gg 1$</td><td>$L(x)\to 1$</td><td>$M\to N\mu$ (saturation)</td></tr>
+<tr><td>Weak field / High $T$</td><td>$x \ll 1$</td><td>$L(x)\approx x/3$</td><td>$M = N\mu^2 B/(3k_BT)$ — Curie law</td></tr>
+</table>
+
+<h3>Susceptibility (Curie Law)</h3>
+$$\chi_m = \lim_{B\to 0}\left(\frac{\partial M}{\partial B}\right) = \frac{N\mu^2}{3k_BT} = \frac{C}{T}$$
+$$\boxed{C = \frac{N\mu^2}{3k_B}} \qquad \text{(Curie constant, classical dipoles)}$$
+
+<p>The graph of $M$ vs $\mu B/k_BT$ is an $S$-shaped curve: linear for small arguments, saturating at $N\mu$ for large arguments.</p>
+</div>
+
+<nav style="margin-top:2rem;">
+  <a href="../index.html">← Index</a> |
+  <a href="L23_Energy_Fluctuations_Canonical_Ensemble.html">← L23</a> |
+  <a href="L25_Probability_And_Bayes_Theorem.html">L25 →</a>
+</nav>
+</body>
+</html>

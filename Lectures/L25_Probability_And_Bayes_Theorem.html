@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>L25 – Bayes' Theorem, Quantum Magnetic Dipoles &amp; Spin-½ Paramagnetism</title>
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script>
+(function(){
+  function getPreferredTheme(){
+    try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  function updateToggleButtons(){
+    var isDark = document.documentElement.classList.contains('dark');
+    var label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    var icon = isDark ? '☀' : '🌙';
+    document.querySelectorAll('.theme-toggle').forEach(function(btn){
+      btn.textContent = icon;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
+  var theme = getPreferredTheme();
+  if (theme === 'dark') document.documentElement.classList.add('dark');
+  window.toggleTheme = function(){
+    var isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    updateToggleButtons();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateToggleButtons);
+  } else {
+    updateToggleButtons();
+  }
+})();
+</script>
+<link rel="stylesheet" href="../lectures.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html">← Index</a> |
+  <a href="L24_Two_Level_System_Entropy_PYQs.html">← L24</a> |
+  <a href="L26_Boltzmann_Statistics_Examples.html">L26 →</a>
+  |
+  <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+</nav>
+
+<h1>L25 – Bayes' Theorem, Quantum Magnetic Dipoles &amp; Spin-½ Paramagnetism</h1>
+<p><em>Topics: Bayes' theorem PYQ, Boltzmann statistics example, quantum magnetic dipoles, Brillouin function, spin-½ paramagnetism, Curie law, M–B and U–T graphs, Ising model intro</em></p>
+
+<h2>1. Bayes' Theorem — CSIR NET June 2023</h2>
+<div class="problem">
+Jar $J_1$ contains equal numbers of red, blue, and green balls. Jar $J_2$ contains equal numbers of red and blue balls only. The probability of choosing $J_1$ is twice that of choosing $J_2$. A ball picked at random turns out to be red. What is the probability it came from $J_1$?<br>
+(a) $2/3$ &ensp; (b) $3/5$ &ensp; (c) $2/5$ &ensp; (d) $4/7$
+</div>
+<div class="solution">
+<p><strong>Given:</strong> $P(R|J_1) = 1/3$, $P(R|J_2) = 1/2$, $P(J_1) = 2P(J_2)$.</p>
+<p>Since $P(J_1)+P(J_2)=1$: $P(J_1)=2/3$, $P(J_2)=1/3$.</p>
+
+<strong>Total Probability Theorem:</strong>
+$$P(R) = P(J_1)\cdot P(R|J_1) + P(J_2)\cdot P(R|J_2) = \frac{2}{3}\cdot\frac{1}{3} + \frac{1}{3}\cdot\frac{1}{2} = \frac{2}{9}+\frac{1}{6} = \frac{7}{18}$$
+
+<strong>Bayes' Theorem:</strong>
+$$P(J_1|R) = \frac{P(J_1)\cdot P(R|J_1)}{P(R)} = \frac{\frac{2}{3}\cdot\frac{1}{3}}{\frac{7}{18}} = \frac{\frac{2}{9}}{\frac{7}{18}} = \frac{2}{9}\cdot\frac{18}{7} = \boxed{\frac{4}{7}} \quad\textbf{Answer: (d)}$$
+</div>
+
+<h2>2. Boltzmann Statistics: 6 Distinguishable Particles in 3 Levels</h2>
+<div class="problem">
+6 distinguishable particles are distributed over three non-degenerate levels of energy $0, \varepsilon, 2\varepsilon$. Calculate the total number of microstates and find the energy of the most probable distribution.
+</div>
+<div class="solution">
+Each particle independently occupies one of 3 levels: $\Omega_\text{total} = 3^6 = 729$ microstates.
+
+Most probable distribution: since all levels are non-degenerate and particles are distinguishable (classical), each particle is equally likely to be in each level. The most probable distribution is 2 particles per level (equal occupancy). Energy: $2\times0 + 2\times\varepsilon + 2\times2\varepsilon = 6\varepsilon$.
+</div>
+
+<h2>3. Quantum Magnetic Dipoles</h2>
+<div class="box">
+<p>For $N$ quantum magnetic dipoles with total angular momentum quantum number $j$ and Landé $g$-factor $g_j$, in field $B$:</p>
+<p>Energy levels: $\varepsilon_{m_j} = -g_j\mu_B m_j B$ for $m_j = -j, -j+1,\ldots, j$ (total $2j+1$ levels per dipole).</p>
+
+<h3>Partition function</h3>
+<div class="derivation">
+$Z_1 = \sum_{m_j=-j}^{j} e^{\beta g_j\mu_B m_j B}$ (geometric series with ratio $e^\eta$, $\eta = g_j\mu_B\beta B$):
+$$\boxed{Z_1 = \frac{\sinh\!\left(\eta\left(j+\tfrac{1}{2}\right)\right)}{\sinh\!\left(\tfrac{\eta}{2}\right)}}, \qquad Z_N = [Z_1]^N \quad\text{(localized, distinguishable)}$$
+</div>
+
+<h3>Magnetisation &amp; Brillouin function</h3>
+$$M = \frac{1}{\beta}\frac{\partial\ln Z_N}{\partial B} = Ng_j\mu_B\frac{\partial\ln Z_1}{\partial\eta} = Ng_j\mu_B\!\left[(j+\tfrac{1}{2})\coth\!\left(\eta(j+\tfrac{1}{2})\right) - \tfrac{1}{2}\coth\!\left(\tfrac{\eta}{2}\right)\right]$$
+
+Define the <strong>Brillouin function</strong>:
+$$B_j(\eta) = \frac{1}{j}\!\left[\left(j+\frac{1}{2}\right)\coth\!\left(\eta\left(j+\frac{1}{2}\right)\right) - \frac{1}{2}\coth\!\left(\frac{\eta}{2}\right)\right]$$
+
+$$\boxed{M = Ng_j\mu_B j\,B_j(\eta)}$$
+
+<h3>Limits of $B_j(\eta)$</h3>
+<table>
+<tr><th>Regime</th><th>$\eta\left(j+\frac{1}{2}\right)$</th><th>$B_j(\eta)$</th><th>Result</th></tr>
+<tr><td>Strong field / Low $T$</td><td>$\gg 1$</td><td>$B_j\to 1$</td><td>$M\to Ng_j\mu_Bj$ (saturation)</td></tr>
+<tr><td>Weak field / High $T$</td><td>$\ll 1$</td><td>$B_j(\eta)\approx\dfrac{\eta(j+1)}{3}$</td><td>$M\propto B/T$ — Curie law</td></tr>
+</table>
+
+<h3>Curie law for quantum dipoles</h3>
+<p>In the weak-field limit $B_j(\eta)\approx\eta(j+1)/3$:</p>
+$$M = Ng_j\mu_Bj\cdot\frac{g_j\mu_B\beta B(j+1)}{3} = \frac{Ng_j^2\mu_B^2 j(j+1)\,B}{3k_BT}$$
+$$\chi_m = \frac{\partial M}{\partial B} = \frac{Ng_j^2\mu_B^2 j(j+1)}{3k_BT} = \frac{C}{T}$$
+$$\boxed{C = \frac{Ng_j^2\mu_B^2 j(j+1)}{3k_B}} \qquad\text{(quantum Curie constant)}$$
+
+<div class="note">
+For nuclei: replace $j\to$ shell model $j$, $\mu_B\to\mu_N$ (nuclear magneton). Since $\mu_N\ll\mu_B$, nuclear paramagnetism is much weaker than electronic — much lower temperatures are needed for the same degree of spin alignment.
+</div>
+</div>
+
+<h2>4. Spin-½ Paramagnetism (Quantum Magnetic Dipoles, $j=\frac{1}{2}$)</h2>
+<div class="box">
+<p>Spin-½: $m_s = \pm\frac{1}{2}$, $g_s \approx 2$. Energy: $\varepsilon = -\vec{\mu}_s\cdot\vec{B} = \pm\mu_BB$.</p>
+
+<h3>Partition function</h3>
+$$Z_1 = e^{-\beta\mu_BB} + e^{+\beta\mu_BB} = 2\cosh(\beta\mu_BB)$$
+$$\boxed{Z_N = \left[2\cosh(\beta\mu_BB)\right]^N}$$
+
+<h3>Internal energy</h3>
+$$U = -N\frac{\partial}{\partial\beta}\ln[2\cosh(\beta\mu_BB)] = -N\frac{2\sinh(\beta\mu_BB)\cdot\mu_BB}{2\cosh(\beta\mu_BB)}$$
+$$\boxed{U = -N\mu_BB\tanh(\beta\mu_BB)}$$
+
+<h3>Helmholtz free energy</h3>
+$$\boxed{A = -Nk_BT\ln[2\cosh(\beta\mu_BB)]}$$
+
+<h3>Magnetisation</h3>
+$$M = -\left(\frac{\partial A}{\partial B}\right)_T = Nk_BT\frac{2\sinh(\beta\mu_BB)\cdot\beta\mu_B}{2\cosh(\beta\mu_BB)} = N\mu_B\tanh(\beta\mu_BB)$$
+$$\boxed{M = N\mu_B\tanh\!\left(\frac{\mu_BB}{k_BT}\right)}$$
+
+<h3>Limits ($x = \beta\mu_BB$)</h3>
+<table>
+<tr><th>Regime</th><th>$\tanh(x)$</th><th>Result</th></tr>
+<tr><td>Strong field: $x\gg 1$</td><td>$\to 1$</td><td>$M\to N\mu_B$ (saturation)</td></tr>
+<tr><td>Weak field: $x\ll 1$</td><td>$\approx x$</td><td>$M = N\mu_B^2 B/(k_BT)$ — Curie law</td></tr>
+</table>
+
+<h3>Key graphs</h3>
+<table>
+<tr><th>Graph</th><th>Behaviour</th></tr>
+<tr><td>$M$ vs $B/T$</td><td>Linear for small $B/T$, saturates at $N\mu_B$</td></tr>
+<tr><td>$M$ vs $T$ (fixed $B$)</td><td>Starts at $N\mu_B$ (T=0), decays to 0 as $T\to\infty$</td></tr>
+<tr><td>$M$ vs $B$ (fixed $T$)</td><td>$S$-shaped (tanh): $-N\mu_B$ for $B\to-\infty$, $+N\mu_B$ for $B\to+\infty$</td></tr>
+<tr><td>$U$ vs $T$ (fixed $B$)</td><td>Starts at $-N\mu_BB$ (T=0), rises to 0 as $T\to\infty$</td></tr>
+<tr><td>$U$ vs $B$ (fixed $T$)</td><td>Peaks at 0 (when $B=0$), $\to -N\mu_BB$ for large $|B|$</td></tr>
+</table>
+</div>
+
+<h2>5. Introduction to the Ising Model</h2>
+<div class="box">
+<p>The Ising model is the simplest model for ferromagnetism. It replaces continuous classical dipoles with discrete spins $s_i = \pm 1$ on a lattice. Interactions included:</p>
+<ol>
+  <li><strong>Exchange interaction</strong> (dominant): between neighbouring spins via electrostatic (Pauli exclusion) and spin-spin coupling. If $J>0$ (ferromagnetic): parallel alignment preferred. If $J<0$ (antiferromagnetic): anti-parallel preferred.</li>
+  <li><strong>External field interaction</strong>: spin aligned with $B$ has lower energy (often set to zero in the basic model).</li>
+</ol>
+<p>The Hamiltonian is:</p>
+$$\mathcal{H} = -J\sum_{\langle i,j\rangle} s_i s_j - B\sum_i s_i$$
+<p>where $\langle i,j\rangle$ denotes nearest-neighbour pairs. The Ising model will be developed further in L27.</p>
+</div>
+
+<nav style="margin-top:2rem;">
+  <a href="../index.html">← Index</a> |
+  <a href="L24_Two_Level_System_Entropy_PYQs.html">← L24</a> |
+  <a href="L26_Boltzmann_Statistics_Examples.html">L26 →</a>
+</nav>
+</body>
+</html>

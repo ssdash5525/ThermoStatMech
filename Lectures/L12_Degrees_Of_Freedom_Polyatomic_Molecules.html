@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>L12 – Polyatomic Molecules, Thermodynamic Potentials &amp; Maxwell Relations</title>
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script>
+(function(){
+  function getPreferredTheme(){
+    try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  function updateToggleButtons(){
+    var isDark = document.documentElement.classList.contains('dark');
+    var label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    var icon = isDark ? '☀' : '🌙';
+    document.querySelectorAll('.theme-toggle').forEach(function(btn){
+      btn.textContent = icon;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
+  var theme = getPreferredTheme();
+  if (theme === 'dark') document.documentElement.classList.add('dark');
+  window.toggleTheme = function(){
+    var isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    updateToggleButtons();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateToggleButtons);
+  } else {
+    updateToggleButtons();
+  }
+})();
+</script>
+<link rel="stylesheet" href="../lectures.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html">← Index</a>
+  |
+  <a href="L11_Entropy_Calculations.html">← L11</a>
+  |
+  <a href="L13_Applications_Of_Maxwell_Relations.html">L13 →</a>
+  |
+  <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+</nav>
+<h1>Lecture 12 – Polyatomic Molecules, Thermodynamic Potentials &amp; Maxwell Relations</h1>
+<p><em>CSIR NET Physical Science — Thermodynamics, KTG &amp; Statistical Mechanics</em></p>
+
+<h2>1. Advanced Equipartition — Polyatomic Hamiltonians</h2>
+
+<h3>Non-linear Triatomic Molecule (e.g. H₂O) with 1 Vibrational Mode Active</h3>
+<div class="note">
+<em>[Diagram: Triangular molecule — 3 atoms at vertices of an equilateral triangle, connected by springs (vibrational modes).]</em>
+$$\mathcal{H} = \underbrace{\frac{p_x^2}{2m}+\frac{p_y^2}{2m}+\frac{p_z^2}{2m}}_{\text{translational}} + \underbrace{\frac{L_x^2}{2I_x}+\frac{L_y^2}{2I_y}+\frac{L_z^2}{2I_z}}_{\text{rotational}} + \underbrace{k_BT}_{\text{1 mode of vibration}}$$
+<p>DOF count: $f = 6$ (rigid: 3 trans + 3 rot) + $1 \times 2 = 2$ (vibrational) = 8 total at high $T$ when 1 mode activated.</p>
+<p>Average energy: $U = 3\cdot\frac{k_BT}{2} + 3\cdot\frac{k_BT}{2} + k_BT = 4k_BT$; $C_V = 4k_B$ per molecule.</p>
+</div>
+
+<h3>Linear Triatomic Molecule (e.g. CO₂) at High Temperature</h3>
+<div class="note">
+<em>[Diagram: Three atoms in a line O=C=O; bending modes shown perpendicular to molecular axis; stretching modes along axis.]</em>
+<p>At high temperature (all modes active): $f = 3N - K = 3\times3 - 0 = 9$</p>
+$$\mathcal{H} = \frac{p_x^2}{2m}+\frac{p_y^2}{2m}+\frac{p_z^2}{2m} + \frac{L_x^2}{2I_x}+\frac{L_y^2}{2I_y} + \underbrace{k_BT+k_BT+k_BT+k_BT}_{4\text{ vibrational modes}}$$
+<p>$U = \frac{5}{2}k_BT + 4k_BT = \frac{13}{2}k_BT$; total $f = 5 + 4\times2 = 13$ (each vib. mode counts as 2 DOF).</p>
+<p><strong>Diatomic molecule at room temperature</strong> ($f = 5$, rigid bonds): $U = \frac{5}{2}k_BT = 3k_BT$ ← corrected to $U = 3k_BT$ for non-linear triatomic at room temp: $f = 6$, $U = 3k_BT$.</p>
+</div>
+
+<h2>2. T-S Diagram Problem</h2>
+
+<div class="problem">
+<strong>Q (CSIR NET):</strong> Two heat engines A and B with efficiencies $\eta_A$ and $\eta_B$ are shown on the same T-S diagram. Both cycles are rectangular. Cycle ABCD (engine A) has $Q_\text{abs} = 6\alpha^2$ and work $W_A = 3\alpha^2$. Cycle PQRS (engine B) has $Q_\text{abs} = 12\alpha^2$ and work $W_B = 3\alpha^2$. Then:
+<br>(a) $2\eta_A = \eta_B$ &nbsp; (b) $\eta_A = \eta_B$ &nbsp; (c) $\eta_A = 3\eta_B$ &nbsp; <strong>(d) $\eta_A = 2\eta_B$</strong>
+</div>
+<div class="solution">
+$$\eta_A = \frac{W_A}{Q_{\text{abs},A}} = \frac{3\alpha^2}{6\alpha^2} = \frac{1}{2}$$
+$$\eta_B = \frac{W_B}{Q_{\text{abs},B}} = \frac{3\alpha^2}{12\alpha^2} = \frac{1}{4}$$
+$$\eta_B = \frac{\eta_A}{2} \implies \boxed{\eta_A = 2\eta_B} \quad\textbf{Answer: (d)}$$
+</div>
+
+<h2>3. Thermodynamic Potentials</h2>
+
+<div class="note">
+<strong>Properties of a Thermodynamic Potential:</strong>
+<ol>
+  <li>State function (path-independent)</li>
+  <li>Extensive quantity (scales with system size)</li>
+  <li>Exact differential equation — satisfies $\dfrac{\partial M}{\partial y} = \dfrac{\partial N}{\partial x}$ where $dF = M\,dx + N\,dy$</li>
+</ol>
+</div>
+
+<h3>Exact Differentials — Test</h3>
+<div class="note">
+For $F = F(x,y)$:
+$$dF = \underbrace{\left(\frac{\partial F}{\partial x}\right)_y}_{M}\,dx + \underbrace{\left(\frac{\partial F}{\partial y}\right)_x}_{N}\,dy = M\,dx + N\,dy$$
+<p><strong>Exactness condition:</strong> $\dfrac{\partial M}{\partial y} = \dfrac{\partial N}{\partial x}$ (Converse also true)</p>
+</div>
+
+<h4>Examples</h4>
+<div class="derivation">
+<p><strong>Ex 1:</strong> $dZ = P^2\,dV - V^2\,dP$. Here $M = P^2$, $N = -V^2$.</p>
+$$\frac{\partial(P^2)}{\partial P} = 2P \neq \frac{\partial(-V^2)}{\partial V} = -2V \implies \text{NOT exact} \implies Z \text{ is not a thermodynamic potential.}$$
+
+<p><strong>Ex 2:</strong> $RZ = \left(P+\dfrac{a}{R}\right)(V-b)$ (like van der Waals equation), so $Z = \dfrac{1}{R}\left(P+\dfrac{a}{R}\right)(V-b)$</p>
+$$dZ = \frac{dP}{R}(V-b) + \left(P+\frac{a}{R}\right)\frac{dV}{R}$$
+$$\frac{\partial}{\partial P}\left[\left(P+\frac{a}{R}\right)\frac{1}{R}\right] = \frac{1}{R}; \quad \frac{\partial}{\partial V}\left[\frac{V-b}{R}\right] = \frac{1}{R} \checkmark \implies \text{Exact} \implies Z \text{ is a thermodynamic potential.}$$
+
+<p><strong>Ex 3:</strong> $(3x^2y+2)\,dx + (x^3+y)\,dy = 0$.</p>
+$$\frac{\partial M}{\partial y} = 3x^2 = \frac{\partial N}{\partial x} = 3x^2 \checkmark \implies \text{Exact.}$$
+</div>
+
+<h3>Types of Thermodynamic Potentials</h3>
+<table>
+<tr><th>#</th><th>Potential</th><th>Symbol</th><th>Definition</th><th>Differential</th><th>Natural Variables</th></tr>
+<tr><td>1</td><td>Internal Energy</td><td>$U$</td><td>—</td><td>$dU = T\,dS - P\,dV$</td><td>$(S,\,V)$</td></tr>
+<tr><td>2</td><td>Enthalpy</td><td>$H$</td><td>$U + PV$</td><td>$dH = T\,dS + V\,dP$</td><td>$(S,\,P)$</td></tr>
+<tr><td>3</td><td>Helmholtz Free Energy</td><td>$F$ (or $A$)</td><td>$U - TS$</td><td>$dF = -P\,dV - S\,dT$</td><td>$(T,\,V)$</td></tr>
+<tr><td>4</td><td>Gibbs Free Energy</td><td>$G$</td><td>$F+PV = H-TS$</td><td>$dG = V\,dP - S\,dT$</td><td>$(T,\,P)$</td></tr>
+</table>
+
+<h3>(1) Internal Energy $U$</h3>
+<div class="note">
+Properties: State function, extensive, exact.
+$$\left(\frac{\partial U}{\partial V}\right)_T = 0, \quad \left(\frac{\partial U}{\partial P}\right)_T = 0 \quad \text{(ideal gas)}$$
+$$\Delta U = C_V\Delta T = nC_{V,m}\Delta T$$
+Fundamental inequality: $dU \leq T\,dS - P\,dV$; at equilibrium (constant $S,V$): $dU \leq 0$
+</div>
+
+<h3>(2) Enthalpy $H = U + PV$</h3>
+<div class="derivation">
+$$dH = dU + P\,dV + V\,dP = (dQ - P\,dV) + P\,dV + V\,dP = dQ + V\,dP$$
+<p>At constant pressure: $\boxed{dH = (dQ)_P}$ → enthalpy equals heat exchanged at constant pressure.</p>
+$$dH \leq T\,dS + V\,dP; \quad\text{At equilibrium (const }S,P): dH \leq 0$$
+<p>For ideal gas: $(\partial H/\partial P)_T = 0$, $\Delta H = C_p\Delta T = nC_{p,m}\Delta T$ (in any process)</p>
+</div>
+
+<h3>(3) Helmholtz Free Energy $F = U - TS$</h3>
+<div class="derivation">
+$$dF = dU - T\,dS - S\,dT \leq (T\,dS - P\,dV) - T\,dS - S\,dT$$
+$$\boxed{dF \leq -P\,dV - S\,dT}$$
+<p>At isothermal ($T = \text{const}$): $dF \leq -P\,dV = -dW \implies \boxed{dW \leq -dF}$</p>
+<p>Physical meaning: for an isothermal process, the work done by the system is at most the decrease in Helmholtz free energy. $F$ = maximum work available at constant $T$.</p>
+<p>At equilibrium (const $T$, $V$): $dF \leq 0$ (Helmholtz free energy is minimised).</p>
+</div>
+
+<h3>(4) Gibbs Free Energy $G = H - TS = F + PV$</h3>
+<div class="derivation">
+$$dG = dF + P\,dV + V\,dP = -P\,dV - S\,dT + P\,dV + V\,dP$$
+$$\boxed{dG = V\,dP - S\,dT}$$
+<p>At constant $T$ and $P$: $dG \leq 0$ (Gibbs free energy minimised at equilibrium).</p>
+</div>
+
+<div class="result">
+<table>
+<tr><th>$dG$ condition</th><th>Process type</th></tr>
+<tr><td>$dG < 0$</td><td>Spontaneous process</td></tr>
+<tr><td>$dG = 0$</td><td>Reversible / Equilibrium</td></tr>
+<tr><td>$dG > 0$</td><td>Non-spontaneous process</td></tr>
+</table>
+$G$ = maximum non-PV work available at constant $T$ and $P$ (e.g. electrical work in batteries, chemical reactions).
+</div>
+
+<h2>4. Maxwell Relations</h2>
+
+<div class="derivation">
+<p>Since each thermodynamic potential is an exact differential ($\partial^2 F/\partial x\,\partial y = \partial^2 F/\partial y\,\partial x$):</p>
+</div>
+
+<div class="result">
+<table>
+<tr><th>#</th><th>From potential</th><th>Maxwell Relation</th></tr>
+<tr><td>1st</td><td>$dU = T\,dS - P\,dV$</td><td>$\left(\dfrac{\partial T}{\partial V}\right)_S = -\left(\dfrac{\partial P}{\partial S}\right)_V$</td></tr>
+<tr><td>2nd</td><td>$dH = T\,dS + V\,dP$</td><td>$\left(\dfrac{\partial T}{\partial P}\right)_S = +\left(\dfrac{\partial V}{\partial S}\right)_P$</td></tr>
+<tr><td>3rd</td><td>$dF = -P\,dV - S\,dT$</td><td>$\left(\dfrac{\partial P}{\partial T}\right)_V = +\left(\dfrac{\partial S}{\partial V}\right)_T$</td></tr>
+<tr><td>4th</td><td>$dG = V\,dP - S\,dT$</td><td>$\left(\dfrac{\partial V}{\partial T}\right)_P = -\left(\dfrac{\partial S}{\partial P}\right)_T$</td></tr>
+</table>
+</div>
+
+<h3>Memory Trick — Circle Diagram</h3>
+<div class="note">
+<em>[Diagram: Circle with $T$ at top, $S$ at bottom, $P$ on left, $V$ on right. For each Maxwell relation, draw an arrow from numerator variable to denominator variable — if clockwise direction → positive sign; if anticlockwise → negative sign.]</em>
+<br>
+<table>
+<tr><th>Relation #</th><th>Direction</th><th>Sign</th></tr>
+<tr><td>1st: $(\partial T/\partial V)_S$</td><td>Clockwise (T→V)</td><td>$-$</td></tr>
+<tr><td>2nd: $(\partial T/\partial P)_S$</td><td>Anticlockwise (T→P)</td><td>$+$</td></tr>
+<tr><td>3rd: $(\partial S/\partial V)_T$</td><td>Anticlockwise (S→V)</td><td>$+$</td></tr>
+<tr><td>4th: $(\partial S/\partial P)_T$</td><td>Clockwise (S→P)</td><td>$-$</td></tr>
+</table>
+</div>
+
+<h2>5. Application of Maxwell Relations</h2>
+
+<h3>Application (1): Proof that $(\partial U/\partial V)_T = 0$ for Ideal Gas</h3>
+<div class="derivation">
+<p>From the fundamental relation: $dU = T\,dS - P\,dV$, differentiating with respect to $V$ at constant $T$:</p>
+$$\left(\frac{\partial U}{\partial V}\right)_T = T\underbrace{\left(\frac{\partial S}{\partial V}\right)_T}_{=\,(\partial P/\partial T)_V\,\text{(3rd Maxwell)}} - P$$
+$$= T\left(\frac{\partial P}{\partial T}\right)_V - P$$
+<p>For ideal gas: $PV = nRT \Rightarrow P = nRT/V \Rightarrow (\partial P/\partial T)_V = nR/V$</p>
+$$\left(\frac{\partial U}{\partial V}\right)_T = T\cdot\frac{nR}{V} - P = \frac{nRT}{V} - P = P - P = \boxed{0} \checkmark$$
+</div>
+
+</body>
+</html>

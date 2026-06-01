@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>L34 – Fermi Gas PYQs &amp; Random Walk</title>
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script>
+(function(){
+  function getPreferredTheme(){
+    try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  function updateToggleButtons(){
+    var isDark = document.documentElement.classList.contains('dark');
+    var label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    var icon = isDark ? '☀' : '🌙';
+    document.querySelectorAll('.theme-toggle').forEach(function(btn){
+      btn.textContent = icon;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
+  var theme = getPreferredTheme();
+  if (theme === 'dark') document.documentElement.classList.add('dark');
+  window.toggleTheme = function(){
+    var isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    updateToggleButtons();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateToggleButtons);
+  } else {
+    updateToggleButtons();
+  }
+})();
+</script>
+<link rel="stylesheet" href="../lectures.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html">← Index</a> |
+  <a href="L33_Fermi_Gas_Density_Of_States_And_Fermi_Energy.html">← L33</a> |
+  <a href="L35_Random_Walk_Problems_And_Black_Body_Radiation.html">L35 →</a>
+  |
+  <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+</nav>
+
+<h1>L34 – Fermi Gas PYQs &amp; Random Walk</h1>
+<p><em>Topics: Fermi energy scaling PYQs, 1D random walk theory, binomial distribution, mean and variance derivations, triangular lattice PYQ</em></p>
+
+<h2>1. Fermi Energy Scaling PYQs</h2>
+
+<div class="problem">
+<strong>Q1:</strong> The volume of a 3D free Fermi gas is decreased by a factor of 8 at zero temperature. Its Fermi energy changes by a factor of:<br>
+(a) 8 &ensp; (b) 4 &ensp; (c) 2 &ensp; (d) 1/3
+</div>
+<div class="solution">
+Using $\varepsilon_F \propto \rho^{s/d}$ with $s=2$, $d=3$: $\varepsilon_F \propto \rho^{2/3}$
+
+Volume decreases by 8 $\Rightarrow$ density increases by 8: $\rho' = 8\rho$.
+$$\frac{\varepsilon_F'}{\varepsilon_F} = \left(\frac{\rho'}{\rho}\right)^{2/3} = (8)^{2/3} = (2^3)^{2/3} = 2^2 = \boxed{4} \quad\textbf{Answer: (b)}$$
+</div>
+
+<div class="problem">
+<strong>Q2:</strong> An ideal gas of non-relativistic fermions in 3D is at 0 K. Both the number density $\rho$ and mass $m$ of the particles are doubled. The Fermi energy is amplified by a factor of:<br>
+(a) $2^{1/2}$ &ensp; (b) $1$ &ensp; (c) $2^{1/3}$ &ensp; (d) $1/2^{1/3}$
+</div>
+<div class="solution">
+$\varepsilon_F \propto \dfrac{\rho^{s/d}}{m} = \dfrac{\rho^{2/3}}{m}$. New: $\rho' = 2\rho$, $m' = 2m$:
+$$\frac{\varepsilon_F'}{\varepsilon_F} = \frac{(2\rho)^{2/3}}{2m}\cdot\frac{m}{\rho^{2/3}} = \frac{2^{2/3}}{2} = \frac{1}{2^{1/3}} = \boxed{2^{-1/3}} \quad\textbf{Answer: (d)}$$
+</div>
+
+<h2>2. Random Walk — Theory</h2>
+<div class="box">
+<p><strong>Setup (1D):</strong> A walker starts at $x=0$. Each step is independent. Step length $= \ell$.</p>
+<ul>
+  <li>Probability of a forward step: $p$</li>
+  <li>Probability of a backward step: $q = 1-p$</li>
+  <li>Total steps: $N = n_1 + n_2$ (large)</li>
+</ul>
+
+<h3>Probability Distribution (Binomial)</h3>
+<p>The probability of taking exactly $n_1$ forward steps in $N$ total:</p>
+$$\boxed{P(n_1) = {}^NC_{n_1}\,p^{n_1}\,q^{N-n_1}} \quad\text{(Binomial distribution)}$$
+
+<p>Equivalently, the probability of exactly $n_2$ backward steps:</p>
+$$P(n_2) = {}^NC_{n_2}\,q^{n_2}\,p^{N-n_2} = P(n_1) \quad \text{(same expression)}$$
+
+<h3>Position</h3>
+$$x = (n_1 - n_2)\ell = m\ell \quad\text{where } m = n_1 - n_2$$
+</div>
+
+<h2>3. Worked Problems ($N = 10{,}000$, step $\ell = 1$ m)</h2>
+<div class="example">
+<strong>(i) Probability of exactly 50 forward steps:</strong>
+$$P(50) = {}^{10000}C_{50}\,p^{50}\,q^{9950}$$
+
+<strong>(ii) Probability of exactly 50 backward steps:</strong>
+$$P(50\text{ back}) = {}^{10000}C_{50}\,q^{50}\,p^{9950}$$
+
+<strong>(iii) Probability of returning to starting position after 10,000 steps:</strong>
+$x = 0 \Rightarrow m = 0 \Rightarrow n_1 = n_2 = 5000$
+$$P = {}^{10000}C_{5000}\,p^{5000}\,q^{5000}$$
+
+<strong>(iv) Probability of being 100 m forward after 10,000 steps:</strong>
+$x = 100\,\text{m}$, $\ell=1\,\text{m}$ $\Rightarrow m = 100 \Rightarrow n_1 - n_2 = 100$, $n_1+n_2=10000$
+$\Rightarrow n_1 = 5050$, $n_2 = 4950$
+$$P = {}^{10000}C_{5050}\,p^{5050}\,q^{4950}$$
+</div>
+
+<h2>4. Mean Values — Derivations</h2>
+<div class="box">
+<h3>Mean of $n_1$</h3>
+<div class="derivation">
+$$\bar{n}_1 = \sum_{n_1} n_1\,P(n_1) = \sum_{n_1} n_1\,{}^NC_{n_1}\,p^{n_1}\,q^{n_2}$$
+
+Using $n_1 p^{n_1} = p\dfrac{d}{dp}(p^{n_1})$:
+$$\bar{n}_1 = p\frac{d}{dp}\!\left[\sum_{n_1}{}^NC_{n_1}\,p^{n_1}\,q^{n_2}\right] = p\frac{d}{dp}(p+q)^N = Np(p+q)^{N-1} = Np$$
+</div>
+$$\boxed{\bar{n}_1 = Np, \quad \bar{n}_2 = Nq}$$
+
+<h3>Mean displacement</h3>
+$$\bar{m} = \bar{n}_1 - \bar{n}_2 = N(p-q), \qquad \boxed{\bar{x} = N(p-q)\ell}$$
+</div>
+
+<h2>5. Variance — Derivations</h2>
+<div class="box">
+<h3>Variance of $n_1$</h3>
+<div class="derivation">
+$$\overline{n_1^2} = \sum_{n_1} n_1^2\,{}^NC_{n_1}\,p^{n_1}\,q^{n_2}$$
+
+Using $n_1^2 p^{n_1} = p\dfrac{d}{dp}\!\left[p\dfrac{d}{dp}p^{n_1}\right]$ and applying twice:
+$$\overline{n_1^2} = p\frac{d}{dp}\!\left[p\frac{d}{dp}(p+q)^N\right] = p\frac{d}{dp}\!\left[Np(p+q)^{N-1}\right]$$
+$$= Np\!\left[(p+q)^{N-1} + p(N-1)(p+q)^{N-2}\right] = Np\!\left[1 + p(N-1)\right] = Np + N^2p^2 - Np^2 = Npq + N^2p^2$$
+
+$$(\Delta n_1)^2 = \overline{n_1^2} - (\bar{n}_1)^2 = Npq + N^2p^2 - N^2p^2 = \boxed{Npq}$$
+</div>
+
+<h3>Variance of displacement</h3>
+<p>Since $m = n_1 - n_2 = 2n_1 - N$ (as $n_2 = N - n_1$), $\Delta m = 2\Delta n_1$:</p>
+$$(\Delta m)^2 = 4(\Delta n_1)^2 = \boxed{4Npq}$$
+$$(\Delta x)^2 = (\Delta m\ell)^2 = \boxed{4Npq\ell^2}$$
+</div>
+
+<h2>6. Summary Table</h2>
+<div class="key">
+<table>
+<tr><th>Quantity</th><th>Mean</th><th>Variance</th></tr>
+<tr><td>Forward steps $n_1$</td><td>$\bar{n}_1 = Np$</td><td>$(\Delta n_1)^2 = Npq$</td></tr>
+<tr><td>Backward steps $n_2$</td><td>$\bar{n}_2 = Nq$</td><td>$(\Delta n_2)^2 = Npq$</td></tr>
+<tr><td>Net displacement $m = n_1-n_2$</td><td>$\bar{m} = N(p-q)$</td><td>$(\Delta m)^2 = 4Npq$</td></tr>
+<tr><td>Position $x = m\ell$</td><td>$\bar{x} = N(p-q)\ell$</td><td>$(\Delta x)^2 = 4Npq\ell^2$</td></tr>
+</table>
+
+For unbiased walk ($p = q = 1/2$): $\bar{x} = 0$, $(\Delta x)^2 = N\ell^2$ $\Rightarrow$ $x_\text{rms} = \sqrt{N}\,\ell$ — diffusion!
+</div>
+
+<h2>7. PYQ — Biased Random Walk</h2>
+<div class="problem">
+A random walker takes a step of unit length in the (+)ve direction with probability $p = 2/3$ and in the (−)ve direction with probability $q = 1/3$. The mean displacement after $n$ steps is:<br>
+(a) $n/3$ &ensp; (b) $n/8$ &ensp; (c) $2n/3$ &ensp; (d) $0$
+</div>
+<div class="solution">
+$$\bar{x} = n(p-q)\ell = n\!\left(\frac{2}{3}-\frac{1}{3}\right)\times1 = \boxed{\frac{n}{3}} \quad\textbf{Answer: (a)}$$
+</div>
+
+<h2>8. PYQ — 2D Triangular Lattice (CSIR NET)</h2>
+<div class="problem">
+A random walker on an infinite 2D triangular lattice moves to any of the nearest-neighbour sites with equal probability. What is the probability of returning to the starting position at the end of exactly 3 steps?<br>
+(a) $1/36$ &ensp; (b) $1/216$ &ensp; (c) $1/18$ &ensp; (d) $1/12$
+</div>
+<div class="solution">
+<p>Each site of a triangular lattice has 6 nearest neighbours.</p>
+<ul>
+  <li><strong>Step 1:</strong> Any direction — probability $= 6/6 = 1$.</li>
+  <li><strong>Step 2:</strong> Must land on a site that shares a neighbour with the origin. On a triangular lattice, exactly 2 of the 6 neighbours of the current site are also adjacent to the origin. Probability $= 2/6 = 1/3$.</li>
+  <li><strong>Step 3:</strong> From this 2nd-step site, exactly 1 of its 6 neighbours is the origin. Probability $= 1/6$.</li>
+</ul>
+$$P = 1 \times \frac{1}{3} \times \frac{1}{6} = \boxed{\frac{1}{18}} \quad\textbf{Answer: (c)}$$
+</div>
+
+<nav style="margin-top:2rem;">
+  <a href="../index.html">← Index</a> |
+  <a href="L33_Fermi_Gas_Density_Of_States_And_Fermi_Energy.html">← L33</a> |
+  <a href="L35_Random_Walk_Problems_And_Black_Body_Radiation.html">L35 →</a>
+</nav>
+</body>
+</html>

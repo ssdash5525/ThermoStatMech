@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>L31 – Bose-Einstein Condensation</title>
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script>
+(function(){
+  function getPreferredTheme(){
+    try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  function updateToggleButtons(){
+    var isDark = document.documentElement.classList.contains('dark');
+    var label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    var icon = isDark ? '☀' : '🌙';
+    document.querySelectorAll('.theme-toggle').forEach(function(btn){
+      btn.textContent = icon;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
+  var theme = getPreferredTheme();
+  if (theme === 'dark') document.documentElement.classList.add('dark');
+  window.toggleTheme = function(){
+    var isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    updateToggleButtons();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateToggleButtons);
+  } else {
+    updateToggleButtons();
+  }
+})();
+</script>
+<link rel="stylesheet" href="../lectures.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html">← Index</a> |
+  <a href="L30_Classical_And_Quantum_Statistics_Problems.html">← L30</a> |
+  <a href="L32_Fermi_Gas_Fermi_Dirac_Distribution.html">L32 →</a>
+  |
+  <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+</nav>
+
+<h1>L31 – Bose-Einstein Condensation</h1>
+<p><em>Topics: BEC definition, condensation mechanism, critical temperature, condensate fraction, He⁴ PYQ, fermion vs boson identification, wavefunction overlap</em></p>
+
+<h2>1. What is Bose-Einstein Condensation?</h2>
+<div class="box">
+<p>For the ideal Bose gas: $0 \leq z \leq 1$.</p>
+<p>A <strong>Bose-Einstein Condensate (BEC)</strong> is a state of matter formed when a gas of bosons at low densities is cooled to temperatures very close to absolute zero. Under these conditions, a macroscopic fraction of bosons occupies the <em>lowest</em> quantum state (ground state, $\varepsilon = 0$), with the same quantum mechanical wavefunction — they "condense" in momentum space.</p>
+<ul>
+  <li>BEC is often called the <strong>5th state of matter</strong> (after solid, liquid, gas, plasma).</li>
+  <li>Atoms are chilled to such low energies that they condense into a single quantum state.</li>
+  <li>First experimentally realised in 1995 (Cornell &amp; Wieman with $^{87}$Rb; Ketterle with Na).</li>
+</ul>
+<p>Key signature: as $T$ decreases through $T_c$, the fugacity $z \to 1$, $\alpha \to 0$, and $\mu \to 0^-$. At $T < T_c$, $\mu$ is pinned at 0.</p>
+</div>
+
+<h2>2. BEC Mechanism — Cooling Bosons</h2>
+<div class="box">
+<table>
+<tr><th>Temperature</th><th>Ground-state population $n_g$</th><th>Excited-state population $n_e$</th></tr>
+<tr><td>$T \gg T_c$</td><td>$\approx 0$</td><td>$\approx n$ (all bosons in excited states)</td></tr>
+<tr><td>$T = T_c$</td><td>$0$ (just begins)</td><td>$= n$ (critical point)</td></tr>
+<tr><td>$T_c > T > 0$</td><td>$n\!\left[1-(T/T_c)^{3/2}\right]$</td><td>$n(T/T_c)^{3/2}$</td></tr>
+<tr><td>$T = 0$</td><td>$= n$ (all bosons in ground state)</td><td>$0$</td></tr>
+</table>
+<div class="note">A very small temperature decrease near $T_c$ can trigger a rapid cascade of bosons into the ground state — the phase transition is sharp.</div>
+</div>
+
+<h2>3. Critical Temperature $T_c$</h2>
+<div class="box">
+<p>At $T = T_c$, all particles are still in excited states ($n_g = 0$, $n = n_e$), and $z = z_\text{max} = 1$ ($\Sigma_1 = 2.61$):</p>
+$$n = \frac{g_s V}{h^3}(2\pi mk_BT_c)^{3/2}\times 2.61$$
+
+Solving for $T_c$:
+$$(2\pi mk_BT_c)^{3/2} = \frac{nh^3}{2.61\,g_s V} \;\Rightarrow\; 2\pi mk_BT_c = \left(\frac{nh^3}{2.61\,g_s V}\right)^{2/3}$$
+
+$$\boxed{T_c = \frac{1}{2\pi mk_B}\left(\frac{nh^3}{2.61\,g_s V}\right)^{2/3}}$$
+
+<p>Key scalings:</p>
+$$\boxed{T_c \propto \frac{1}{m}} \qquad \boxed{T_c \propto \rho^{2/3}} \quad\text{where } \rho = n/V \text{ is number density}$$
+
+($T_c \propto \rho^{s/d}$ in general, where $s$ = power in dispersion and $d$ = dimension; for 3D non-rel: $s/d = 2/3$.)
+</div>
+
+<h2>4. Condensate Fraction</h2>
+<div class="box">
+<p>For $T < T_c$: total bosons split into ground-state ($n_g$) and excited-state ($n_e$) populations:</p>
+$$n = n_g + n_e, \qquad n_e = \frac{2.61\,g_s V}{h^3}(2\pi mk_BT)^{3/2}$$
+
+Dividing by the expression for $n$ at $T_c$:
+$$\frac{n_e}{n} = \left(\frac{T}{T_c}\right)^{3/2} \;\Rightarrow\; \frac{n_g}{n} = 1 - \frac{n_e}{n}$$
+
+$$\boxed{\frac{n_g}{n} = 1 - \left(\frac{T}{T_c}\right)^{3/2}} \qquad T \leq T_c$$
+
+<div class="example">
+<strong>Numerical example:</strong> $T_c = 50\,\text{K}$, $T = 40\,\text{K}$:
+$$\frac{n_g}{n} = 1 - \left(\frac{40}{50}\right)^{3/2} = 1 - (0.8)^{3/2} = 1 - 0.716 = 0.284 \approx \mathbf{29\%}$$
+</div>
+
+<div class="result">
+At $T = T_c$: $n_g = 0$ (no condensate — BEC just begins).<br>
+At $T = 0$: $n_g = n$ (entire system in ground state).
+</div>
+</div>
+
+<h2>5. PYQ — BEC Temperature Scaling (CSIR NET June 2012)</h2>
+<div class="problem">
+Bose-Einstein condensation occurs in liquid He$^4$ at ambient pressure at $2.17\,\text{K}$. At what temperature will BEC occur in He$^4$ in the gaseous state, whose density is 1000 times smaller than liquid He$^4$?<br>
+(a) $2.17\,\text{mK}$ &ensp; (b) $21.7\,\text{mK}$ &ensp; (c) $2.17\,\mu\text{K}$ &ensp; (d) $21.7\,\mu\text{K}$
+</div>
+<div class="solution">
+Since $T_c \propto \rho^{2/3}$ and $\rho_\text{gas} = \rho_\text{liq}/1000$:
+$$\frac{T_c(\text{gas})}{T_c(\text{liq})} = \left(\frac{\rho_\text{gas}}{\rho_\text{liq}}\right)^{2/3} = \left(\frac{1}{1000}\right)^{2/3} = \frac{1}{100}$$
+$$T_c(\text{gas}) = \frac{2.17\,\text{K}}{100} = 0.0217\,\text{K} = \boxed{21.7\,\text{mK}} \quad\textbf{Answer: (b)}$$
+</div>
+
+<h2>6. PYQ — Which Atom Cannot Exhibit BEC?</h2>
+<div class="problem">
+Which of the following atoms cannot exhibit Bose-Einstein condensation?<br>
+(a) $^1$H$_1$ &ensp; (b) $^4$He$_2$ &ensp; (c) $^{23}$Na$_{11}$ &ensp; (d) $^{30}$K$_{19}$
+</div>
+<div class="solution">
+<p>Rule: An atom is a boson if $n_p + n_e + n_n = $ even; a fermion if odd. Only bosons can exhibit BEC.</p>
+<table>
+<tr><th>Atom</th><th>$n_p$</th><th>$n_n$</th><th>$n_e$</th><th>Total</th><th>Type</th></tr>
+<tr><td>$^1$H$_1$</td><td>1</td><td>0</td><td>1</td><td>2 (even)</td><td>Boson ✓</td></tr>
+<tr><td>$^4$He$_2$</td><td>2</td><td>2</td><td>2</td><td>6 (even)</td><td>Boson ✓</td></tr>
+<tr><td>$^{23}$Na$_{11}$</td><td>11</td><td>12</td><td>11</td><td>34 (even)</td><td>Boson ✓</td></tr>
+<tr><td>$^{30}$K$_{19}$</td><td>19</td><td>11</td><td>19</td><td>49 (odd)</td><td><strong>Fermion ✗</strong></td></tr>
+</table>
+$$\boxed{^{30}\text{K}_{19}\text{ is a fermion — cannot exhibit BEC.}} \quad\textbf{Answer: (d)}$$
+</div>
+
+<h2>7. PYQ — Properties of Particles in BEC</h2>
+<div class="problem">
+In BEC, the particles:<br>
+(a) Have strong interparticle attraction &ensp;
+(b) Have overlapping wavefunctions ✓<br>
+(c) Condense in real space &ensp;
+(d) Have large and positive chemical potential
+</div>
+<div class="solution">
+<p><strong>(a)</strong> Wrong — BEC occurs in <em>dilute</em> gases where interactions are weak.</p>
+<p><strong>(b)</strong> Correct ✓ — BEC happens when $\lambda_\text{th} \gtrsim (V/n)^{1/3}$: wavefunctions overlap and particles "lose their individual identity."</p>
+<p><strong>(c)</strong> Wrong — BEC is a condensation in <em>momentum space</em> (all particles in $\vec{p}=0$ state), not real space.</p>
+<p><strong>(d)</strong> Wrong — For bosons: $\alpha = +$ve, $\mu = -$ve (chemical potential is negative or zero).
+$$\boxed{\textbf{Answer: (b)}}$$
+</p>
+</div>
+
+<h2>8. H.W. — CSIR NET Dec 2015</h2>
+<div class="problem">
+An ensemble of non-interacting spin-½ particles is in contact with a heat bath at temperature $T$ in an external magnetic field. Each particle can be in one of two quantum states of energies $\pm\varepsilon_0$. If the mean energy per particle is $-\varepsilon_0/2$, find the free energy per particle.
+<br>(a) $-2\varepsilon_0\ln(4/\sqrt{3})/\ln 3$ &ensp;
+(b) $-\varepsilon_0\ln(3/2)$ &ensp;
+(c) $-2\varepsilon_0\ln 2$ &ensp;
+(d) $-\varepsilon_0\ln 2/\ln 3$
+</div>
+<div class="solution">
+$Z_1 = e^{\beta\varepsilon_0} + e^{-\beta\varepsilon_0} = 2\cosh(\beta\varepsilon_0)$.
+$U = -\varepsilon_0\tanh(\beta\varepsilon_0) = -\varepsilon_0/2 \Rightarrow \tanh(\beta\varepsilon_0) = 1/2$.
+
+From $\tanh(x) = 1/2$: $e^{2x} = 3 \Rightarrow 2\beta\varepsilon_0 = \ln3 \Rightarrow \beta = \ln3/(2\varepsilon_0)$.
+
+$Z_1 = 2\cosh(\beta\varepsilon_0)$. $\cosh(x)$ when $\tanh(x)=1/2$: $\cosh^2-\sinh^2=1$, $\sinh = \frac{1}{2}\cosh$, so $\cosh^2(1-1/4)=1 \Rightarrow \cosh = 2/\sqrt{3}$.
+
+$Z_1 = 2\times(2/\sqrt{3}) = 4/\sqrt{3}$.
+
+$F = -k_BT\ln Z_1 = -(1/\beta)\ln(4/\sqrt{3}) = -\frac{2\varepsilon_0}{\ln3}\ln\frac{4}{\sqrt{3}} = -\frac{2\varepsilon_0\ln(4/\sqrt{3})}{\ln 3}$.
+
+$$\boxed{F = \frac{-2\varepsilon_0\ln(4/\sqrt{3})}{\ln 3}} \quad\textbf{Answer: (a)}$$
+</div>
+
+<nav style="margin-top:2rem;">
+  <a href="../index.html">← Index</a> |
+  <a href="L30_Classical_And_Quantum_Statistics_Problems.html">← L30</a> |
+  <a href="L32_Fermi_Gas_Fermi_Dirac_Distribution.html">L32 →</a>
+</nav>
+</body>
+</html>

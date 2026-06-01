@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>L07 – Polytropic Process &amp; Second Law of Thermodynamics</title>
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script>
+(function(){
+  function getPreferredTheme(){
+    try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  function updateToggleButtons(){
+    var isDark = document.documentElement.classList.contains('dark');
+    var label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    var icon = isDark ? '☀' : '🌙';
+    document.querySelectorAll('.theme-toggle').forEach(function(btn){
+      btn.textContent = icon;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
+  var theme = getPreferredTheme();
+  if (theme === 'dark') document.documentElement.classList.add('dark');
+  window.toggleTheme = function(){
+    var isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    updateToggleButtons();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateToggleButtons);
+  } else {
+    updateToggleButtons();
+  }
+})();
+</script>
+<link rel="stylesheet" href="../lectures.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html">← Index</a>
+  |
+  <a href="L06_Equipartition_Theorem.html">← L06</a>
+  |
+  <a href="L08_Second_Law_And_Carnot_Engine_Proof.html">L08 →</a>
+  |
+  <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+</nav>
+
+<h1>Lecture 7 – Polytropic Process &amp; Second Law of Thermodynamics</h1>
+<p><em>CSIR NET Physical Science — Thermodynamics, KTG &amp; Statistical Mechanics</em></p>
+
+<!-- ===================== SECTION 1 ===================== -->
+<h2>1. Continued: Two-Compartment Adiabatic Problem (from L06)</h2>
+
+<div class="problem">
+Two compartments separated by a movable adiabatic wall; each initially has volume $V_0$. Pressures are $3P_0$ and $P_0$. When the wall is released, the final pressures equalise. Find the final pressure $P_f$.
+</div>
+<div class="solution">
+<p><em>[Diagram: Box divided by a movable adiabatic wall. Left compartment: $3P_0, V_0$, final $P,V_1$. Right compartment: $P_0, V_0$, final $P,V_2$.]</em></p>
+<p>Volume conservation: $V_1 + V_2 = 2V_0$.</p>
+<p>Adiabatic process in each compartment ($PV^\gamma = \text{const}$):</p>
+$$\text{Left:}\quad (3P_0)(V_0)^\gamma = P\,(V_1)^\gamma \implies V_1 = \frac{(3P_0)^{1/\gamma}V_0}{P^{1/\gamma}}$$
+$$\text{Right:}\quad P_0(V_0)^\gamma = P\,(V_2)^\gamma \implies V_2 = \frac{P_0^{1/\gamma}V_0}{P^{1/\gamma}}$$
+<p>Substituting into $V_1 + V_2 = 2V_0$:</p>
+$$\frac{(3P_0)^{1/\gamma}V_0 + P_0^{1/\gamma}V_0}{P^{1/\gamma}} = 2V_0$$
+$$P^{1/\gamma} = \frac{(3P_0)^{1/\gamma} + P_0^{1/\gamma}}{2} = \frac{P_0^{1/\gamma}(3^{1/\gamma}+1)}{2}$$
+<div class="result">$$P_f = P_0\cdot\frac{(1+3^{1/\gamma})^\gamma}{2^\gamma}$$</div>
+</div>
+
+<!-- ===================== SECTION 2 ===================== -->
+<h2>2. Polytropic Process</h2>
+
+<div class="note">
+<strong>Definition:</strong> A process in which the molar heat capacity remains constant throughout: $C_m = \text{const}$.
+<br>The equation of state for a polytropic process is:
+$$PV^n = \text{const} \quad (n = \text{polytropic index})$$
+<p>The same constraint can be written as: $P_1V_1^n = P_2V_2^n = C$</p>
+</div>
+
+<h3>Special Cases</h3>
+<table>
+<tr><th>Polytropic index $n$</th><th>Process</th><th>Constraint</th></tr>
+<tr><td>$n = \gamma$</td><td>Adiabatic</td><td>$PV^\gamma = C$</td></tr>
+<tr><td>$n = 0$</td><td>Isobaric</td><td>$P = C$</td></tr>
+<tr><td>$n = 1$</td><td>Isothermal</td><td>$PV = C$</td></tr>
+<tr><td>$n = \infty$</td><td>Isochoric</td><td>$V = C$ (since $PV^n = C \Rightarrow P^{1/n}V = C^{1/n} \Rightarrow V = C^{1/\infty} = \text{const}$)</td></tr>
+</table>
+
+<h3>Work Done in a Polytropic Process</h3>
+
+<div class="derivation">
+$$W = \int_{V_1}^{V_2} P\,dV = \int_{V_1}^{V_2}\frac{C}{V^n}\,dV = C\cdot\frac{V^{1-n}}{1-n}\bigg|_{V_1}^{V_2} \quad (n\neq 1)$$
+$$= \frac{C}{1-n}\left(V_2^{1-n} - V_1^{1-n}\right) = \frac{1}{1-n}\!\left(CV_2^{1-n} - CV_1^{1-n}\right)$$
+$$= \frac{1}{1-n}\!\left(P_2V_2^n\cdot V_2^{1-n} - P_1V_1^n\cdot V_1^{1-n}\right) = \frac{P_2V_2 - P_1V_1}{1-n}$$
+</div>
+
+<div class="result">
+$$\boxed{W = \frac{P_2V_2 - P_1V_1}{1-n} = \frac{nR(T_2-T_1)}{1-n}} \quad (n\neq 1)$$
+<p style="font-size:.9rem;margin:.2rem 0">(For $n=1$ isothermal: $W = nRT\ln(V_2/V_1)$)</p>
+</div>
+
+<!-- ===================== SECTION 3 ===================== -->
+<h2>3. Important: Free Expansion of Ideal Gas</h2>
+
+<div class="note">
+<strong>Free expansion</strong> = expansion against vacuum: $P_{\text{ext}} = 0 \Rightarrow W = 0$
+<br>AND it is effectively <strong>adiabatic</strong>: $Q = 0$ (system is insulated or the process is so fast no heat is exchanged).
+<br>First Law: $\Delta U = Q - W = 0 - 0 = 0 \Rightarrow \Delta U = 0 \Rightarrow T = \text{const}$
+</div>
+
+<div class="result">
+For free expansion of an ideal gas: $\boxed{T = \text{const}}$ (temperature does not change)
+<br><em>This is consistent with Joule's experiment: $(∂U/∂V)_T = 0$ for an ideal gas.</em>
+</div>
+
+<!-- ===================== SECTION 4 ===================== -->
+<h2>4. Cyclic Process: ABCA (Ideal Gas)</h2>
+
+<div class="problem">
+A cyclic process ABCA is performed on an ideal gas. Identify each segment and calculate the heat absorbed/rejected.
+<br><em>[Diagram 1 (U–$\rho$ diagram, where $\rho = N/V$ is number density): A = ($\rho_0$, $U_0$), B = ($\rho_0$, $2U_0$), C = ($2\rho_0$, $2U_0$). CA is a rectangular hyperbola ($U\rho = \text{const}$). Diagram 2 (PV diagram): Same cycle shows A→B vertical (isochoric), B→C horizontal at high P, C→A along isothermal/isobaric curve back to A.]</em>
+</div>
+<div class="solution">
+<p>For an ideal gas, $U\rho = nC_VT \cdot (N/V) = nC_VT \cdot P/(k_BT) = nC_V P/k_B \propto P$. So $U\rho = \text{const}$ corresponds to $P = \text{const}$ (isobaric).</p>
+
+<table>
+<tr><th>Segment</th><th>Constraint on U-$\rho$ diagram</th><th>Thermodynamic process</th></tr>
+<tr><td>A → B</td><td>$\rho = \rho_0 = \text{const} \Rightarrow N/V = \text{const} \Rightarrow V = \text{const}$</td><td><strong>Isochoric</strong> (constant volume)</td></tr>
+<tr><td>B → C</td><td>$U = 2U_0 = \text{const} \Rightarrow T = \text{const}$</td><td><strong>Isothermal</strong> (constant temperature)</td></tr>
+<tr><td>C → A</td><td>$U\rho = \text{const} \Rightarrow P = \text{const}$</td><td><strong>Isobaric</strong> (constant pressure) — rectangular hyperbola</td></tr>
+</table>
+
+<p><em>[PV diagram: A at (P₀/2, V₀) bottom-left, B at (P₀, V₀) top-left. A→B: vertical line (isochoric). B→C: curve (isothermal expansion to C at (P₀/2, 2V₀)). C→A: horizontal line left (isobaric compression). The cycle forms a shape like a triangle.]</em></p>
+</div>
+
+<!-- ===================== SECTION 5 ===================== -->
+<h2>5. Worked Problem: Piston + Heat-Conducting Partition</h2>
+
+<div class="problem">
+An ideal monatomic gas is trapped in a cylinder closed at its right end. The cylinder is divided into two parts by (i) a fixed, heat-conducting partition and (ii) a movable piston to the left of the partition. The piston and cylinder walls cannot conduct heat. Masses of gas in the left and right parts are $m_1$ and $m_2$. A force $F$ is applied on the piston and slowly increased. What is the molar heat capacity $C_m$ of the gas in the left part during this process?
+<br>(a) $\dfrac{3m_1R}{2m_2}$ &nbsp; (b) $\dfrac{-3m_1R}{2m_2}$ &nbsp; (c) $\dfrac{3m_2R}{2m_1}$ &nbsp; <strong>(d) $\dfrac{-3m_2R}{2m_1}$</strong>
+</div>
+<div class="solution">
+<p><em>[Diagram: Piston (left, movable, adiabatic) → gas $m_1$ → Fixed heat-conducting partition → gas $m_2$ → Closed right wall (constant volume). Force $F$ pushes piston. The left gas undergoes some process; the right gas is at constant volume (V = const) throughout.]</em></p>
+
+<p>Since the right compartment has constant volume ($V = \text{const}$) and the partition is heat-conducting, the two sides are in thermal contact → $dT_1 = dT_2 = dT$ (same temperature change).</p>
+<p>The system (left + right gas together) is thermally isolated from outside (piston and walls are adiabatic): $dQ_{\text{total}} = 0$</p>
+$$dQ_1 + dQ_2 = 0$$
+$$n_1 C_m\,dT + n_2 C_{V,m}\,dT = 0 \quad\text{(right compartment is isochoric)}$$
+$$C_m = -\frac{n_2}{n_1} C_{V,m}$$
+<p>For monatomic gas: $C_{V,m} = \dfrac{3R}{2}$, and $n_1 = \dfrac{m_1}{M}$, $n_2 = \dfrac{m_2}{M}$ (same molar mass $M$), so $\dfrac{n_2}{n_1} = \dfrac{m_2}{m_1}$:</p>
+$$C_m = -\frac{m_2}{m_1}\cdot\frac{3R}{2} = -\frac{3m_2R}{2m_1}$$
+<strong>Answer: (d) $C_m = -\dfrac{3m_2R}{2m_1}$</strong>
+<p><em>The negative sign means heat flows from left gas to right gas during compression — this is a process where the molar heat capacity is negative.</em></p>
+</div>
+
+<!-- ===================== SECTION 6 ===================== -->
+<h2>6. Second Law of Thermodynamics</h2>
+
+<h3>Kelvin-Planck Statement</h3>
+<div class="note">
+It is impossible to construct a heat engine which would absorb heat from a reservoir and convert <strong>100% of the heat absorbed into work</strong>.
+$$\eta \neq 100\%$$
+<em>Implication: Every heat engine must reject some heat to a cold reservoir (sink). A "perpetual motion machine of the second kind" is impossible.</em>
+</div>
+
+<h3>Clausius Statement</h3>
+<div class="note">
+It is impossible to design a self-acting machine unaided by any external agent which would <strong>transfer heat from a body at lower temperature to another body at higher temperature</strong>.
+<br><br>
+<em>Implication: Heat cannot flow spontaneously from cold to hot. A refrigerator requires external work input.</em>
+<br><br>
+<em>[Diagram: Source $T_1$ (hot) and Sink $T_2$ (cold), $T_1 > T_2$. An arrow pointing upward from sink to source would violate Clausius statement.]</em>
+</div>
+
+<h3>Equivalence of Kelvin-Planck and Clausius Statements</h3>
+
+<div class="derivation">
+<p><strong>(1) Violating K-P ⟹ Violates Clausius:</strong></p>
+<p><em>[Diagram: Left box — K-P violating engine takes $Q_1$ from source $T_1$, converts all of it to work $W = Q_1$, rejects nothing. This work drives a refrigerator that takes $Q_2$ from sink and gives $Q_1 + Q_2$ to source. Right box (combined system) — net effect: takes $Q_2$ from sink, gives $Q_1 + Q_2 - Q_1 = Q_2$ to source. Net work $W = 0$. This violates Clausius (heat transferred from cold to hot with no external work). ✗]</em></p>
+
+<p><strong>(2) Violating Clausius ⟹ Violates K-P:</strong></p>
+<p><em>[Diagram: Left box — Clausius violating refrigerator transfers $Q_2$ from sink $T_2$ to source $T_1$ spontaneously. Combined with a heat engine taking $Q_1$ from source, giving $Q_2$ to sink, producing work $W = Q_1 - Q_2$. Right box (combined system) — net effect: source gives $Q_1 - Q_2$ net, system produces work $W = Q_1 - Q_2$, sink net exchange is zero. This violates K-P (takes heat from single reservoir, converts all to work). ✗]</em></p>
+
+<p>Both statements are therefore <strong>logically equivalent</strong>.</p>
+</div>
+
+<!-- ===================== SECTION 7 ===================== -->
+<h2>7. Consequences of the Second Law</h2>
+
+<div class="note">
+<ol>
+  <li>
+    <strong>Irreversible engine is less efficient than reversible engine (Carnot's theorem):</strong>
+    $$\eta_{\text{rev}} > \eta_{\text{irr}}$$
+    <em>[Proof by contradiction: assume $\eta_{\text{irr}} \geq \eta_{\text{rev}}$. Use the irreversible engine to drive the reversible engine backwards (as refrigerator). The combined system would violate the Clausius or K-P statement. Hence the assumption is false.]</em>
+    <br><em>[Diagram: Source $T_1$, two engines (reversible H.E. giving $W_R$, irreversible H.E. giving $W_{\text{irr}}$), both to Sink $T_2$. $\eta_{\text{rev}} > \eta_{\text{irr}}$.]</em>
+  </li>
+  <li>
+    <strong>All reversible heat engines working between the same temperature reservoirs have the same efficiency:</strong>
+    <br><em>Any two reversible engines between $T_1$ (hot) and $T_2$ (cold) must have equal efficiencies — otherwise one could be used to drive the other backwards, violating the second law. This uniquely defines the Carnot efficiency.</em>
+  </li>
+</ol>
+</div>
+
+<div class="note">
+<strong>Internal combustion engine (4-stroke cycle):</strong>
+<ol>
+  <li><strong>Suction</strong> — intake of fuel-air mixture</li>
+  <li><strong>Compression</strong> — adiabatic compression</li>
+  <li><strong>Power</strong> — combustion (heat addition), expansion</li>
+  <li><strong>Exhaust</strong> — expulsion of burned gases</li>
+</ol>
+These four strokes form a thermodynamic cycle on the PV diagram. The efficiency of this real engine is always less than the Carnot efficiency between the same temperature limits.
+</div>
+
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>L29 – Two-Level Quantum System, Classical &amp; Quantum Statistics PYQs</title>
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script>
+(function(){
+  function getPreferredTheme(){
+    try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  function updateToggleButtons(){
+    var isDark = document.documentElement.classList.contains('dark');
+    var label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    var icon = isDark ? '☀' : '🌙';
+    document.querySelectorAll('.theme-toggle').forEach(function(btn){
+      btn.textContent = icon;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
+  var theme = getPreferredTheme();
+  if (theme === 'dark') document.documentElement.classList.add('dark');
+  window.toggleTheme = function(){
+    var isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    updateToggleButtons();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateToggleButtons);
+  } else {
+    updateToggleButtons();
+  }
+})();
+</script>
+<link rel="stylesheet" href="../lectures.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html">← Index</a> |
+  <a href="L28_Grand_Canonical_Ensemble_And_Fugacity.html">← L28</a> |
+  <a href="L30_Classical_And_Quantum_Statistics_Problems.html">L30 →</a>
+  |
+  <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+</nav>
+
+<h1>L29 – Two-Level Quantum System, Classical &amp; Quantum Statistics PYQs</h1>
+<p><em>Topics: Two-level system F and C_V, MB/BE/FD statistics summary, classical vs quantum criterion, bundling ratio γ, N bosons in 2 levels, fermion vs boson ground states</em></p>
+
+<h2>1. Two-Level Quantum System: Helmholtz Free Energy &amp; Specific Heat</h2>
+
+<div class="problem">
+<strong>Q1:</strong> A two-level quantum system has energy levels $\varepsilon_1 = 0$ and $\varepsilon_2 = \varepsilon$. The Helmholtz free energy is:
+<br>(a) $-k_BT\ln(1+e^{-\varepsilon/k_BT})$ &ensp; (b) $k_BT\ln(1+e^{-\varepsilon/k_BT})$ &ensp; (c) $\frac{3}{2}k_BT$ &ensp; (d) $\varepsilon - k_BT$
+</div>
+<div class="solution">
+$$Z_c = e^{-\beta(0)} + e^{-\beta\varepsilon} = 1 + e^{-\varepsilon/k_BT}$$
+$$F = -k_BT\ln Z_c = \boxed{-k_BT\ln\!\left(1+e^{-\varepsilon/k_BT}\right)} \quad\textbf{Answer: (a)}$$
+</div>
+
+<div class="problem">
+<strong>Q2 (follow-up):</strong> For the same system, the specific heat is:
+<br>(a) $\dfrac{\varepsilon}{k_BT}\dfrac{e^{-\varepsilon/k_BT}}{(1+e^{-\varepsilon/k_BT})^2}$ &ensp;
+(b) $\dfrac{\varepsilon^2}{k_BT^2}\dfrac{e^{-\varepsilon/k_BT}}{(1+e^{-\varepsilon/k_BT})}$ &ensp;
+(c) $\dfrac{\varepsilon^2 e^{\varepsilon/k_BT}}{k_BT^2(1+e^{\varepsilon/k_BT})^2}$ &ensp;
+(d) $\dfrac{\varepsilon^2}{k_BT^2}\dfrac{e^{-\varepsilon/k_BT}}{(1+e^{-\varepsilon/k_BT})^2}$
+</div>
+<div class="solution">
+<div class="derivation">
+$$U = -\frac{\partial\ln Z_c}{\partial\beta} = \frac{\varepsilon e^{-\varepsilon/k_BT}}{1+e^{-\varepsilon/k_BT}} = \frac{\varepsilon}{e^{\varepsilon/k_BT}+1}$$
+
+$$C_V = \frac{\partial U}{\partial T} = \frac{\partial}{\partial T}\!\left[\frac{\varepsilon}{e^{\varepsilon/k_BT}+1}\right] = \frac{\varepsilon^2 e^{\varepsilon/k_BT}}{k_BT^2(1+e^{\varepsilon/k_BT})^2}$$
+</div>
+$$\boxed{C_V = \frac{\varepsilon^2\,e^{\varepsilon/k_BT}}{k_BT^2\!\left(1+e^{\varepsilon/k_BT}\right)^2}} \quad\textbf{Answer: (c)}$$
+<div class="note">This is the <strong>Schottky anomaly</strong>: $C_V$ peaks at $k_BT \approx 0.42\varepsilon$ and goes to zero at both $T\to 0$ and $T\to\infty$.</div>
+</div>
+
+<h2>2. Classical &amp; Quantum Statistics — Summary</h2>
+<div class="box">
+<table>
+<tr><th></th><th>Maxwell-Boltzmann (Classical)</th><th>Bose-Einstein</th><th>Fermi-Dirac</th></tr>
+<tr><td>Distinguishability</td><td>Can be either</td><td>Indistinguishable</td><td>Indistinguishable</td></tr>
+<tr><td>Pauli exclusion</td><td>No</td><td>No</td><td>Yes (max 1 per state)</td></tr>
+<tr><td>Spin</td><td>Any</td><td>Integral: $0,1,2,\ldots$</td><td>Half-integral: $\frac{1}{2},\frac{3}{2},\ldots$</td></tr>
+<tr><td>Examples</td><td>Classical gas</td><td>Photons, phonons, bosons</td><td>Electrons, protons, fermions</td></tr>
+<tr><td>$\Omega_i$</td><td>$\dfrac{N!}{\prod_i n_i!}\prod_i g_i^{n_i}$</td><td>$\prod_i{}^{n_i+g_i-1}C_{g_i-1}$</td><td>$\prod_i{}^{g_i}C_{n_i}$</td></tr>
+</table>
+
+<div class="example">
+<strong>MB example:</strong> 10 classical distinguishable spinless particles in 5 levels: $\Omega = 5^{10}$.
+</div>
+
+<div class="example">
+<strong>Two-level system with degeneracy (3 classical particles, levels 0 and $\varepsilon$ with $g_\varepsilon=2$):</strong>
+$$Z_1 = 1 + 2e^{-\beta\varepsilon}, \qquad Z_3 = (1+2e^{-\beta\varepsilon})^3$$
+</div>
+</div>
+
+<h2>3. Classical vs Quantum Criterion</h2>
+<div class="box">
+<p>Use the <strong>thermal de Broglie wavelength</strong> $\lambda_\text{th} = h/\sqrt{2\pi mk_BT}$ to decide:</p>
+<table>
+<tr><th>Condition</th><th>Regime</th><th>Statistics</th></tr>
+<tr><td>$\lambda_\text{th} \ll$ interparticle distance $(V/N)^{1/3}$</td><td>Classical</td><td>Maxwell-Boltzmann</td></tr>
+<tr><td>$\lambda_\text{th} \gtrsim$ interparticle distance</td><td>Quantum</td><td>BE or FD</td></tr>
+</table>
+<p>The quantum realm begins when the de Broglie wavelength becomes comparable to the particle size — wavefunctions start overlapping.</p>
+<ul>
+<li>10 g ball at $10^3$ m/s: $\lambda \approx 6.6\times10^{-35}$ m $\ll$ ball size $\Rightarrow$ classical.</li>
+<li>Proton with KE $= 10$ eV: $\lambda = h/\sqrt{2mK} \approx 10^{-12}$ m $\sim$ nuclear scale $\Rightarrow$ quantum.</li>
+</ul>
+</div>
+
+<div class="problem">
+<strong>Q3:</strong> Quantum statistics must be applied to a system when:<br>
+(a) There is substantial overlap between the wavefunctions of particles. ✓<br>
+(b) The mean free path is comparable to the interparticle separation.<br>
+(c) The particles have identical mass and charge.<br>
+(d) The particles are interacting.
+</div>
+<div class="solution">
+$$\boxed{\textbf{Answer: (a)}} \quad\text{wavefunction overlap} \Leftrightarrow \lambda_\text{th} \gtrsim \text{interparticle distance}$$
+</div>
+
+<h2>4. Bundling Ratio $\gamma$ — BE vs FD vs Classical</h2>
+<div class="problem">
+<strong>Q4:</strong> Two identical particles are distributed among three energy levels. Let $\gamma_B$, $\gamma_F$, $\gamma_C$ be the ratio of the probability of finding both particles in the same state to the probability of finding one particle in a given state. Find $\gamma_B : \gamma_F : \gamma_C$.
+</div>
+<div class="solution">
+<h3>Bosons (2 particles, 3 levels, BE)</h3>
+Total microstates: ${}^{2+3-1}C_{3-1} = {}^4C_2 = 6$. Of these, 3 have both in the same level.
+$$\gamma_B = \frac{P(\text{same})}{P(\text{one per level})} = \frac{3/6}{3/6} = 1 \quad\text{(bosons cluster)}$$
+
+<h3>Fermions (2 particles, 3 levels, FD)</h3>
+Pauli exclusion: two fermions cannot occupy the same state.
+$$\gamma_F = 0$$
+
+<h3>Classical distinguishable (2 particles, 3 levels, MB)</h3>
+Total: $3^2 = 9$ microstates. Same-level: 3. Different: 6.
+$$P(\text{same}) = \frac{3}{9} = \frac{1}{3}, \quad P(\text{diff}) = \frac{6}{9} = \frac{2}{3}$$
+$$\gamma_C = \frac{P(\text{same})}{P(\text{diff})} = \frac{1/3}{2/3} = \frac{1}{2}$$
+
+$$\boxed{\gamma_B : \gamma_F : \gamma_C = 1 : 0 : \frac{1}{2}} \quad\textbf{Answer: (d)}$$
+
+<div class="result">Bosons tend to <em>bunch</em> (higher probability in same state), fermions are <em>excluded</em>, classical particles are in between.</div>
+</div>
+
+<h2>5. PYQ — N Identical Bosons in Two Levels (CSIR NET June 2012)</h2>
+<div class="problem">
+The number of ways $N$ identical bosons can be distributed in two energy levels is:
+<br>(a) $N+1$ &ensp; (b) $N(N-1)/2$ &ensp; (c) $N(N+1)/2$ &ensp; (d) $N^2$
+</div>
+<div class="solution">
+Two levels ($g=2$), $N$ bosons (BE):
+$$\Omega = {}^{N+2-1}C_{2-1} = {}^{N+1}C_1 = \frac{(N+1)!}{N!\,1!} = \boxed{N+1} \quad\textbf{Answer: (a)}$$
+</div>
+
+<h2>6. PYQ — Fermion vs Boson Ground State (CSIR NET 2013)</h2>
+<div class="problem">
+Two systems each have three identical non-interacting particles in single-particle states with energies $\varepsilon_0$, $3\varepsilon_0$, $5\varepsilon_0$ ($\varepsilon_0 > 0$). One system has spin-½ fermions, the other bosons. Find $\varepsilon_F - \varepsilon_B$ where $\varepsilon_F$ and $\varepsilon_B$ are the respective ground-state energies.
+<br>(a) $6\varepsilon_0$ &ensp; (b) $2\varepsilon_0$ &ensp; (c) $4\varepsilon_0$ &ensp; (d) $\varepsilon_0$
+</div>
+<div class="solution">
+<h3>Bosons — ground state</h3>
+All 3 bosons occupy the lowest level $\varepsilon_0$:
+$$\varepsilon_B = 3\varepsilon_0$$
+
+<h3>Fermions (spin-½) — ground state</h3>
+Each spatial level holds 2 fermions (spin-up and spin-down). Fill from lowest:
+<ul>
+<li>Level $\varepsilon_0$: 2 fermions (filled)</li>
+<li>Level $3\varepsilon_0$: 1 fermion (partially filled)</li>
+</ul>
+$$\varepsilon_F = 2\varepsilon_0 + 3\varepsilon_0 = 5\varepsilon_0$$
+
+$$\varepsilon_F - \varepsilon_B = 5\varepsilon_0 - 3\varepsilon_0 = \boxed{2\varepsilon_0} \quad\textbf{Answer: (b)}$$
+</div>
+
+<nav style="margin-top:2rem;">
+  <a href="../index.html">← Index</a> |
+  <a href="L28_Grand_Canonical_Ensemble_And_Fugacity.html">← L28</a> |
+  <a href="L30_Classical_And_Quantum_Statistics_Problems.html">L30 →</a>
+</nav>
+</body>
+</html>

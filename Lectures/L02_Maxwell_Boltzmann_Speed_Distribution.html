@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>L02 – Maxwell-Boltzmann Speed Distribution & Mean Free Path</title>
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script>
+(function(){
+  function getPreferredTheme(){
+    try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  function updateToggleButtons(){
+    var isDark = document.documentElement.classList.contains('dark');
+    var label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    var icon = isDark ? '☀' : '🌙';
+    document.querySelectorAll('.theme-toggle').forEach(function(btn){
+      btn.textContent = icon;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
+  var theme = getPreferredTheme();
+  if (theme === 'dark') document.documentElement.classList.add('dark');
+  window.toggleTheme = function(){
+    var isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    updateToggleButtons();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateToggleButtons);
+  } else {
+    updateToggleButtons();
+  }
+})();
+</script>
+<link rel="stylesheet" href="../lectures.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html">← Index</a>
+  |
+  <a href="L01_Course_Overview_And_Introduction.html">← L01</a>
+  |
+  <a href="L03_Introduction_To_Thermodynamics.html">L03 →</a>
+  |
+  <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+</nav>
+
+<h1>Lecture 2 – Maxwell-Boltzmann Speed Distribution &amp; Mean Free Path</h1>
+<p><em>CSIR NET / IIT JAM / CUET PG — Kinetic Theory of Gases</em></p>
+
+<!-- ===================== SECTION 1 ===================== -->
+<h2>1. Maxwell-Boltzmann Speed Distribution (3D)</h2>
+
+<div class="note">
+<strong>Physical meaning:</strong> $f_v$ is the <em>speed distribution function</em>, defined as $\dfrac{1}{N}\dfrac{dN}{dv}$, i.e., the fraction of molecules with speeds between $v$ and $v+dv$.
+</div>
+
+<div class="result">
+$$f_v = 4\pi v^2 \left(\frac{m}{2\pi k_B T}\right)^{3/2} \exp\!\left(-\frac{mv^2}{2k_B T}\right)$$
+</div>
+
+<p>where $m$ = mass of one molecule, $k_B$ = Boltzmann constant, $T$ = absolute temperature.</p>
+
+<p><em>[Diagram: Graph of $f_v$ vs $v$ for three temperatures $T_1 &lt; T_2 &lt; T_3$. At lower temperature the curve is taller and narrower with peak at smaller $v$; at higher temperature the curve is broader and flatter with peak shifted to higher $v$. The area under each curve remains the same (= 1). The value $f_v = 50$ is marked at a fixed speed to show the spread.]</em></p>
+
+<!-- ===================== SECTION 2 ===================== -->
+<h2>2. Normalization: $\int_0^\infty f_v\,dv = 1$</h2>
+
+<div class="note">
+<strong>Useful standard integral (Gamma-function form):</strong>
+$$\int_0^\infty x^m e^{-\alpha x^n} dx = \frac{1}{n\,\alpha^{(m+1)/n}}\,\Gamma\!\left(\frac{m+1}{n}\right)$$
+with the recursion $\Gamma(m+1) = m\,\Gamma(m)$ and $\Gamma\!\left(\tfrac{1}{2}\right)=\sqrt{\pi}$.
+</div>
+
+<div class="derivation">
+<p>We need to show $\displaystyle\int_0^\infty 4\pi v^2\left(\frac{m}{2\pi k_B T}\right)^{3/2}e^{-mv^2/2k_BT}dv = 1$.</p>
+<p>Pull constants out:</p>
+$$4\pi\left(\frac{m}{2\pi k_B T}\right)^{3/2}\int_0^\infty v^2\,e^{-mv^2/2k_BT}\,dv$$
+<p>The integral has the form $\displaystyle\int_0^\infty v^m e^{-\alpha v^n}dv$ with $m=2,\;n=2,\;\alpha = \dfrac{m_{\rm mol}}{2k_BT}$.</p>
+<p>Applying the formula:</p>
+$$= 4\pi\left(\frac{m}{2\pi k_B T}\right)^{3/2} \times \frac{1}{2}\left(\frac{m}{2k_BT}\right)^{-3/2}\Gamma\!\left(\frac{3}{2}\right)$$
+$$= 4\pi\left(\frac{m}{2\pi k_B T}\right)^{3/2}\times\frac{1}{4}\left(\frac{2k_BT}{m}\right)^{3/2}\sqrt{\pi}$$
+$$= 4\pi\left(\frac{m}{2\pi k_B T}\right)^{3/2}\times\left(\frac{2k_BT}{m}\right)^{3/2}\times\frac{\sqrt{\pi}}{4}$$
+$$= 4\pi \cdot \frac{1}{(2\pi)^{3/2}}\cdot\frac{\sqrt{\pi}}{4} \cdot \frac{m^{3/2}}{(k_BT)^{3/2}}\cdot\frac{(2k_BT)^{3/2}}{m^{3/2}}$$
+<p>The $(m/k_BT)^{3/2}$ and $(2k_BT/m)^{3/2}$ factors cancel, giving:</p>
+$$= \left(\frac{m}{2\pi k_BT}\right)^{3/2}\times\left(\frac{2\pi k_BT}{m}\right)^{3/2} = 1 \checkmark$$
+</div>
+
+<div class="result">
+$$\boxed{\int_0^\infty f_v\,dv = 1}$$
+</div>
+
+<!-- ===================== SECTION 3 ===================== -->
+<h2>3. Average Speed $\bar{v}$</h2>
+
+<div class="derivation">
+<p>By definition:</p>
+$$\bar{v} = \int_0^\infty v\,f_v\,dv = \int_0^\infty v \cdot 4\pi v^2\left(\frac{m}{2\pi k_BT}\right)^{3/2}e^{-mv^2/2k_BT}\,dv$$
+$$= 4\pi\left(\frac{m}{2\pi k_BT}\right)^{3/2}\int_0^\infty v^3\,e^{-mv^2/2k_BT}\,dv$$
+<p>Here $m_{\rm int}=3,\;n=2$, so $\Gamma(2)=1!=1$:</p>
+$$= 4\pi\left(\frac{m}{2\pi k_BT}\right)^{3/2}\times\frac{1}{2}\left(\frac{m}{2k_BT}\right)^{-2}\cdot 1$$
+$$= 4\pi\left(\frac{m}{2\pi k_BT}\right)^{3/2}\times\frac{1}{2}\left(\frac{2k_BT}{m}\right)^{2}$$
+$$= 2\pi\left(\frac{m}{2\pi k_BT}\right)^{3/2}\left(\frac{2k_BT}{m}\right)^{2}$$
+$$= \frac{2}{\sqrt{\pi}}\left(\frac{m}{2k_BT}\right)^{3/2}\left(\frac{2k_BT}{m}\right)^{2}= \frac{2}{\sqrt{\pi}}\sqrt{\frac{2k_BT}{m}}$$
+</div>
+
+<div class="result">
+$$\bar{v} = \sqrt{\frac{8k_BT}{\pi m}} = \sqrt{\frac{8RT}{\pi M}}$$
+<p style="margin:.2rem 0;font-size:.9rem;">($m$ = molecular mass, $M$ = molar mass)</p>
+</div>
+
+<!-- ===================== SECTION 4 ===================== -->
+<h2>4. RMS Speed $v_{rms}$</h2>
+
+<div class="derivation">
+<p>By definition: $v_{rms} = \sqrt{\overline{v^2}}$ where $\overline{v^2} = \displaystyle\int_0^\infty v^2 f_v\,dv$.</p>
+$$\overline{v^2} = \int_0^\infty v^2\cdot 4\pi v^2\left(\frac{m}{2\pi k_BT}\right)^{3/2}e^{-mv^2/2k_BT}\,dv$$
+$$= 4\pi\left(\frac{m}{2\pi k_BT}\right)^{3/2}\int_0^\infty v^4\,e^{-mv^2/2k_BT}\,dv$$
+<p>Here $m_{\rm int}=4,\;n=2$, giving $\Gamma(5/2)=\tfrac{3}{4}\sqrt{\pi}$:</p>
+$$= 4\pi\left(\frac{m}{2\pi k_BT}\right)^{3/2}\times\frac{1}{2}\left(\frac{m}{2k_BT}\right)^{-5/2}\cdot\frac{3\sqrt{\pi}}{4}$$
+$$= \frac{1}{\sqrt{\pi}}\cdot 4\pi\left(\frac{m}{2\pi k_BT}\right)^{3/2}\cdot\frac{1}{2}\left(\frac{2k_BT}{m}\right)^{5/2}\cdot\frac{3\sqrt{\pi}}{4}$$
+$$= \left(\frac{m}{2\pi k_BT}\right)^{3/2}\left(\frac{2\pi k_BT}{m}\right)^{3/2}\cdot\frac{3\cdot 2k_BT}{2m} = \frac{3k_BT}{m}$$
+</div>
+
+<div class="result">
+$$v_{rms} = \sqrt{\overline{v^2}} = \sqrt{\frac{3k_BT}{m}} = \sqrt{\frac{3RT}{M}}$$
+</div>
+
+<!-- ===================== SECTION 5 ===================== -->
+<h2>5. Most Probable Speed $v_{mp}$</h2>
+
+<div class="derivation">
+<p>The most probable speed is at the peak of $f_v$, so set $\dfrac{df_v}{dv} = 0$:</p>
+$$\frac{d}{dv}\left[4\pi v^2\left(\frac{m}{2\pi k_BT}\right)^{3/2}e^{-mv^2/2k_BT}\right] = 0$$
+$$2v\,e^{-mv^2/2k_BT} + v^2\,e^{-mv^2/2k_BT}\left(-\frac{2mv}{2k_BT}\right) = 0$$
+<p>Dividing by $v\,e^{-mv^2/2k_BT}$ (non-zero):</p>
+$$2 - \frac{mv^2}{k_BT} = 0 \implies v^2 = \frac{2k_BT}{m}$$
+</div>
+
+<div class="result">
+$$v_{mp} = \sqrt{\frac{2k_BT}{m}} = \sqrt{\frac{2RT}{M}}$$
+</div>
+
+<!-- ===================== SECTION 6 ===================== -->
+<h2>6. Summary of Three Characteristic Speeds</h2>
+
+<div class="result">
+<table>
+<tr><th>Speed</th><th>Formula (molecular mass $m$)</th><th>Formula (molar mass $M$)</th></tr>
+<tr><td>$v_{rms}$ (root mean square)</td><td>$\sqrt{3k_BT/m}$</td><td>$\sqrt{3RT/M}$</td></tr>
+<tr><td>$v_{avg}$ (mean / average)</td><td>$\sqrt{8k_BT/\pi m}$</td><td>$\sqrt{8RT/\pi M}$</td></tr>
+<tr><td>$v_{mp}$ (most probable)</td><td>$\sqrt{2k_BT/m}$</td><td>$\sqrt{2RT/M}$</td></tr>
+</table>
+<p><strong>Order:</strong> $v_{mp} &lt; v_{avg} &lt; v_{rms}$</p>
+<p><strong>Ratio:</strong> $v_{mp} : v_{avg} : v_{rms} = \sqrt{2} : \sqrt{8/\pi} : \sqrt{3} \approx 1.414 : 1.596 : 1.732$</p>
+</div>
+
+<p><em>[Diagram: Single $f_v$ vs $v$ curve (bell-shaped, skewed right). Three vertical lines marked on the $v$-axis in order: $v_{mp}$ (at peak), $v_{avg}$ (slightly right of peak), $v_{rms}$ (furthest right). Also shown in top-right corner: boxed formula $P = \dfrac{1}{3}\dfrac{mN}{V}v_{rms}^2$.]</em></p>
+
+<!-- ===================== SECTION 7 ===================== -->
+<h2>7. Worked Problems</h2>
+
+<div class="problem">
+<strong>Q1 (IIT JAM / CUET PG):</strong> A classical gas of molecules each of mass $m$ is in thermal equilibrium at absolute temperature $T$. The velocity components along Cartesian axes are $v_x$, $v_y$, $v_z$. Find the mean value of $(v_x + v_y)^2$.
+<br>(a) $k_BT/m$ &nbsp; (b) $3k_BT/m$ &nbsp; (c) $k_BT/2m$ &nbsp; <strong>(d) $2k_BT/m$</strong>
+</div>
+<div class="solution">
+$$\overline{(v_x+v_y)^2} = \overline{v_x^2 + v_y^2 + 2v_xv_y} = \overline{v_x^2} + \overline{v_y^2} + 2\overline{v_x}\,\overline{v_y}$$
+<p>Since the distribution is isotropic and symmetric: $\overline{v_x} = \overline{v_y} = 0$, so the cross term vanishes.</p>
+$$= \overline{v_x^2} + \overline{v_y^2}$$
+<p>By isotropy: $\overline{v_x^2} = \overline{v_y^2} = \overline{v_z^2} = \tfrac{1}{3}\overline{v^2} = \tfrac{1}{3}v_{rms}^2 = \dfrac{k_BT}{m}$</p>
+$$\therefore\quad \overline{(v_x+v_y)^2} = \frac{k_BT}{m} + \frac{k_BT}{m} = \boxed{\frac{2k_BT}{m}}$$
+</div>
+
+<div class="problem">
+<strong>Q2 (IIT JAM):</strong> A molecule of mass $m$ obeys the Maxwell speed distribution at temperature $T$. Find the average value of $(\alpha v_x - \beta v_y)^2$ where $\alpha, \beta$ are constants.
+<br>(a) $(\alpha^2-\beta^2)\,k_BT/m$ &nbsp; <strong>(b) $(\alpha^2+\beta^2)\,k_BT/m$</strong> &nbsp; (c) $(\alpha+\beta)^2k_BT/m$ &nbsp; (d) $(\alpha-\beta)^2k_BT/m$
+</div>
+<div class="solution">
+$$\overline{(\alpha v_x-\beta v_y)^2} = \alpha^2\overline{v_x^2} + \beta^2\overline{v_y^2} - 2\alpha\beta\underbrace{\overline{v_x}\,\overline{v_y}}_{=0}$$
+$$= (\alpha^2+\beta^2)\frac{v_{rms}^2}{3} = (\alpha^2+\beta^2)\frac{k_BT}{m}$$
+</div>
+
+<div class="problem">
+<strong>Q3 (IIT JAM / CUET PG):</strong> Calculate the temperature at which:
+<br>(i) The rms speed of oxygen molecules exceeds their most probable speed by 150 m/s.
+<br>(ii) The molecular distribution for oxygen peaks at 400 m/s. ($M_{O_2} = 32$ g/mol)
+</div>
+<div class="solution">
+<p><strong>Part (i):</strong></p>
+$$v_{rms} - v_{mp} = \sqrt{\frac{3k_BT}{m}} - \sqrt{\frac{2k_BT}{m}} = 150$$
+$$\sqrt{\frac{k_BT}{m}}\,(\sqrt{3}-\sqrt{2}) = 150$$
+<p>Squaring both sides: $\dfrac{k_BT}{m}(\sqrt{3}-\sqrt{2})^2 = 150^2 = 22500$</p>
+$$m = \frac{M}{N_A} = \frac{32\times10^{-3}}{6.023\times10^{23}}\text{ kg}$$
+$$(\sqrt{3}-\sqrt{2})^2 = 3+2-2\sqrt{6} \approx 5-4.899 = 0.101$$
+$$T = \frac{22500\times m}{k_B\times 0.101} \approx \boxed{858\text{ K}}$$
+
+<p><strong>Part (ii):</strong></p>
+$$v_{mp} = \sqrt{\frac{2k_BT}{m}} = 400 \text{ m/s}$$
+$$T = \frac{400^2\times m}{2k_B} = \frac{160000 \times 32\times10^{-3}}{2\times1.38\times10^{-23}\times6.023\times10^{23}}$$
+</div>
+
+<div class="problem">
+<strong>Q4 (BARC Interview):</strong> Estimate the temperature at which two protons separated by $2\,\mathrm{fm}$ could overcome the Coulomb barrier (classical approach).
+</div>
+<div class="solution">
+<p>Coulomb potential energy at separation $r = 2\,\mathrm{fm} = 2\times10^{-15}$ m:</p>
+$$E = \frac{k_e q_1 q_2}{r} = \frac{9\times10^9 \times (1.6\times10^{-19})^2}{2\times10^{-15}}$$
+$$= \frac{9\times10^9 \times 2.56\times10^{-38}}{2\times10^{-15}} = 11.52\times10^{-14}\text{ J} \approx 10^{-13}\text{ J}$$
+<p>Setting $E = k_BT$:</p>
+$$T = \frac{E}{k_B} = \frac{10^{-13}}{1.38\times10^{-23}} \approx \boxed{10^{10}\text{ K}}$$
+<p><em>[Note: In practice, quantum tunnelling allows fusion at far lower temperatures (~10⁷ K in stars). The tunnelling probability $\propto e^{-\gamma r}$ where $\gamma = \sqrt{2m(U-E)}/\hbar$. The high-energy tail of the Maxwell-Boltzmann distribution (Gamow peak) provides the relevant particles.]</em></p>
+</div>
+
+<!-- ===================== SECTION 8 ===================== -->
+<h2>8. Mean Free Path</h2>
+
+<div class="note">
+<strong>Definition:</strong> The mean free path $\lambda$ is the <em>average distance covered by a molecule between two successive collisions</em>.
+$$\lambda = \frac{\lambda_1+\lambda_2+\lambda_3+\cdots+\lambda_N}{N}$$
+where $N$ = total number of collisions in the observation time.
+</div>
+
+<h3>Mean Collision Time and Collision Frequency</h3>
+
+<p>Let $t$ = total time for $N$ collisions, and $\tau$ = mean time between two successive collisions.</p>
+<div class="result">
+$$\tau = \frac{t}{N}$$
+</div>
+<p><strong>Collision frequency</strong> $f$ = number of collisions per second:</p>
+<div class="result">
+$$f = \frac{1}{\tau} = \frac{N}{t}$$
+</div>
+
+<p>If $\bar{v}$ is the average speed:</p>
+<div class="result">
+$$\lambda = \bar{v}\,\tau = \frac{\bar{v}\,t}{N}$$
+</div>
+
+<h3>Derivation of Expression for Mean Free Path</h3>
+
+<div class="derivation">
+<p><strong>Simplification:</strong> Consider only one molecule moving with average speed $\bar{v}$ while all other molecules are at rest.</p>
+<p><em>[Diagram: A cylinder of diameter $2d$ (where $d$ = molecular diameter) swept by the moving molecule. The molecule travels length $L = \bar{v}\,t$ in time $t$. The cylinder has circular cross-section $\pi d^2$ and length $\bar{v}\,t$. Stationary molecules at rest inside this cylinder will suffer a collision.]</em></p>
+
+<p>Let $n$ = number density (molecules per unit volume).</p>
+<p>Volume of cylinder swept $= \pi d^2 \times \bar{v}\,t$</p>
+<p>Number of molecules in cylinder (= number of collisions in time $t$) $= n\,\pi d^2\,\bar{v}\,t$</p>
+$$\therefore\quad \lambda = \frac{\bar{v}\,t}{n\,\pi d^2\,\bar{v}\,t} = \frac{1}{\pi d^2 n}$$
+
+<p><strong>Correction</strong> (all molecules moving — relative mean speed is $\sqrt{2}\,\bar{v}$, not $\bar{v}$):</p>
+</div>
+
+<div class="result">
+$$\lambda = \frac{1}{\sqrt{2}\,\pi d^2 n}$$
+</div>
+
+<div class="note">
+<strong>Proportionalities:</strong>
+<span class="box">$\lambda \propto \dfrac{1}{d^2}$</span> &nbsp;&nbsp;
+<span class="box">$\lambda \propto \dfrac{1}{n}$</span>
+</div>
+
+<h3>Mean Free Path in Terms of $P$ and $T$</h3>
+
+<div class="derivation">
+<p>From ideal gas law $PV = n'RT$ (with $n'$ = number of moles):</p>
+$$P = \frac{n'RT}{V} = \frac{N}{N_A}\cdot\frac{RT}{V} = \frac{N}{V}\cdot k_BT = n\,k_BT$$
+$$\Rightarrow\quad n = \frac{P}{k_BT}$$
+<p>Substituting into $\lambda = \dfrac{1}{\sqrt{2}\,\pi d^2 n}$:</p>
+</div>
+
+<div class="result">
+$$\boxed{\lambda = \frac{k_BT}{\sqrt{2}\,\pi d^2 P}}$$
+</div>
+
+<div class="note">
+<strong>Key dependences:</strong>
+<ul>
+  <li>$\lambda \propto T$ at constant $P$ (higher temperature → molecules move faster and farther between collisions)</li>
+  <li>$\lambda \propto 1/P$ at constant $T$ (higher pressure → more molecules per unit volume → shorter mean free path)</li>
+  <li>$\lambda \propto 1/d^2$ (larger molecules collide more frequently)</li>
+</ul>
+</div>
+
+</body>
+</html>

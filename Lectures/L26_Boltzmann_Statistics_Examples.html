@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>L26 – Boltzmann Statistics Examples &amp; Ising Model Introduction</title>
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script>
+(function(){
+  function getPreferredTheme(){
+    try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  function updateToggleButtons(){
+    var isDark = document.documentElement.classList.contains('dark');
+    var label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    var icon = isDark ? '☀' : '🌙';
+    document.querySelectorAll('.theme-toggle').forEach(function(btn){
+      btn.textContent = icon;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
+  var theme = getPreferredTheme();
+  if (theme === 'dark') document.documentElement.classList.add('dark');
+  window.toggleTheme = function(){
+    var isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    updateToggleButtons();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateToggleButtons);
+  } else {
+    updateToggleButtons();
+  }
+})();
+</script>
+<link rel="stylesheet" href="../lectures.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html">← Index</a> |
+  <a href="L25_Probability_And_Bayes_Theorem.html">← L25</a> |
+  <a href="L27_Ising_Model.html">L27 →</a>
+  |
+  <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+</nav>
+
+<h1>L26 – Boltzmann Statistics Examples &amp; Ising Model Introduction</h1>
+<p><em>Topics: Most probable distribution for 6 distinguishable particles, multinomial Ω, Ising model motivation, exchange interaction, ferromagnetism</em></p>
+
+<h2>1. Most Probable Distribution — 6 Distinguishable Particles</h2>
+<div class="problem">
+6 distinguishable particles are distributed over three non-degenerate levels of energy $0, \varepsilon, 2\varepsilon$. Find (a) the total number of microstates, and (b) the energy of the most probable distribution.
+</div>
+<div class="solution">
+<h3>(a) Total microstates</h3>
+<p>Each particle independently chooses one of 3 levels:</p>
+$$\Omega_\text{total} = 3^6 = \boxed{729 \text{ ways}}$$
+
+<h3>(b) Most probable distribution</h3>
+<p>Let $N_1, N_2, N_3$ particles occupy levels $0, \varepsilon, 2\varepsilon$ respectively, with $N_1+N_2+N_3 = 6$. For classical distinguishable particles in non-degenerate levels ($g_i = 1$):</p>
+$$\Omega(N_1,N_2,N_3) = \frac{N!}{N_1!\,N_2!\,N_3!} \times (g_1)^{N_1}(g_2)^{N_2}(g_3)^{N_3} = \frac{6!}{N_1!\,N_2!\,N_3!}$$
+
+Maximising $\Omega$ (or equivalently $\ln\Omega$) subject to the constraint $N_1+N_2+N_3=6$ gives the <strong>equal-occupancy distribution</strong>:
+$$N_1 = N_2 = N_3 = 2 \quad\Rightarrow\quad \Omega_\text{max} = \frac{6!}{2!\,2!\,2!} = \frac{720}{8} = 90$$
+
+<p>Comparing selected distributions:</p>
+<table>
+<tr><th>$(N_1,N_2,N_3)$</th><th>$\Omega$</th><th>Total energy</th></tr>
+<tr><td>$(6,0,0)$ — all at level 0</td><td>$6!/6! = 1$</td><td>$0$</td></tr>
+<tr><td>$(0,0,6)$ — all at level $2\varepsilon$</td><td>$6!/6! = 1$</td><td>$12\varepsilon$</td></tr>
+<tr><td>$(3,2,1)$</td><td>$6!/(3!2!1!) = 60$</td><td>$4\varepsilon$</td></tr>
+<tr><td>$(2,2,2)$ — most probable</td><td>$90$</td><td>$6\varepsilon$</td></tr>
+</table>
+
+$$\boxed{\text{Most probable energy} = 2\times0 + 2\times\varepsilon + 2\times2\varepsilon = 6\varepsilon}$$
+</div>
+
+<h2>2. Ising Model — Motivation and Physical Origin</h2>
+<div class="box">
+<p>The Ising model is a statistical mechanical model for <strong>ferromagnetism</strong>. It was proposed to understand the origin of spontaneous magnetisation in ferromagnets, which is explained by <strong>Weiss Molecular Field Theory</strong>.</p>
+
+<h3>Interactions in a magnetic solid</h3>
+<p>Three types of interaction contribute to the energy:</p>
+<ol>
+  <li><strong>External magnetic field interaction</strong> — energy of a spin in the applied field $B$.</li>
+  <li><strong>Internal magnetic field interaction</strong> — dipole-dipole interaction between neighbouring magnetic moments ($\sim\mu_B^2/r^3 \sim 10^{-48}$ J). Very weak.</li>
+  <li><strong>Exchange interaction</strong> — quantum mechanical effect from electrostatic Coulomb repulsion combined with Pauli exclusion principle ($\sim e^2/r \sim 10^{-19}$ J). <em>Dominant by many orders of magnitude.</em></li>
+</ol>
+
+<div class="result">Exchange interaction $\gg$ internal magnetic field interaction. Therefore internal field effects are negligible — only exchange interaction drives ferromagnetism.</div>
+</div>
+
+<h2>3. The Exchange Interaction — Physical Origin</h2>
+<div class="box">
+<p>For two electrons in neighbouring atoms, the total wavefunction must be antisymmetric (Pauli exclusion). Two cases:</p>
+
+<table>
+<tr><th>Case</th><th>$\psi_\text{spin}$</th><th>$\psi_\text{space}$</th><th>Spatial overlap</th><th>Energy</th></tr>
+<tr>
+  <td><strong>Parallel spins</strong> (triplet, $S=1$)</td>
+  <td>Symmetric</td>
+  <td>Antisymmetric (node between atoms)</td>
+  <td>Low — electrons avoid each other</td>
+  <td>Lower (ferromagnetic, $J>0$)</td>
+</tr>
+<tr>
+  <td><strong>Antiparallel spins</strong> (singlet, $S=0$)</td>
+  <td>Antisymmetric</td>
+  <td>Symmetric (no node)</td>
+  <td>High — electrons crowd the bond</td>
+  <td>Higher (antiferromagnetic, $J<0$)</td>
+</tr>
+</table>
+
+<p>In 3d-transition metals (Fe, Co, Ni), parallel spin alignment (ferromagnetic case) is energetically favourable because the antisymmetric spatial function reduces the Coulomb repulsion between electrons.</p>
+
+<div class="note">
+Exchange interaction energy: $U \propto K e_1 e_2 / r$ (electrostatic in origin). Compare:<br>
+Magnetic dipole–dipole: $U \sim \mu_B^2/(4\pi\varepsilon_0 r^3) \sim 10^{-48}$ J<br>
+Exchange (electrostatic): $U \sim e^2/(4\pi\varepsilon_0 r) \sim 10^{-19}$ J
+</div>
+</div>
+
+<h2>4. Weiss Molecular Field Theory</h2>
+<div class="box">
+<p>Weiss (1907) proposed that ferromagnetism arises because each spin feels an effective <em>molecular field</em> due to all its neighbours — a mean-field approximation of the exchange interaction. This led directly to the Ising model formulation. The full Ising model is developed in L27.</p>
+</div>
+
+<nav style="margin-top:2rem;">
+  <a href="../index.html">← Index</a> |
+  <a href="L25_Probability_And_Bayes_Theorem.html">← L25</a> |
+  <a href="L27_Ising_Model.html">L27 →</a>
+</nav>
+</body>
+</html>

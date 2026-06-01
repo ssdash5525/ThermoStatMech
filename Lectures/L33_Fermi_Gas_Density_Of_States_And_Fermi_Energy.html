@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>L33 – Fermi Gas: Density of States, Fermi Energy &amp; Electronic Specific Heat</title>
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script>
+(function(){
+  function getPreferredTheme(){
+    try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  function updateToggleButtons(){
+    var isDark = document.documentElement.classList.contains('dark');
+    var label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    var icon = isDark ? '☀' : '🌙';
+    document.querySelectorAll('.theme-toggle').forEach(function(btn){
+      btn.textContent = icon;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
+  var theme = getPreferredTheme();
+  if (theme === 'dark') document.documentElement.classList.add('dark');
+  window.toggleTheme = function(){
+    var isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    updateToggleButtons();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateToggleButtons);
+  } else {
+    updateToggleButtons();
+  }
+})();
+</script>
+<link rel="stylesheet" href="../lectures.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html">← Index</a> |
+  <a href="L32_Fermi_Gas_Fermi_Dirac_Distribution.html">← L32</a> |
+  <a href="L34_Fermi_Gas_Problems_And_Random_Walk.html">L34 →</a>
+  |
+  <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+</nav>
+
+<h1>L33 – Fermi Gas: Density of States, Fermi Energy &amp; Electronic Specific Heat</h1>
+<p><em>Topics: General Fermi gas formulas (n, ε), density of states derivation, Fermi energy at T=0, Fermi temperature, electronic C_V, total metal heat capacity C = αT + βT³, T=0 total energy, Fermi speed/wavelength/wavevector</em></p>
+
+<h2>1. General Fermi Gas — Number Density and Energy</h2>
+<div class="box">
+<p>For a 3D ideal Fermi gas with spin degeneracy $g_s$:</p>
+$$\boxed{n = \frac{g_s V}{h^3}(2\pi mk_BT)^{3/2}\,\Sigma_1}, \qquad \boxed{\mathcal{E} = \frac{g_s V}{h^3}\cdot\frac{3}{2}k_BT\cdot(2\pi mk_BT)^{3/2}\,\Sigma_2}$$
+
+where $\Sigma_1 = \displaystyle\frac{2}{\sqrt{\pi}}\int_0^\infty\!\frac{x^{1/2}\,dx}{e^{(\alpha+x)}+1}$ and $\Sigma_2 = \displaystyle\frac{2}{\sqrt{\pi}}\int_0^\infty\!\frac{x^{3/2}\,dx}{e^{(\alpha+x)}+1}$ are the Fermi-Dirac integrals.
+
+<table>
+<tr><th>Regime</th><th>$\Sigma_1, \Sigma_2$</th><th>Result</th></tr>
+<tr><td>Quantum ($z\to 1$, $\alpha\to 0$)</td><td>Full integrals involving $\varepsilon_F(T)$</td><td>Quantum Fermi gas</td></tr>
+<tr><td>Classical ($z\ll 1$)</td><td>$\Sigma_1 \approx \Sigma_2 \approx z$</td><td>$\mathcal{E}/n = (3/2)k_BT$ — classical ideal gas</td></tr>
+</table>
+</div>
+
+<h2>2. Density of States</h2>
+<div class="box">
+<div class="derivation">
+<p>Start from $\Omega = g_s V\cdot 4\pi p^2\,dp/h^3$. Use $p = \sqrt{2m\varepsilon}$, $dp = \sqrt{2m}/(2\sqrt{\varepsilon})\,d\varepsilon$:</p>
+$$\Omega = \frac{g_s V}{h^3}\cdot4\pi\cdot2m\varepsilon\cdot\frac{\sqrt{2m}}{2\sqrt{\varepsilon}}\,d\varepsilon = \frac{g_s V}{h^3}\cdot4\pi\sqrt{2}\,m^{3/2}\,\varepsilon^{1/2}\,d\varepsilon$$
+</div>
+
+$$\boxed{g(\varepsilon) = \frac{d\Omega}{d\varepsilon} = \frac{g_s\,4\sqrt{2}\,\pi V m^{3/2}}{h^3}\,\varepsilon^{1/2}}$$
+
+For electrons ($g_s = 2$): $g(\varepsilon) = \dfrac{8\sqrt{2}\,\pi V m^{3/2}}{h^3}\,\varepsilon^{1/2}$
+</div>
+
+<h2>3. Fermi Energy at $T = 0$</h2>
+<div class="box">
+<p>At $T=0$: $f(\varepsilon)=1$ for $\varepsilon\leq\varepsilon_F$ and $f(\varepsilon)=0$ for $\varepsilon>\varepsilon_F$. Therefore:</p>
+$$N = \int_0^{\varepsilon_F} g(\varepsilon)\,d\varepsilon = \frac{g_s\,4\sqrt{2}\,\pi V m^{3/2}}{h^3}\int_0^{\varepsilon_F}\varepsilon^{1/2}\,d\varepsilon = \frac{g_s\,4\sqrt{2}\,\pi V m^{3/2}}{h^3}\cdot\frac{2}{3}\,\varepsilon_F^{3/2}$$
+
+$$N = \frac{g_s\,8\sqrt{2}\,\pi V m^{3/2}}{3h^3}\,\varepsilon_F^{3/2}$$
+
+Solving for $\varepsilon_F$ with $n = N/V$:
+$$\varepsilon_F^{3/2} = \frac{3n\,h^3}{g_s\,8\sqrt{2}\,\pi m^{3/2}} \;\Rightarrow\; \varepsilon_F = \frac{h^2}{2m}\left(\frac{3n}{4\pi g_s}\right)^{2/3}$$
+
+<p>For electrons ($g_s = 2$):</p>
+$$\boxed{\varepsilon_F = \frac{h^2}{2m}\left(\frac{3n}{8\pi}\right)^{2/3}}$$
+
+<div class="key">
+Key scalings: $\quad\boxed{\varepsilon_F \propto \frac{1}{m}} \qquad \boxed{\varepsilon_F \propto n^{2/3} = \rho^{s/d}} \quad(s=2,\,d=3)$
+</div>
+</div>
+
+<h2>4. Fermi Temperature — Copper Example</h2>
+<div class="box">
+<p>Define the <strong>Fermi temperature</strong> $T_F = \varepsilon_F/k_B$.</p>
+
+<div class="example">
+<strong>Copper:</strong><br>
+Density $= 9\,\text{g/cm}^3$, Molar mass $= 63.5\,\text{g}$<br>
+$n = (9/63.5)\times6\times10^{23} = 0.84\times10^{23}\,\text{cm}^{-3} = 8.4\times10^{28}\,\text{m}^{-3}$<br>
+$\varepsilon_F \approx 7\,\text{eV}$<br>
+$T_F = \varepsilon_F/k_B \approx 7\,\text{eV}/(8.62\times10^{-5}\,\text{eV/K}) \approx \boxed{80{,}000\,\text{K}}$
+</div>
+
+<div class="result">
+At room temperature ($T \approx 300\,\text{K}$): $k_BT \approx 0.025\,\text{eV} \ll \varepsilon_F \approx 7\,\text{eV}$.<br>
+The thermal smearing $k_BT$ is tiny compared to $\varepsilon_F$ — the Fermi sea is barely disturbed at room temperature.
+</div>
+</div>
+
+<h2>5. Electronic Specific Heat</h2>
+<div class="box">
+<p><strong>Why electrons near the bottom don't contribute:</strong> Electrons with $\varepsilon \ll \varepsilon_F$ have all states below them filled — they cannot absorb energy (Pauli exclusion). Only electrons within $\sim k_BT$ of $\varepsilon_F$ can be thermally excited.</p>
+
+<p>Classical estimate: $C_V = 3/2\,k_B$ per particle.</p>
+<p>Quantum correction: only fraction $\sim T/T_F$ of electrons near $\varepsilon_F$ are active:</p>
+$$C_V^e \approx \frac{3}{2}k_B\cdot\frac{k_BT}{\varepsilon_F} = \frac{3}{2}k_B\cdot\frac{T}{T_F}$$
+
+$$\boxed{C_V^e \propto \frac{T}{T_F}} \quad\text{— very small at room temperature}$$
+
+<p>For $\varepsilon > \varepsilon_F$ (strongly degenerate limit, $\mu/k_BT \gg 0$): $f(\varepsilon) = e^{-\beta(\varepsilon-\varepsilon_F)}$ — classical-like tail.</p>
+
+<div class="note">
+At room temperature: electronic contribution to metal heat capacity is negligible (<1% of lattice contribution). Classical Dulong-Petit ($C_V = 3R$) explains why — the $3/2\,R$ from electrons is suppressed by $T/T_F \sim 10^{-2}$.
+</div>
+</div>
+
+<h2>6. Total Heat Capacity of a Metal</h2>
+<div class="box">
+$$C = C_e + C_L \qquad\text{(electronic + lattice/phonon)}$$
+$$C_e = \alpha T \quad\text{(linear in T)}, \qquad C_L = \beta T^3 \quad\text{(Debye, phonons)}$$
+$$\boxed{C = \alpha T + \beta T^3}$$
+
+Dividing by $T$:
+$$\frac{C}{T} = \alpha + \beta T^2$$
+
+<p>Plot $C/T$ vs $T^2$: gives a <strong>straight line</strong> with:</p>
+<ul>
+  <li><strong>$y$-intercept</strong> $= \alpha$ → electronic specific heat coefficient</li>
+  <li><strong>Slope</strong> $= \beta$ → phonon (Debye) specific heat coefficient</li>
+</ul>
+
+<div class="result">
+Electronic specific heat can only be measured at <strong>very low temperatures</strong> (few K), where the $\beta T^3$ lattice term is negligible compared to $\alpha T$. At room temperature, the lattice term dominates completely.
+</div>
+</div>
+
+<h2>7. Total Energy of the Fermi Gas at $T = 0$</h2>
+<div class="box">
+$$\mathcal{E}(0) = \int_0^{\varepsilon_F}\varepsilon\,g(\varepsilon)\cdot1\,d\varepsilon = \frac{g_s\,4\sqrt{2}\,\pi V m^{3/2}}{h^3}\int_0^{\varepsilon_F}\varepsilon^{3/2}\,d\varepsilon = \frac{g_s\,4\sqrt{2}\,\pi V m^{3/2}}{h^3}\cdot\frac{2}{5}\,\varepsilon_F^{5/2}$$
+
+$$\mathcal{E}(0) = \frac{g_s\,8\sqrt{2}\,\pi V m^{3/2}}{5h^3}\,\varepsilon_F^{5/2}$$
+
+Comparing with $N = g_s\,8\sqrt{2}\,\pi V m^{3/2}\varepsilon_F^{3/2}/(3h^3)$:
+
+$$\boxed{\frac{\mathcal{E}(0)}{N} = \frac{3}{5}\varepsilon_F}$$
+
+Scaling: $\mathcal{E}(0) \propto N\varepsilon_F \propto N\cdot(N/V)^{2/3} \propto N^{5/3}/V^{2/3}$. In general: $\mathcal{E}(0) \propto \rho^{d/s+1}$.
+</div>
+
+<h2>8. Fermi Quantities — Scaling Summary</h2>
+<div class="box">
+<p>Define all Fermi quantities at $T=0$ ($\varepsilon = p^2/2m$, $s=2$, $d=3$, density $\rho = n/V$):</p>
+<table>
+<tr><th>Quantity</th><th>Definition</th><th>Scaling with $\rho$</th></tr>
+<tr><td>Fermi energy</td><td>$\varepsilon_F = h^2(3\rho/8\pi)^{2/3}/(2m)$</td><td>$\varepsilon_F \propto \rho^{2/3} = \rho^{s/d}$</td></tr>
+<tr><td>Fermi momentum</td><td>$p_F = \sqrt{2m\varepsilon_F}$</td><td>$p_F \propto \rho^{1/3} = \rho^{s/(2d)}$</td></tr>
+<tr><td>Fermi speed</td><td>$v_F = p_F/m = \sqrt{2\varepsilon_F/m}$</td><td>$v_F \propto \rho^{1/3}$</td></tr>
+<tr><td>Fermi wavelength</td><td>$\lambda_F = h/p_F = h/\sqrt{2m\varepsilon_F}$</td><td>$\lambda_F \propto \rho^{-1/3} = \rho^{-s/(2d)}$</td></tr>
+<tr><td>Fermi wave vector</td><td>$k_F = 2\pi/\lambda_F$</td><td>$k_F \propto \rho^{1/3} = \rho^{s/(2d)}$</td></tr>
+<tr><td>Fermi temperature</td><td>$T_F = \varepsilon_F/k_B$</td><td>$T_F \propto \rho^{2/3}$</td></tr>
+<tr><td>Total energy at $T=0$</td><td>$\mathcal{E}(0) = (3/5)N\varepsilon_F$</td><td>$\mathcal{E}(0)/V \propto \rho^{5/3} = \rho^{d/s+1}$</td></tr>
+</table>
+</div>
+
+<nav style="margin-top:2rem;">
+  <a href="../index.html">← Index</a> |
+  <a href="L32_Fermi_Gas_Fermi_Dirac_Distribution.html">← L32</a> |
+  <a href="L34_Fermi_Gas_Problems_And_Random_Walk.html">L34 →</a>
+</nav>
+</body>
+</html>

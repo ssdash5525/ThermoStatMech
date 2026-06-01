@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>L05 – Isothermal Process &amp; Degrees of Freedom</title>
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script>
+(function(){
+  function getPreferredTheme(){
+    try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  function updateToggleButtons(){
+    var isDark = document.documentElement.classList.contains('dark');
+    var label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    var icon = isDark ? '☀' : '🌙';
+    document.querySelectorAll('.theme-toggle').forEach(function(btn){
+      btn.textContent = icon;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
+  var theme = getPreferredTheme();
+  if (theme === 'dark') document.documentElement.classList.add('dark');
+  window.toggleTheme = function(){
+    var isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    updateToggleButtons();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateToggleButtons);
+  } else {
+    updateToggleButtons();
+  }
+})();
+</script>
+<link rel="stylesheet" href="../lectures.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html">← Index</a>
+  |
+  <a href="L04_Work_Done_And_First_Law.html">← L04</a>
+  |
+  <a href="L06_Equipartition_Theorem.html">L06 →</a>
+  |
+  <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+</nav>
+
+<h1>Lecture 5 – Isothermal Process &amp; Degrees of Freedom</h1>
+<p><em>CSIR NET Physical Science — Thermodynamics, KTG &amp; Statistical Mechanics</em></p>
+
+<div class="note"><strong>Recap:</strong> $\Delta U = C_V\Delta T = nC_{V,m}\Delta T$ (valid for ideal gas in any process)</div>
+
+<!-- ===================== SECTION 1 ===================== -->
+<h2>1. Thermodynamic Processes</h2>
+
+<h2>2. Reversible Isothermal Process</h2>
+
+<div class="note">
+<strong>Condition:</strong> $dT = 0 \Rightarrow T = \text{const}$
+<br>From ideal gas law: $PV = nRT = \text{const} \Rightarrow PV = \text{const}$ (isothermal curve = hyperbola on PV diagram)
+<br><strong>Internal energy:</strong> $dU = C_V\,dT = 0 \Rightarrow \Delta U = 0$
+<br><strong>First Law:</strong> $dU = dQ - dW \Rightarrow 0 = dQ - dW \Rightarrow dQ = dW \Rightarrow Q = W$
+</div>
+
+<h3>Work Done in Reversible Isothermal Process</h3>
+
+<div class="derivation">
+$$W = \int P\,dV = \int \frac{nRT}{V}\,dV = nRT\int_{V_1}^{V_2}\frac{dV}{V}$$
+</div>
+
+<div class="result">
+$$\boxed{W = nRT\ln\!\left(\frac{V_2}{V_1}\right) = nRT\ln\!\left(\frac{P_1}{P_2}\right)}$$
+<p style="font-size:.9rem;margin:.2rem 0">$(P_1V_1 = P_2V_2 \Rightarrow V_2/V_1 = P_1/P_2)$</p>
+</div>
+
+<div class="note">
+<ul>
+  <li>If $Q = (+)$ve → system gains heat, $W = (+)$ve (expansion)</li>
+  <li>If $Q = (-)$ve → system rejects heat, $W = (-)$ve (compression)</li>
+</ul>
+</div>
+
+<!-- ===================== SECTION 2 ===================== -->
+<h2>3. Irreversible Isothermal Process</h2>
+
+<div class="note">
+<strong>Condition:</strong> $\Delta U = 0$ (since $T = \text{const}$), $Q = W$.
+<br>Work is done against a <em>constant external pressure</em> $P_{\text{ext}}$:
+$$W = P_{\text{ext}}(V_2 - V_1)$$
+<br><em>[Diagram: Cylinder with piston. Gas initially at $P_i = 10$ atm, external pressure suddenly reduced to $P_{\text{ext}} = 5$ atm. The gas expands irreversibly against the fixed external pressure.]</em>
+<br><br><strong>Important:</strong> If external pressure is not explicitly given, take the <strong>final pressure</strong> as the external pressure.
+</div>
+
+<h3>Two Cases for Irreversible Work</h3>
+
+<div class="note">
+<strong>Case 1 — $P_{\text{ext}}$ not given:</strong> Use $P_{\text{ext}} = P_2 = \dfrac{nRT}{V_2}$
+$$W = P_2(V_2 - V_1) = \frac{nRT}{V_2}(V_2-V_1)$$
+<div class="result">$$W = nRT\!\left(1 - \frac{V_1}{V_2}\right)$$</div>
+
+<strong>Case 2 — $P_{\text{ext}}$ given explicitly:</strong>
+$$W = P_{\text{ext}}(V_2-V_1) = P_{\text{ext}}\!\left(\frac{nRT}{P_2} - \frac{nRT}{P_1}\right)$$
+<div class="result">$$W = P_{\text{ext}}\cdot nRT\!\left(\frac{1}{P_2} - \frac{1}{P_1}\right)$$</div>
+</div>
+
+<div class="problem">
+<strong>Example:</strong> Ideal gas at $P_i = 10$ atm, $V_1 = 5\,\text{m}^3$ expands isothermally and irreversibly against $P_{\text{ext}} = 1$ atm to $V_2 = 10\,\text{m}^3$. Find work done.
+</div>
+<div class="solution">
+$$W = P_{\text{ext}}(V_2-V_1) = 10^5\,(10-5) = 5\times10^5\text{ J}$$
+</div>
+
+<!-- ===================== SECTION 3 ===================== -->
+<h2>4. Comparison: Reversible vs Irreversible Isothermal</h2>
+
+<h3>Expansion (from $(P_1,V_1)$ to $(P_2,V_2)$, $P_2 < P_1$)</h3>
+
+<div class="result">
+$$W_{\text{Rev. Iso. Exp.}} > W_{\text{Irr. Iso. Exp.}}$$
+</div>
+
+<p><em>[Diagram: PV graph showing the isothermal curve ($PV = \text{const}$, hyperbola) from $(P_1,V_1)$ to $(P_2,V_2)$. The reversible work (area under the smooth hyperbola — larger, blue hatched region) is greater than the irreversible work (area of rectangle $P_2 \times (V_2-V_1)$ — smaller, green hatched region). As the step size $\Delta \to 0$ (infinite number of small irreversible steps), the irreversible process approaches the reversible process.]</em></p>
+
+<h3>Compression (from $(P_2,V_2)$ to $(P_1,V_1)$, $P_1 > P_2$)</h3>
+
+<div class="result">
+$$|W_{\text{Rev. Iso. Comp.}}| < |W_{\text{Irr. Iso. Comp.}}|$$
+</div>
+
+<p><em>[Diagram: PV graph showing compression. The irreversible compression (steps from high-pressure state going down along staircases, larger area) requires more work done ON the system than the reversible compression (smooth curve, smaller area). Reversible compression is the minimum work for compression.]</em></p>
+
+<div class="note">
+<strong>Physical meaning:</strong> In a reversible expansion you extract maximum work; in a reversible compression you do minimum work. This is why reversible processes are ideal limits.
+<br><br>
+As $\Delta \to 0$ (infinitesimal steps), irreversible $\to$ reversible (quasi-static limit with infinite steps).
+</div>
+
+<!-- ===================== SECTION 4 ===================== -->
+<h2>5. Worked Problems</h2>
+
+<div class="problem">
+<strong>Q1:</strong> A cyclic process ABCA is performed on an ideal gas as shown on a $V$–$T$ diagram:
+<ul>
+  <li>A = $(T_1, V_1)$ — intersection with line $PV_1 = nRT_1$</li>
+  <li>B = $(T_2, V_1)$ — isochoric (vertical line, $V = V_1$)</li>
+  <li>C = $(T_2, V_2)$ — isothermal (horizontal line, $T = T_2$)</li>
+  <li>C → A: isobaric (straight line through origin on $V$-$T$ diagram, $V \propto T$)</li>
+</ul>
+Find the net heat given to the system.
+</div>
+<div class="solution">
+<p>Cyclic process $\Rightarrow \Delta U = 0 \Rightarrow Q = W$.</p>
+<p><strong>Segment A→B</strong> (isochoric, $V = V_1$, constant): $W_{AB} = 0$</p>
+<p><strong>Segment B→C</strong> (isothermal, $T = T_2$, expansion from $V_1$ to $V_2$):</p>
+$$W_{BC} = nRT_2\ln\!\left(\frac{V_2}{V_1}\right)$$
+<p><strong>Segment C→A</strong> (isobaric — the line $V$-$T$ passes through origin $\Rightarrow V/T = \text{const} \Rightarrow P = nR/(V/T) = \text{const}$):</p>
+$$W_{CA} = P(V_1-V_2) = \frac{nRT_2}{V_2}(V_1-V_2) = nR(T_1-T_2)$$
+(using $V/T = V_1/T_1 = V_2/T_2 \Rightarrow nRT_2/V_2 = nR/\text{const} = P$)
+<p><strong>Total:</strong></p>
+$$W = 0 + nRT_2\ln\!\left(\frac{V_2}{V_1}\right) + nR(T_1-T_2) = nR\!\left[T_2\ln\!\left(\frac{V_2}{V_1}\right) - (T_2-T_1)\right]$$
+$$\boxed{Q = W = nR\!\left[T_2\ln\!\left(\frac{V_2}{V_1}\right) - (T_2-T_1)\right]}$$
+<strong>Answer: (a)</strong>
+</div>
+
+<div class="problem">
+<strong>Q2:</strong> A sample of ideal gas has pressure $P_0$, volume $V_0$, temperature $T_0$.
+<ol>
+  <li>Isothermally expanded to $2V_0$ (at $T_0$)</li>
+  <li>Isobarically compressed back to $V_0$ (at constant pressure $P_0/2$)</li>
+  <li>Isochorically heated to restore original temperature $T_0$</li>
+</ol>
+Show the process on a $V$–$T$ diagram.
+</div>
+<div class="solution">
+<p>Track the states:</p>
+<ul>
+  <li>Start: $a = (T_0, V_0)$</li>
+  <li>After isothermal expansion ($T = T_0$, $V: V_0 \to 2V_0$): $b = (T_0, 2V_0)$ — horizontal line (constant $T$) going right on $V$-$T$ graph</li>
+  <li>After isobaric compression at $P = P_0/2$ from $V = 2V_0$ to $V_0$: since $P$ = const and $V \propto T$, $T$ halves from $T_0$ to $T_0/2$. New state: $c = (T_0/2, V_0)$ — path $b \to c$ is a straight line through origin (isobaric)</li>
+  <li>After isochoric heating from $T_0/2$ to $T_0$: $V = V_0$ stays. Path $c \to a$ is vertical line up.</li>
+</ul>
+<p><em>[Diagram: V-axis vertical, T-axis horizontal. Point a at $(T_0, V_0)$. Point b at $(T_0, 2V_0)$. Point c at $(T_0/2, V_0)$. Path a→b: horizontal line at $V = V_0$ ... wait — actually isothermal on VT means $T = \text{const}$, so horizontal on VT diagram. a→b is horizontal at $T_0$ going from $V_0$ to $2V_0$. b→c is isobaric, straight line through origin from $b=(T_0, 2V_0)$ to $c=(T_0/2, V_0)$. c→a is isochoric vertical line at $V_0$ from $T_0/2$ back to $T_0$.]</em></p>
+<strong>Answer: (a)</strong>
+</div>
+
+<!-- ===================== SECTION 5 ===================== -->
+<h2>6. Degrees of Freedom</h2>
+
+<div class="note">
+<strong>Definition:</strong> The number of independent coordinates required to completely specify the position/configuration of a system.
+</div>
+
+<p><em>[Diagram 1: A point on a flat plane (2D surface) in 3D space. The point needs only 2 coordinates $(x, y)$ to be located on the plane. D.O.f = 2.]</em></p>
+<p><em>[Diagram 2: A point on a sphere of radius $R$ — specified by 2 angles $\theta$ (polar) and $\phi$ (azimuthal). D.O.f = 2.]</em></p>
+<p><em>[Diagram 3: A simple pendulum of length $l$ — specified by a single angle $\theta$. D.O.f = 1.]</em></p>
+
+<h3>General Formula</h3>
+
+<div class="note">
+$$f = dN - K$$
+where $d$ = dimension of space, $N$ = number of particles, $K$ = number of constraints.
+<table>
+<tr><th>Dimension</th><th>Formula</th></tr>
+<tr><td>3-D</td><td>$f = 3N - K$</td></tr>
+<tr><td>2-D</td><td>$f = 2N - K$</td></tr>
+<tr><td>1-D</td><td>$f = N - K$</td></tr>
+</table>
+Types: $T$ = Translational, $R$ = Rotational, $V$ = Vibrational; so $f = T + R + V$.
+<br><br>
+<strong>Key rule:</strong> Only those DOF whose corresponding thermal energy is <em>not negligible</em> (compared to $k_BT$) will actually contribute.
+</div>
+
+<h3>Temperature Dependence of Bonds</h3>
+<div class="note">
+<ul>
+  <li>At <strong>room temperature</strong>: bonds are <strong>rigid</strong> (vibrational DOF frozen out)</li>
+  <li>At <strong>high temperature</strong>: bonds are <strong>non-rigid</strong> (vibrational DOF active)</li>
+  <li>Condition for vibration to be excited: $k_BT \gg \hbar\omega \Rightarrow T \gg \dfrac{\hbar\omega}{k_B}$</li>
+</ul>
+</div>
+
+<h3>Degrees of Freedom for Different Molecules</h3>
+
+<h4>(1) Monatomic System (e.g., He, Ne, Ar)</h4>
+<div class="result">
+$T = 3,\; R = 0,\; V = 0 \Rightarrow f = T+R+V = 3$
+<br>Verification: $f = 3N - K = 3\times1 - 0 = 3$ ✓
+</div>
+
+<h4>(2) Diatomic System (e.g., H₂, O₂, N₂) — $N = 2$</h4>
+<div class="result">
+<p><strong>At room temperature</strong> (bonds rigid, $K = 1$):</p>
+$$f = 3N - K = 3\times2 - 1 = 5 \quad (T=3,\; R=2,\; V=0)$$
+<p><strong>At high temperature</strong> (bonds non-rigid, $K = 0$):</p>
+$$f = 3N - K = 3\times2 - 0 = 6 \quad (T=3,\; R=2,\; V=1)$$
+<p><em>Note: At very low temperature ($T \ll \hbar\omega/k_B \approx 1000\text{ K}$), rotational DOF also freeze out.</em></p>
+</div>
+
+<p><em>[Diagram: Energy vs T graph for diatomic molecule showing three plateaus: $f=3$ at very low T (translational only), $f=5$ at room T (+ rotational), $f=7$ at very high T (+ vibrational, where each vibrational mode contributes 2 DOF — one kinetic and one potential). Note: the full $f=7$ includes both kinetic and potential energy of vibration.]</em></p>
+
+<h4>(3) Triatomic System — $N = 3$</h4>
+
+<p><strong>Case 1: Linear molecule</strong> (e.g., CO₂, CS₂)</p>
+<div class="result">
+<p><em>[Diagram: Three atoms 1-2-3 in a line, with bending modes shown by arrows perpendicular to the axis.]</em></p>
+<p><strong>At room temperature</strong> (bonds rigid, $K = 2$):</p>
+$$f = 3N - K = 3\times3 - 2 = 7 \quad (T=3,\; R=2,\; V=2)$$
+<p><strong>At high temperature</strong> ($K = 0$):</p>
+$$f = 3N - K = 3\times3 - 0 = 9 \quad (T=3,\; R=2,\; V=4)$$
+</div>
+
+<p><strong>Case 2: Non-linear molecule</strong> (e.g., H₂O, SO₂)</p>
+<div class="result">
+<p><em>[Diagram: Triangular molecule with 3 atoms at vertices, connected by springs (vibrational modes). Rotational axes shown.]</em></p>
+<p><strong>At room temperature</strong> (bonds rigid, $K = 3$):</p>
+$$f = 3N - K = 3\times3 - 3 = 6 \quad (T=3,\; R=3,\; V=0)$$
+<p><strong>At high temperature</strong> ($K = 0$):</p>
+$$f = 3N - K = 3\times3 - 0 = 9 \quad (T=3,\; R=3,\; V=3)$$
+</div>
+
+<h3>Summary Table</h3>
+<table>
+<tr><th>Molecule</th><th>$N$</th><th>Temp</th><th>$K$</th><th>$f$</th><th>$T$</th><th>$R$</th><th>$V$</th></tr>
+<tr><td>Monatomic</td><td>1</td><td>Any</td><td>0</td><td>3</td><td>3</td><td>0</td><td>0</td></tr>
+<tr><td>Diatomic</td><td>2</td><td>Room</td><td>1</td><td>5</td><td>3</td><td>2</td><td>0</td></tr>
+<tr><td>Diatomic</td><td>2</td><td>High</td><td>0</td><td>6</td><td>3</td><td>2</td><td>1</td></tr>
+<tr><td>Linear triatomic</td><td>3</td><td>Room</td><td>2</td><td>7</td><td>3</td><td>2</td><td>2</td></tr>
+<tr><td>Linear triatomic</td><td>3</td><td>High</td><td>0</td><td>9</td><td>3</td><td>2</td><td>4</td></tr>
+<tr><td>Non-linear triatomic</td><td>3</td><td>Room</td><td>3</td><td>6</td><td>3</td><td>3</td><td>0</td></tr>
+<tr><td>Non-linear triatomic</td><td>3</td><td>High</td><td>0</td><td>9</td><td>3</td><td>3</td><td>3</td></tr>
+</table>
+
+</body>
+</html>

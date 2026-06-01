@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>L14 – Thermodynamics Practice Problems</title>
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script>
+(function(){
+  function getPreferredTheme(){
+    try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  function updateToggleButtons(){
+    var isDark = document.documentElement.classList.contains('dark');
+    var label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    var icon = isDark ? '☀' : '🌙';
+    document.querySelectorAll('.theme-toggle').forEach(function(btn){
+      btn.textContent = icon;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
+  var theme = getPreferredTheme();
+  if (theme === 'dark') document.documentElement.classList.add('dark');
+  window.toggleTheme = function(){
+    var isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    updateToggleButtons();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateToggleButtons);
+  } else {
+    updateToggleButtons();
+  }
+})();
+</script>
+<link rel="stylesheet" href="../lectures.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html">← Index</a>
+  |
+  <a href="L13_Applications_Of_Maxwell_Relations.html">← L13</a>
+  |
+  <a href="L15_Practice_Problems_Calorimetry.html">L15 →</a>
+  |
+  <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+</nav>
+<h1>Lecture 14 – Thermodynamics Practice Problems</h1>
+<p><em>CSIR NET Physical Science — Thermodynamics, KTG &amp; Statistical Mechanics</em></p>
+
+<h2>Problem 1 — Piston Thickness (Hard Problem)</h2>
+
+<div class="problem">
+A cylinder of length $\ell$ is closed at the bottom. A gas at pressure $P_0$ and temperature $T$ is enclosed initially. The cylinder is then divided into two parts by inserting two pistons (upper piston weight $mg$ pressing down, lower piston weight $mg$ pressing up, cross-sectional area $A$, piston thickness $x$). After the process:
+<ul>
+  <li>Upper gas (above upper piston) is at initial pressure $P_0$</li>
+  <li>Middle gas (between pistons): pressure $P_1 = P_0 + mg/A$ (weight of upper piston on it)</li>
+  <li>Lower gas (below lower piston): pressure $P_2 = P_0 - mg/A$ (supports weight of lower piston)</li>
+  <li>Volume of lower gas = $A(l-x)$, middle gas = $A(3l/4 - x)$ approximately, upper gas halved</li>
+</ul>
+The process is <strong>isothermal</strong>. Find the piston thickness $x$.
+</div>
+<div class="solution">
+<p><em>[Diagram: Cylinder of length $\ell$, area $A$. Initially gas $P_0$, length $\ell$. After inserting two pistons of thickness $x$ each and allowing gas to equilibrate isothermally: Upper piston (top of cylinder, weight pushes down), lower piston below it. The two pistons are separated. Three gas regions: upper $\frac{\ell}{4}$ (approx), middle $\frac{3\ell}{4}-x$, lower $\ell-x$.]</em></p>
+
+<p>Initial state: $P_0 \cdot A\ell = nRT$ (total gas).</p>
+<p>Final pressures: $P_1 = P_0 + mg/A$, $P_2 = P_0 - mg/A$.</p>
+<p>Isothermal (PV = const for all regions combined, or apply to each part):</p>
+
+$$P_0 \cdot A\ell = P_1 \cdot A\!\left(\frac{3\ell}{4}-x\right) = 2P_2 \cdot A(\ell-x)$$
+$$P_0\ell = \left(P_0+\frac{mg}{A}\right)\!\left(\frac{3\ell}{4}-x\right) = 2\!\left(P_0-\frac{mg}{A}\right)\!(\ell-x)$$
+
+<p>From first equality: $\dfrac{P_0\ell}{3\ell/4-x} = P_0 + mg/A$, so $mg/A = \dfrac{P_0\ell}{3\ell/4-x} - P_0 = P_0\!\dfrac{\ell+4x}{3\ell-4x}$.</p>
+
+<p>From second equality: substitute $P_2 = P_0 - mg/A$ and $P_1 = P_0 + mg/A$:</p>
+$$P_0\ell = 2\!\left(P_0 - P_0\frac{\ell+4x}{3\ell-4x}\right)(\ell-x) = 2P_0\!\left(\frac{3\ell-4x-\ell-4x}{3\ell-4x}\right)(\ell-x)$$
+$$\ell = 2\!\left(\frac{2\ell-8x}{3\ell-4x}\right)(\ell-x)$$
+$$\ell(3\ell-4x) = 4(2\ell-8x)(\ell-x)/(2) \quad\Rightarrow\quad 3\ell^2-4\ell x = (4\ell-16x)(\ell-x)$$
+$$3\ell^2-4\ell x = 4\ell^2-4\ell x-16x\ell+16x^2$$
+$$16x^2 - 16\ell x + \ell^2 = 0$$
+$$x = \frac{16\ell \pm \sqrt{256\ell^2 - 64\ell^2}}{32} = \frac{16\ell \pm \sqrt{192}\,\ell}{32} = \frac{(16\pm13.86)\ell}{32}$$
+$$x = 0.93\ell \quad\text{(physically unreasonable)} \quad\text{or}\quad \boxed{x = 0.07\ell}$$
+</div>
+
+<h2>Problem 2 — H₂ and He with Resistors</h2>
+
+<div class="problem">
+Hydrogen gas ($m_1$ kg, molar mass $M_{H_2}$) and helium gas ($m_2$ kg, molar mass $M_{He}$) are separated by a movable adiabatic piston. Two resistors $R_1 = R_0 + \alpha T_1$ and $R_2 = ?$ are embedded in the respective compartments and connected to a battery through a key $K$. When key $K$ is closed, the piston does not move. Find $R_2$.
+</div>
+<div class="solution">
+<p><em>[Diagram: Box with movable adiabatic piston. Left: H₂ ($m_1$, $M_{H_2}$, volume $V_1$), resistor $R_1$. Right: He ($m_2$, $M_{He}$, volume $V_2$), resistor $R_2$. Battery + key in series with both resistors. Piston stationary ⟹ pressure balance throughout.]</em></p>
+
+<p>Since piston doesn't move: $P_1 = P_2$ at all times, and since $P_i = n_i RT_i/V_i$:</p>
+$$\frac{n_1 T_1}{V_1} = \frac{n_2 T_2}{V_2} \implies \frac{n_1\,dT_1}{V_1} = \frac{n_2\,dT_2}{V_2} \implies \frac{dT_1}{dT_2} = \frac{n_2 V_1}{n_1 V_2}$$
+
+<p>Both compartments are isolated (adiabatic walls + piston doesn't move, so $dW=0$): $dQ = dU = nC_{V,m}dT$.</p>
+<p>H₂ is diatomic: $C_{V,m,H_2} = 5R/2$. He is monatomic: $C_{V,m,He} = 3R/2$. Same current $i$ flows through both resistors:</p>
+$$\frac{dQ_1}{dQ_2} = \frac{R_1}{R_2} = \frac{n_1 C_{V,m,H_2}\,dT_1}{n_2 C_{V,m,He}\,dT_2} = \frac{n_1(5R/2)}{n_2(3R/2)}\cdot\frac{n_2 V_1}{n_1 V_2} = \frac{5}{3}\cdot\frac{V_1}{V_2}$$
+
+$$R_2 = \frac{3V_2}{5V_1}R_1 = \frac{3V_2}{5V_1}(R_0+\alpha T_1)$$
+
+<p>From pressure balance: $T_1 = (n_2V_1/(n_1V_2))\,T_2 = (m_2/M_{He} \cdot V_1/V_2)/(m_1/M_{H_2})\,T_2 = (m_2 M_{H_2} V_1\,T_2)/(m_1 M_{He} V_2)$.</p>
+
+$$\boxed{R_2 = \frac{3V_2}{5V_1}\!\left(R_0 + \alpha\cdot\frac{V_1}{V_2}\cdot\frac{m_2}{m_1}\cdot\frac{M_{H_2}}{M_{He}}\cdot T_2\right)}$$
+</div>
+
+<h2>Calorimetry</h2>
+
+<div class="note">
+<strong>Principle of Calorimetry:</strong> Heat given = Heat taken (thermally isolated system):
+$$\int dQ_1 + \int dQ_2 = 0 \implies \int dQ_1 = -\int dQ_2$$
+<strong>Equilibrium Temperature formula</strong> (no phase change):
+$$m_1C_1(T-T_1) + m_2C_2(T-T_2) = 0$$
+$$\boxed{T = \frac{m_1C_1T_1 + m_2C_2T_2}{m_1C_1 + m_2C_2}}$$
+</div>
+
+<div class="problem">
+<strong>Q3:</strong> An aluminium plate of mass 0.1 kg at 95°C is immersed in 0.5 L of water at 20°C in an insulating container and then removed. If the final temperature of water is 23°C, find the final temperature of the aluminium plate.
+($s_{Al} = 900\text{ J/kg·K}$, $s_w = 4200\text{ J/kg·K}$, $\rho_w = 1000\text{ kg/m}^3$, $1\text{ L} = 10^{-3}\text{ m}^3$)
+</div>
+<div class="solution">
+$m_{Al} = 0.1\text{ kg}$, $T_{Al,i} = 95°C = 368\text{ K}$, $T_{w,i} = 20°C$, $T_{w,f} = 23°C$ (water warms by 3°C).
+$$m_w = \rho_w \times 0.5\times10^{-3} = 1000\times0.5\times10^{-3} = 0.5\text{ kg}$$
+$$\int dQ_{Al} + \int dQ_w = 0$$
+$$m_{Al}s_{Al}(T_{Al,f} - 368) + m_w s_w(3) = 0$$
+$$0.1\times900\times(T_{Al,f}-368) + 0.5\times4200\times3 = 0$$
+$$90(T_{Al,f}-368) = -6300 \implies T_{Al,f} = 368 - 70 = 298\text{ K} = \boxed{25°C}$$
+</div>
+
+<div class="problem">
+<strong>Q4:</strong> 10 g of water at 50°C is mixed with 20 g of water at 20°C. Find the equilibrium temperature. ($s = 1\text{ Cal/g·°C}$)
+</div>
+<div class="solution">
+$$T = \frac{m_1s_1T_1+m_2s_2T_2}{m_1s_1+m_2s_2} = \frac{10\times1\times50+20\times1\times20}{10\times1+20\times1} = \frac{500+400}{30} = \boxed{30°C}$$
+</div>
+
+<div class="problem">
+<strong>Q5:</strong> 10 g of ice at 0°C is added to a beaker containing 30 g of water at 25°C. What is the final temperature? ($L_{ice}=80\text{ Cal/g}$, $s_w=1\text{ Cal/g·°C}$)
+</div>
+<div class="solution">
+<p>Maximum heat available from water (cooling from 25°C to 0°C): $Q_w = 30\times1\times25 = 750\text{ Cal}$</p>
+<p>Heat needed to melt all ice: $Q_{ice} = L\times m = 80\times10 = 800\text{ Cal}$</p>
+<p>Since $Q_{ice} > Q_w$: <strong>entire ice will NOT melt</strong>. Water gives all its heat to melt some ice.</p>
+$$m_{ice,melt} = \frac{Q_w}{L} = \frac{750}{80} = 9.375\text{ g}$$
+<p>Remaining ice: $10 - 9.375 = 0.625\text{ g}$ (still solid)</p>
+<p>Final state: 9.375 g water at 0°C + 30 g water at 0°C + 0.625 g ice at 0°C.</p>
+$$\boxed{T_{final} = 0°C}$$
+</div>
+
+<div class="problem">
+<strong>Q6:</strong> Equal masses $m$ of three liquids A, B, C are at temperatures 12°C, 19°C, 28°C respectively. When A and B are mixed, equilibrium temperature = 16°C. When B and C are mixed, equilibrium temperature = 23°C. Find the temperature when A and C are mixed.
+</div>
+<div class="solution">
+<p><strong>Case I (A+B → 16°C):</strong></p>
+$$mC_A(16-12)+mC_B(16-19)=0 \implies 4C_A=3C_B \implies C_A = \frac{3C_B}{4}$$
+
+<p><strong>Case II (B+C → 23°C):</strong></p>
+$$mC_B(23-19)+mC_C(23-28)=0 \implies 4C_B=5C_C \implies C_B = \frac{5C_C}{4}$$
+$$\therefore C_A = \frac{3}{4}\cdot\frac{5C_C}{4} = \frac{15C_C}{16}$$
+
+<p><strong>Case III (A+C → T):</strong></p>
+$$mC_A(T-12)+mC_C(T-28)=0 \implies C_A(T-12)=C_C(28-T)$$
+$$\frac{15C_C}{16}(T-12) = C_C(28-T)$$
+$$15(T-12) = 16(28-T) \implies 15T-180 = 448-16T$$
+$$31T = 628 \implies \boxed{T = 20.25°C}$$
+</div>
+
+</body>
+</html>

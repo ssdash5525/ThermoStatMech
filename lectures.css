@@ -1,0 +1,238 @@
+/* Shared lecture styles merged from L01 through L19 */
+:root {
+  --bg: #eff4ff;
+  --text: #0f172a;
+  --h1: #102a43;
+  --h2: #1e40af;
+  --h3: #2563eb;
+  --card-bg: #ffffff;
+  --card-border: #cbd5e1;
+  --shadow: 0 1px 6px rgba(15, 23, 42, .12);
+  --result-bg: #dbeafe;
+  --result-border: #1d4ed8;
+  --derivation-bg: #eef4ff;
+  --derivation-border: #475569;
+  --problem-bg: #fff2f2;
+  --problem-border: #dc2626;
+  --solution-bg: #ecfdf5;
+  --solution-border: #16a34a;
+  --note-bg: #fffbeb;
+  --note-border: #f59e0b;
+  --table-border: #cbd5e1;
+  --th-bg: #0d3b72;
+  --th-border: #7b9cf0;
+  --td-border: #cbd5e1;
+  --nav-bg: #071d38;
+  --nav-text: #f8fafc;
+  --nav-link: #7dd3fc;
+  --row-even: #f2f8ff;
+  --chaos-bg: #f4f3ff;
+  --chaos-border: #7c3aed;
+  --key-bg: #fff7d7;
+  --key-border: #f59e0b;
+  --example-bg: #ecfdf5;
+  --example-border: #22c55e;
+  --pyq-bg: #eef2ff;
+  --pyq-border: #6366f1;
+  --toggle-bg: #0a244e;
+  --toggle-border: #7b9cf0;
+  --toggle-text: #dbeafe;
+}
+:root.dark {
+  --bg: #020617;
+  --text: #e2e8f0;
+  --h1: #a5b4fc;
+  --h2: #93c5fd;
+  --h3: #60a5fa;
+  --card-bg: #08112a;
+  --card-border: #1e3a8a;
+  --shadow: 0 1px 6px rgba(0, 0, 0, .45);
+  --result-bg: #112f5c;
+  --result-border: #60a5fa;
+  --derivation-bg: #0f172a;
+  --derivation-border: #94a3b8;
+  --problem-bg: #3e151f;
+  --problem-border: #fb7185;
+  --solution-bg: #043523;
+  --solution-border: #4ade80;
+  --note-bg: #4e3610;
+  --note-border: #facc15;
+  --table-border: #1e293b;
+  --th-bg: #0a1c3a;
+  --th-border: #2563eb;
+  --td-border: #1e293b;
+  --nav-bg: #020b1f;
+  --nav-text: #f8fafc;
+  --nav-link: #93c5fd;
+  --row-even: #0e172f;
+  --chaos-bg: #1e1b4b;
+  --chaos-border: #8b5cf6;
+  --key-bg: #3a2e09;
+  --key-border: #fb7185;
+  --example-bg: #0f3521;
+  --example-border: #4ade80;
+  --pyq-bg: #081021;
+  --pyq-border: #818cf8;
+  --toggle-bg: #1e293b;
+  --toggle-border: #3b82f6;
+  --toggle-text: #e2e8f0;
+}
+body {
+  font-family: 'Segoe UI', sans-serif;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem;
+  line-height: 1.8;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1 {
+  color: var(--h1);
+  border-bottom: 3px solid #2563eb;
+  padding-bottom: .5rem;
+}
+
+h2 {
+  color: var(--h2);
+  margin-top: 2rem;
+  border-left: 4px solid #38bdf8;
+  padding-left: .75rem;
+}
+
+h3 {
+  color: var(--h3);
+  margin-top: 1.5rem;
+}
+
+.box {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  margin: 1rem 0;
+  box-shadow: var(--shadow);
+}
+
+.result {
+  background: var(--result-bg);
+  border-left: 4px solid var(--result-border);
+  padding: .75rem 1rem;
+  border-radius: 4px;
+  margin: .75rem 0;
+}
+
+.derivation {
+  background: var(--derivation-bg);
+  border-left: 4px solid var(--derivation-border);
+  padding: .75rem 1rem;
+  margin: 1rem 0;
+  border-radius: 0 4px 4px 0;
+}
+
+.problem {
+  background: var(--problem-bg);
+  border-left: 4px solid var(--problem-border);
+  padding: .75rem 1rem;
+  margin: 1rem 0;
+  border-radius: 0 4px 4px 0;
+}
+
+.solution {
+  background: var(--solution-bg);
+  border-left: 4px solid var(--solution-border);
+  padding: .75rem 1rem;
+  margin: .5rem 0 1rem;
+  border-radius: 0 4px 4px 0;
+}
+
+.note {
+  background: var(--note-bg);
+  border-left: 4px solid var(--note-border);
+  padding: .75rem 1rem;
+  margin: 1rem 0;
+  border-radius: 0 4px 4px 0;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+}
+
+th {
+  background: var(--th-bg);
+  color: #fff;
+  padding: .5rem .75rem;
+  border: 1px solid var(--th-border);
+}
+
+td {
+  border: 1px solid var(--td-border);
+  padding: .5rem .75rem;
+}
+
+nav {
+  background: var(--nav-bg);
+  color: var(--nav-text);
+  padding: .75rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 2rem;
+}
+
+nav a {
+  color: var(--nav-link);
+  text-decoration: none;
+  margin: 0 .5rem;
+}
+
+.theme-toggle {
+  border: 1px solid var(--toggle-border);
+  background: var(--toggle-bg);
+  color: var(--toggle-text);
+  border-radius: 999px;
+  padding: .35rem .85rem;
+  cursor: pointer;
+  font-size: .9rem;
+  margin: 0 .25rem;
+}
+
+.theme-toggle:hover {
+  opacity: .9;
+}
+
+.chaos {
+  background: var(--chaos-bg);
+  border-left: 4px solid var(--chaos-border);
+  padding: .75rem 1rem;
+  margin: 1rem 0;
+  border-radius: 0 4px 4px 0;
+}
+
+.key {
+  background: var(--key-bg);
+  border-left: 4px solid var(--key-border);
+  padding: .75rem 1rem;
+  border-radius: 4px;
+  margin: .75rem 0;
+}
+
+.example {
+  background: var(--example-bg);
+  border-left: 4px solid var(--example-border);
+  padding: .75rem 1rem;
+  border-radius: 4px;
+  margin: .75rem 0;
+}
+
+tr:nth-child(even) {
+  background: var(--row-even);
+}
+
+.pyq {
+  background: var(--pyq-bg);
+  border-left: 4px solid var(--pyq-border);
+  padding: .75rem 1rem;
+  border-radius: 4px;
+  margin: .75rem 0;
+}

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>L20 – Classical Ideal Gas: All Thermodynamic Properties from Z_N</title>
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script>
+(function(){
+  function getPreferredTheme(){
+    try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  function updateToggleButtons(){
+    var isDark = document.documentElement.classList.contains('dark');
+    var label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    var icon = isDark ? '☀' : '🌙';
+    document.querySelectorAll('.theme-toggle').forEach(function(btn){
+      btn.textContent = icon;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
+  var theme = getPreferredTheme();
+  if (theme === 'dark') document.documentElement.classList.add('dark');
+  window.toggleTheme = function(){
+    var isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    updateToggleButtons();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateToggleButtons);
+  } else {
+    updateToggleButtons();
+  }
+})();
+</script>
+<link rel="stylesheet" href="../lectures.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html">← Index</a> |
+  <a href="L19_Canonical_Ensemble.html">← L19</a> |
+  <a href="L21_Classical_Harmonic_Oscillator.html">L21 →</a>
+  |
+  <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+</nav>
+
+<h1>L20 – Classical Ideal Gas: All Thermodynamic Properties from $Z_N$</h1>
+<p><em>Topics: Average energy from Z_c, Helmholtz free energy proof, Sackur-Tetrode entropy, ideal gas law, chemical potential, classical vs quantum regime, energy fluctuations</em></p>
+
+<h2>1. Recap — Partition Function for the Classical Ideal Gas</h2>
+<div class="box">
+<p>$N$ monoatomic, non-interacting, indistinguishable particles in volume $V$ (3D, non-relativistic):</p>
+$$Z_1 = \frac{V}{\lambda_\text{th}^3}, \qquad \lambda_\text{th} = \frac{h}{\sqrt{2\pi mk_BT}}$$
+$$\boxed{Z_N = \frac{[Z_1]^N}{N!} = \frac{V^N}{N!\,\lambda_\text{th}^{3N}} = \frac{V^N}{N!}\left(\frac{2\pi mk_BT}{h^2}\right)^{3N/2}}$$
+<p>All thermodynamic quantities follow from $A = -k_BT\ln Z_N$.</p>
+</div>
+
+<h2>2. Average Energy $U = -\dfrac{\partial \ln Z_c}{\partial \beta}$</h2>
+<div class="box">
+<h3>General derivation</h3>
+<p>The probability of the system being in a microstate with energy $\varepsilon$ is $P(\varepsilon) \propto e^{-\beta\varepsilon}$, so:</p>
+$$\langle\varepsilon\rangle = \frac{\displaystyle\iint \varepsilon\, e^{-\beta\varepsilon}\,\frac{d^f q\,d^f p}{h^f}}{\displaystyle\iint e^{-\beta\varepsilon}\,\frac{d^f q\,d^f p}{h^f}} = -\frac{\partial}{\partial\beta}\ln Z_c$$
+
+<div class="result">$$\boxed{U = \langle\varepsilon\rangle = -\frac{\partial\ln Z_c}{\partial\beta}}$$</div>
+
+<h3>Explicit calculation for the ideal gas</h3>
+<p>Since $Z_N = V^N/(N!\,\lambda_\text{th}^{3N})$ and $\lambda_\text{th} = h/\sqrt{2\pi m/\beta}$:</p>
+$$\ln Z_N = N\ln V - \ln N! - 3N\ln\lambda_\text{th} = N\ln V - \ln N! - 3N\ln\!\left(\frac{h}{\sqrt{2\pi m/\beta}}\right)$$
+$$= N\ln V - \ln N! - 3N\left[\ln h - \tfrac{1}{2}\ln\!\left(\frac{2\pi m}{\beta}\right)\right]$$
+
+Only the last term depends on $\beta$:
+$$U = -\frac{\partial}{\partial\beta}\left[-3N\left(\ln h - \tfrac{1}{2}\ln\frac{2\pi m}{\beta}\right)\right] = 3N\cdot\frac{\partial}{\partial\beta}\left(-\frac{1}{2}\ln\frac{2\pi m}{\beta}\right)$$
+$$= 3N\cdot\frac{\partial}{\partial\beta}\!\left(\frac{1}{2}\ln\beta\right) = \frac{3N}{2\beta}$$
+$$\boxed{U = \frac{3}{2}Nk_BT}$$
+</div>
+
+<h2>3. Helmholtz Free Energy $A = -k_BT\ln Z_c$</h2>
+<div class="box">
+<h3>Proof of the relation</h3>
+<p>From thermodynamics: $A = U - TS$, $dA = -P\,dV - S\,dT + \mu\,dN$, so $S = -(\partial A/\partial T)_{V,N}$. Therefore:</p>
+$$U = A - T\frac{\partial A}{\partial T} = A + T\!\left(-\frac{\partial A}{\partial T}\right) \Rightarrow U = -T^2\frac{\partial(A/T)}{\partial T} = \frac{\partial(A/T)}{\partial(1/T)}$$
+$$= \frac{\partial(A/k_BT)}{\partial(1/k_BT)} = \frac{\partial}{\partial\beta}\!\left(\frac{A}{k_BT}\right)$$
+
+Comparing with $U = -\partial\ln Z_c/\partial\beta$ gives $A/k_BT = -\ln Z_c$, i.e.
+$$\boxed{A = -k_BT\ln Z_c}$$
+
+<h3>Explicit form for the ideal gas</h3>
+<p>Using Stirling ($\ln N! = N\ln N - N$):</p>
+$$A = -k_BT\!\left[N\ln V - \ln N! - 3N\ln\lambda_\text{th}\right]$$
+$$= -k_BT\!\left[N\ln V - (N\ln N - N) - 3N\ln\!\left(\frac{h}{\sqrt{2\pi mk_BT}}\right)\right]$$
+$$\boxed{A = -Nk_BT\!\left[\ln\frac{V}{N} - 3\ln\!\left(\frac{h}{\sqrt{2\pi mk_BT}}\right) + 1\right]}$$
+</div>
+
+<h2>4. Entropy — Sackur-Tetrode Equation</h2>
+<div class="box">
+$$S = -\!\left(\frac{\partial A}{\partial T}\right)_{V,N}$$
+
+Differentiating $A$ with respect to $T$ (only the $\lambda_\text{th}$ term and the leading $-Nk_BT$ depend on $T$):
+$$S = Nk_B\ln\frac{V}{N} + Nk_B - 3Nk_B\!\left[\ln h - \tfrac{1}{2}\ln(2\pi mk_BT)\right] - 3Nk_B\cdot T\cdot\!\left(-\frac{1}{2T}\right)$$
+$$= Nk_B\ln\frac{V}{N} + Nk_B - 3Nk_B\ln\frac{h}{\sqrt{2\pi mk_BT}} + \frac{3}{2}Nk_B$$
+
+$$\boxed{S = Nk_B\ln\frac{V}{N} + Nk_B\ln\!\left(\frac{2\pi mk_BT}{h^2}\right)^{\!3/2} + \frac{5}{2}Nk_B}$$
+
+<div class="result">This is the <strong>Sackur-Tetrode equation</strong>. It is now extensive: $V/N$ stays constant under $V\to\alpha V$, $N\to\alpha N$, so $S\to\alpha S$. ✓</div>
+</div>
+
+<h2>5. Pressure — Ideal Gas Law</h2>
+<div class="box">
+$$P = -\!\left(\frac{\partial A}{\partial V}\right)_{T,N} = -\frac{\partial}{\partial V}\!\left[-Nk_BT\ln\frac{V}{N} + \cdots\right] = \frac{Nk_BT}{V}$$
+$$\boxed{PV = Nk_BT = nRT}$$
+</div>
+
+<h2>6. Chemical Potential</h2>
+<div class="box">
+$$\mu = \left(\frac{\partial A}{\partial N}\right)_{V,T}$$
+
+Differentiating $A = -Nk_BT\!\left[\ln(V/N) - 3\ln\lambda_\text{th} + 1\right]$ with respect to $N$:
+$$\mu = -k_BT\!\left[\ln\frac{V}{N} - 3\ln\lambda_\text{th} + 1 + N\cdot\left(-\frac{1}{N}\right)\right] = -k_BT\!\left[\ln\frac{V}{N} - 3\ln\lambda_\text{th}\right]$$
+$$= -k_BT\ln\frac{V}{N} + k_BT\ln\lambda_\text{th}^3$$
+
+$$\boxed{\mu = k_BT\ln\!\left(\frac{N\lambda_\text{th}^3}{V}\right)}$$
+
+<h3>Classical vs Quantum Regime</h3>
+<p>$(V/N)^{1/3}$ is the average inter-particle separation.</p>
+<table>
+<tr><th>Regime</th><th>Condition</th><th>Consequence</th></tr>
+<tr><td><strong>Classical</strong></td><td>$\lambda_\text{th} \ll (V/N)^{1/3}$</td><td>$\mu < 0$; particles well-separated; statistics unimportant</td></tr>
+<tr><td><strong>Quantum</strong></td><td>$\lambda_\text{th} \gg (V/N)^{1/3}$</td><td>Wave-packets overlap; quantum statistics essential (FD or BE)</td></tr>
+</table>
+
+<div class="example">
+<strong>Example — de Broglie wavelength estimates:</strong><br>
+Electron at $\varepsilon = 400\,\text{MeV}$ (relativistic): $\lambda = hc/\varepsilon = 1240\,\text{MeV·fm}/400\,\text{MeV} \approx 3\,\text{fm}$ (comparable to proton size $\sim 1\,\text{fm}$)<br>
+Proton at $\varepsilon = 1\,\text{eV}$: $\lambda = h/\sqrt{2m\varepsilon} = h/\sqrt{2\times1.67\times10^{-27}\times1.6\times10^{-19}} \approx 2.8\times10^{-11}\,\text{m}$
+</div>
+</div>
+
+<h2>7. Enthalpy, Heat Capacities &amp; Gibbs Free Energy</h2>
+<div class="box">
+$$H = U + PV = \frac{3}{2}Nk_BT + Nk_BT = \frac{5}{2}Nk_BT$$
+$$C_V = \left(\frac{\partial U}{\partial T}\right)_V = \frac{3}{2}Nk_B, \qquad C_P = \left(\frac{\partial H}{\partial T}\right)_P = \frac{5}{2}Nk_B$$
+$$\boxed{\gamma = \frac{C_P}{C_V} = \frac{5}{3} \approx 1.67} \qquad \text{(monatomic ideal gas)}$$
+$$G = H - TS$$
+</div>
+
+<h2>8. Energy Fluctuations in the Canonical Ensemble</h2>
+<div class="box">
+<h3>Proof: $-\partial U/\partial\beta = \langle\varepsilon^2\rangle - \langle\varepsilon\rangle^2$</h3>
+<p>Starting from $U = \langle\varepsilon\rangle = \displaystyle\frac{\sum_i g_i\varepsilon_i e^{-\beta\varepsilon_i}}{\sum_i g_i e^{-\beta\varepsilon_i}}$, differentiate with respect to $\beta$ (quotient rule):</p>
+$$\frac{\partial U}{\partial\beta} = \frac{-\sum_i g_i\varepsilon_i^2 e^{-\beta\varepsilon_i}\cdot\sum_i g_i e^{-\beta\varepsilon_i} + \left(\sum_i g_i\varepsilon_i e^{-\beta\varepsilon_i}\right)^2}{\left(\sum_i g_i e^{-\beta\varepsilon_i}\right)^2} = -\langle\varepsilon^2\rangle + \langle\varepsilon\rangle^2$$
+
+$$\boxed{-\frac{\partial U}{\partial\beta} = \langle\varepsilon^2\rangle - \langle\varepsilon\rangle^2 = \sigma^2}$$
+
+<h3>Standard deviation</h3>
+$$\sigma = \sqrt{\langle\varepsilon^2\rangle - \langle\varepsilon\rangle^2} = \sqrt{-\frac{\partial U}{\partial\beta}} = \sqrt{k_BT^2\frac{\partial U}{\partial T}} = \sqrt{k_BT^2 C_V}$$
+
+For the ideal gas ($C_V = \frac{3}{2}Nk_B$):
+$$\boxed{\sigma = \sqrt{\frac{3}{2}N}\,k_BT}$$
+
+<h3>Relative fluctuation</h3>
+$$\frac{\sigma}{U} = \frac{\sqrt{\frac{3}{2}N}\,k_BT}{\frac{3}{2}Nk_BT} = \frac{1}{\sqrt{\frac{3N}{2}}} \propto \frac{1}{\sqrt{N}}$$
+
+<table>
+<tr><th>Quantity</th><th>Scaling with $N$</th><th>Limit $N\to\infty$</th></tr>
+<tr><td>Absolute fluctuation $\sigma$</td><td>$\propto\sqrt{N}$</td><td>$\to\infty$ (grows, but slowly)</td></tr>
+<tr><td>Relative fluctuation $\sigma/U$</td><td>$\propto 1/\sqrt{N}$</td><td>$\to 0$ (vanishes)</td></tr>
+</table>
+
+<div class="result">
+As $N\to\infty$, the relative energy fluctuation vanishes — the canonical $(N,V,T)$ ensemble and the microcanonical $(N,V,E)$ ensemble become equivalent in the thermodynamic limit. This is why both ensembles give the same physics for macroscopic systems.
+</div>
+</div>
+
+<h2>Summary: Ideal Gas from $Z_N$</h2>
+<div class="key">
+<table>
+<tr><th>Quantity</th><th>Result</th></tr>
+<tr><td>Internal energy</td><td>$U = \frac{3}{2}Nk_BT$</td></tr>
+<tr><td>Helmholtz free energy</td><td>$A = -Nk_BT\!\left[\ln\frac{V}{N} - 3\ln\lambda_\text{th} + 1\right]$</td></tr>
+<tr><td>Entropy (Sackur-Tetrode)</td><td>$S = Nk_B\ln\frac{V}{N} + Nk_B\ln\!\left(\frac{2\pi mk_BT}{h^2}\right)^{3/2} + \frac{5}{2}Nk_B$</td></tr>
+<tr><td>Pressure</td><td>$PV = Nk_BT$</td></tr>
+<tr><td>Chemical potential</td><td>$\mu = k_BT\ln(N\lambda_\text{th}^3/V)$</td></tr>
+<tr><td>$C_V$, $C_P$, $\gamma$</td><td>$\frac{3}{2}Nk_B$,&ensp;$\frac{5}{2}Nk_B$,&ensp;$\frac{5}{3}$</td></tr>
+<tr><td>Energy fluctuation</td><td>$\sigma = \sqrt{k_BT^2 C_V}$,&ensp;$\sigma/U \propto 1/\sqrt{N}$</td></tr>
+</table>
+</div>
+
+<nav style="margin-top:2rem;">
+  <a href="../index.html">← Index</a> |
+  <a href="L19_Canonical_Ensemble.html">← L19</a> |
+  <a href="L21_Classical_Harmonic_Oscillator.html">L21 →</a>
+</nav>
+</body>
+</html>

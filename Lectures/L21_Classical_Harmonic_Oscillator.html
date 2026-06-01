@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>L21 – Classical Harmonic Oscillator, Statistics Classification &amp; Microstates Counting</title>
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script>
+(function(){
+  function getPreferredTheme(){
+    try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  function updateToggleButtons(){
+    var isDark = document.documentElement.classList.contains('dark');
+    var label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    var icon = isDark ? '☀' : '🌙';
+    document.querySelectorAll('.theme-toggle').forEach(function(btn){
+      btn.textContent = icon;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
+  var theme = getPreferredTheme();
+  if (theme === 'dark') document.documentElement.classList.add('dark');
+  window.toggleTheme = function(){
+    var isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    updateToggleButtons();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateToggleButtons);
+  } else {
+    updateToggleButtons();
+  }
+})();
+</script>
+<link rel="stylesheet" href="../lectures.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html">← Index</a> |
+  <a href="L20_Classical_Ideal_Gas_Partition_Function.html">← L20</a> |
+  <a href="L22_Two_Level_System.html">L22 →</a>
+  |
+  <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+</nav>
+
+<h1>L21 – Classical Harmonic Oscillator, Statistics Classification &amp; Microstates Counting</h1>
+<p><em>Topics: Classical HO partition function, Dulong-Petit law, free particle Z in d-dimensions, BE/FD/MB statistics, microstates counting formulas, spin and the N! rule, level system problems</em></p>
+
+<h2>1. Classical Harmonic Oscillator — Partition Function</h2>
+<div class="box">
+<p><strong>System:</strong> $N$ independent, <em>distinguishable</em> classical harmonic oscillators in 1D. Each has energy:</p>
+$$\varepsilon = \frac{p_x^2}{2m} + \frac{1}{2}Kx^2, \qquad K = m\omega^2$$
+
+<h3>Single-oscillator partition function $Z_1$</h3>
+<div class="derivation">
+$$Z_1 = \frac{1}{h}\int_{-\infty}^{\infty}\int_{-\infty}^{\infty} e^{-\beta\varepsilon}\,dx\,dp_x = \frac{1}{h}\int_{-\infty}^{\infty} e^{-\beta p_x^2/2m}\,dp_x \int_{-\infty}^{\infty} e^{-\frac{1}{2}\beta Kx^2}\,dx$$
+
+Both integrals are Gaussian. Using $\displaystyle\int_0^\infty e^{-\alpha u^2}du = \frac{1}{2}\sqrt{\frac{\pi}{\alpha}}$:
+$$Z_1 = \frac{4}{h}\int_0^\infty e^{-\beta p_x^2/2m}\,dp_x \int_0^\infty e^{-\beta Kx^2/2}\,dx = \frac{4}{h}\cdot\frac{1}{2}\sqrt{\frac{\pi m}{\beta/2}\cdot\frac{1}{m}}\cdot\frac{1}{2}\sqrt{\frac{\pi}{\beta K/2}}$$
+
+$$= \frac{\pi}{h}\sqrt{2mk_BT}\cdot\sqrt{\frac{2k_BT}{K}} = \frac{\pi}{h}\sqrt{\frac{4m k_B^2T^2}{m\omega^2}} = \frac{2\pi k_BT}{h\omega} = \frac{k_BT}{\hbar\omega}$$
+</div>
+
+$$\boxed{Z_1 = \frac{1}{\beta\hbar\omega} = (\beta\hbar\omega)^{-1}}$$
+
+For $N$ distinguishable oscillators (no $N!$ factor):
+$$\boxed{Z_N = (\beta\hbar\omega)^{-N}}$$
+</div>
+
+<h2>2. Thermodynamic Properties of the Classical HO</h2>
+<div class="box">
+<h3>Helmholtz free energy</h3>
+$$F = -k_BT\ln Z_N = -k_BT\ln(\beta\hbar\omega)^{-N} = Nk_BT\ln(\beta\hbar\omega)$$
+$$\boxed{F = Nk_BT\ln\frac{\hbar\omega}{k_BT}}$$
+
+<h3>Pressure</h3>
+<p>Since $F$ has no volume dependence: $P = -(\partial F/\partial V)_{T,N} = 0$. (Oscillators are fixed to lattice sites — no $PV$ work.)</p>
+
+<h3>Entropy</h3>
+$$S = -\left(\frac{\partial F}{\partial T}\right)_{V,N} = -\frac{\partial}{\partial T}\left[Nk_BT\ln\frac{\hbar\omega}{k_BT}\right]$$
+$$= -\left[Nk_B\ln\frac{\hbar\omega}{k_BT} + Nk_BT\cdot\left(-\frac{1}{T}\right)\right]$$
+$$\boxed{S = Nk_B\left[1 - \ln\frac{\hbar\omega}{k_BT}\right]}$$
+
+<h3>Internal energy</h3>
+$$U = -\frac{\partial\ln Z_N}{\partial\beta} = N\frac{\partial}{\partial\beta}\ln(\beta\hbar\omega) = \frac{N}{\beta}$$
+$$\boxed{U = Nk_BT}$$
+
+<p>This is the <strong>equipartition result</strong>: 2 DOF (kinetic + potential), each contributing $\frac{1}{2}k_BT$, giving $k_BT$ per oscillator.</p>
+
+<h3>Enthalpy, heat capacities, Gibbs free energy</h3>
+<p>Since $P = 0$: $H = U + PV = U = Nk_BT$</p>
+$$C_V = \left(\frac{\partial U}{\partial T}\right)_V = Nk_B, \qquad C_P = \left(\frac{\partial H}{\partial T}\right)_P = Nk_B$$
+$$G = H - TS = F + PV = F = Nk_BT\ln\frac{\hbar\omega}{k_BT}$$
+</div>
+
+<h2>3. Dulong-Petit Law</h2>
+<div class="box">
+<p>A crystalline solid of $N_A$ atoms (one mole) is modelled as $3N_A$ independent classical 1D harmonic oscillators (3 for each spatial direction):</p>
+$$Z_{3N_A} = (\beta\hbar\omega)^{-3N_A}, \qquad U = 3N_Ak_BT = 3RT$$
+$$\boxed{C_V = 3N_Ak_B = 3R \approx 24.9\;\text{J mol}^{-1}\text{K}^{-1}}$$
+
+<div class="result">
+<strong>Dulong-Petit law:</strong> The molar heat capacity of all solids at high temperature equals $3R$. Experimentally confirmed for heavy elements at room temperature.<br>
+At low $T$, quantum effects become important and $C_V \propto T^3$ (Debye model). The classical result holds only for $k_BT \gg \hbar\omega$.
+</div>
+</div>
+
+<h2>4. Free Particle Partition Function in $d$ Dimensions</h2>
+<div class="box">
+<h3>1D: particle in box of length $L$</h3>
+<div class="derivation">
+$$Z_1 = \frac{1}{h}\int_0^L dx\int_{-\infty}^{\infty} e^{-\beta p_x^2/2m}\,dp_x = \frac{L}{h}\cdot 2\int_0^\infty e^{-\beta p_x^2/2m}\,dp_x = \frac{L}{h}\sqrt{\frac{2\pi m}{\beta}} = \frac{L\sqrt{2\pi mk_BT}}{h}$$
+</div>
+$$\boxed{Z_1^{(1D)} = \frac{L}{\lambda_\text{th}}}, \qquad Z_1^{(2D)} = \frac{A}{\lambda_\text{th}^2}, \qquad Z_1^{(3D)} = \frac{V}{\lambda_\text{th}^3}$$
+
+<p>General $d$-dimensional result:</p>
+$$\boxed{Z_1^{(d)} = \frac{x^d}{\lambda_\text{th}^d}} \qquad \text{where } x^d \text{ is the } d\text{-dimensional volume}$$
+</div>
+
+<h2>5. Statistics Classification</h2>
+<div class="box">
+<table>
+<tr><th>Type</th><th>Distinguishability</th><th>Statistics</th><th>Spin</th><th>Pauli Exclusion</th></tr>
+<tr><td><strong>Bosons</strong></td><td>Indistinguishable</td><td>Bose-Einstein (BE)</td><td>$s = 0,1,2,3,\ldots$</td><td>No — multiple occupancy allowed</td></tr>
+<tr><td><strong>Fermions</strong></td><td>Indistinguishable</td><td>Fermi-Dirac (FD)</td><td>$s = \frac{1}{2},\frac{3}{2},\frac{5}{2},\ldots$</td><td>Yes — at most 1 per state</td></tr>
+<tr><td><strong>Classical</strong></td><td>Distinguishable or indistinguishable</td><td>Maxwell-Boltzmann (MB)</td><td>any</td><td>No</td></tr>
+</table>
+</div>
+
+<h2>6. Microstates Counting Formulas</h2>
+<div class="box">
+<p>To distribute $n_i$ particles among $g_i$ degenerate states of level $i$:</p>
+
+<table>
+<tr><th>Statistics</th><th>Formula for $\Omega_i$</th><th>Constraint</th></tr>
+<tr><td>Fermi-Dirac (FD)</td><td>$\Omega_i = \binom{g_i}{n_i} = {}^{g_i}C_{n_i}$</td><td>$n_i \leq g_i$ (Pauli)</td></tr>
+<tr><td>Bose-Einstein (BE)</td><td>$\Omega_i = \binom{n_i + g_i - 1}{g_i - 1} = {}^{n_i+g_i-1}C_{g_i-1}$</td><td>$n_i$ any</td></tr>
+<tr><td>Classical (distinguishable)</td><td>$\Omega_i = g_i^{n_i}$</td><td>$n_i$ any</td></tr>
+</table>
+
+<div class="note">
+<strong>BE — Beggar's Method:</strong> Think of distributing $n$ identical coins among $g$ beggars (bags). The number of ways to write $x_1+x_2+\cdots+x_g = n$ in non-negative integers is ${}^{n+g-1}C_{g-1}$.<br>
+<em>Example:</em> $x + y + z = 4$ (3 "bags", 4 identical coins) $= {}^{4+3-1}C_{3-1} = {}^6C_2 = 15$ ways.
+</div>
+
+<div class="note">
+<strong>Classical (distinguishable) — "Books and Students":</strong> Each of $n$ distinguishable books can independently go to any of $g$ levels, giving $g^n$ total arrangements.<br>
+<em>Example:</em> 5 books, 3 students $= 3^5 = 243$ ways.
+</div>
+</div>
+
+<h2>7. The $N!$ Rule — When to Divide</h2>
+<div class="box">
+<table>
+<tr><th>Spin given?</th><th>Classical (no QM stats)?</th><th>Divide by $N!$?</th></tr>
+<tr><td>Yes (spin mentioned)</td><td>—</td><td><strong>No</strong> — particles are distinguishable by spin state</td></tr>
+<tr><td>No (spin not mentioned)</td><td>Indistinguishable</td><td><strong>Yes</strong></td></tr>
+<tr><td>No (spin not mentioned)</td><td>Distinguishable</td><td><strong>No</strong></td></tr>
+</table>
+<p>For quantum particles (bosons/fermions): spin is implicit in the statistics (BE or FD counting already accounts for indistinguishability — never additionally divide by $N!$).</p>
+</div>
+
+<h2>8. Practice Problems</h2>
+
+<div class="problem">
+<strong>Problem 1:</strong> Distribute 2 fermions in three energy levels $\{-\varepsilon, 0, \varepsilon\}$, each non-degenerate. Spin not mentioned. Find $\Omega$ and $Z_c$.
+</div>
+<div class="solution">
+<p>Since spin is not mentioned and particles are fermions: $\Omega = {}^{g}C_{n} = {}^3C_2 = 3$ ways.</p>
+<table>
+<tr><th>Configuration</th><th>Total Energy</th></tr>
+<tr><td>Particles at $-\varepsilon$ and $0$</td><td>$-\varepsilon$</td></tr>
+<tr><td>Particles at $-\varepsilon$ and $\varepsilon$</td><td>$0$</td></tr>
+<tr><td>Particles at $0$ and $\varepsilon$</td><td>$\varepsilon$</td></tr>
+</table>
+<p>Partition function (levels have $g_i = 1$ each):</p>
+$$Z_c = \sum_i g_i e^{-\beta\varepsilon_i} = e^{\beta\varepsilon} + 1 + e^{-\beta\varepsilon} = \boxed{1 + e^{\beta\varepsilon} + e^{-\beta\varepsilon}}$$
+</div>
+
+<div class="problem">
+<strong>Problem 2:</strong> Distribute 2 bosons in three energy levels $\{-\varepsilon, 0, \varepsilon\}$, where the level at $\varepsilon$ is doubly degenerate. Spin not mentioned.
+</div>
+<div class="solution">
+<p>Levels: $g_i = \{1, 1, 2\}$ for energies $\{-\varepsilon, 0, \varepsilon\}$. Total states $= 1+1+2 = 4$. Distributing 2 bosons across 4 states (BE):</p>
+$$\Omega = {}^{n+g-1}C_{g-1} = {}^{2+4-1}C_{4-1} = {}^5C_3 = \frac{5!}{3!\,2!} = \boxed{10\text{ ways}}$$
+<p>The 10 microstates and their total energies: $(-2\varepsilon)\times1$, $(0)\times3$, $(2\varepsilon)\times2$, $(\varepsilon)\times2$, $(-\varepsilon)\times2$ — total 10 configurations confirmed.</p>
+</div>
+
+<nav style="margin-top:2rem;">
+  <a href="../index.html">← Index</a> |
+  <a href="L20_Classical_Ideal_Gas_Partition_Function.html">← L20</a> |
+  <a href="L22_Two_Level_System.html">L22 →</a>
+</nav>
+</body>
+</html>

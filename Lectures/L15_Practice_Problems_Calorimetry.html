@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>L15 – Calorimetry, Photon Gas &amp; Intro to Statistical Mechanics</title>
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script>
+(function(){
+  function getPreferredTheme(){
+    try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  function updateToggleButtons(){
+    var isDark = document.documentElement.classList.contains('dark');
+    var label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    var icon = isDark ? '☀' : '🌙';
+    document.querySelectorAll('.theme-toggle').forEach(function(btn){
+      btn.textContent = icon;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
+  var theme = getPreferredTheme();
+  if (theme === 'dark') document.documentElement.classList.add('dark');
+  window.toggleTheme = function(){
+    var isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    updateToggleButtons();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateToggleButtons);
+  } else {
+    updateToggleButtons();
+  }
+})();
+</script>
+<link rel="stylesheet" href="../lectures.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html">← Index</a>
+  |
+  <a href="L14_Thermodynamics_Practice_Problems.html">← L14</a>
+  |
+  <a href="L16_Entropy_In_Statistical_Mechanics.html">L16 →</a>
+  |
+  <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+</nav>
+<h1>Lecture 15 – Flow Calorimetry, Photon Gas &amp; Introduction to Statistical Mechanics</h1>
+<p><em>CSIR NET Physical Science — Thermodynamics, KTG &amp; Statistical Mechanics</em></p>
+
+<h2>1. Flow Calorimeter (Practical Method for Specific Heat)</h2>
+
+<div class="problem">
+<strong>Q1 (CSIR NET):</strong> A liquid of density $0.2\text{ g/cm}^3$ flows through a calorimeter at the rate of $10\text{ cm}^3/\text{s}$. Heat is added by a 250 W electric heating coil and a temperature difference of 25°C is established in steady state between the inflow and outflow points. Find the specific heat of the liquid.
+</div>
+<div class="solution">
+<p><em>[Diagram: Flow calorimeter — liquid enters at temperature $T_1$, heater of power $P = 250\text{ W}$ is in middle, liquid exits at temperature $T_2 > T_1$ with $\Delta T = T_2 - T_1 = 25°C$. At steady state, all electrical power goes into heating the liquid.]</em></p>
+
+$$\frac{dQ}{dt} = P = 250\text{ W}$$
+$$\frac{dQ}{dt} = \frac{dm}{dt}\cdot s\cdot\Delta T$$
+$$\frac{dm}{dt} = \rho\cdot\frac{dV}{dt} = 0.2\text{ g/cm}^3\times10\text{ cm}^3\text{/s} = 2\text{ g/s} = 2\times10^{-3}\text{ kg/s}$$
+$$250 = s\times25\times2\times10^{-3}$$
+$$s = \frac{250}{25\times2\times10^{-3}} = \frac{250\times1000}{50} = \boxed{5000\text{ J/kg·°C}}$$
+</div>
+
+<h2>2. Photon Gas in Carnot Engine (Advanced)</h2>
+
+<div class="note">
+<strong>Photon Gas:</strong> A gas of photons (electromagnetic radiation in thermal equilibrium) with equations of state:
+$$U(T,V) = aVT^4 \quad\text{(energy density } u = aT^4 = \text{radiation constant})$$
+$$P(T) = \frac{1}{3}aT^4 = \frac{U}{3V} \quad(\text{radiation pressure})$$
+Note: $U = 3PV$ (unlike ideal gas where $U = \frac{3}{2}PV$ for monatomic).
+</div>
+
+<div class="problem">
+<strong>Q2 (CSIR NET Hard):</strong> A Carnot engine uses a photon gas as the working substance, starting from $V = 0$. The four steps are:
+<ol>
+  <li>Isothermal expansion at $T_H$ (heat absorption, isobaric since $P = aT^4/3 = \text{const}$ at const $T$)</li>
+  <li>Reversible adiabatic expansion ($T_H \to T_C$)</li>
+  <li>Isothermal compression at $T_C$</li>
+  <li>Reversible adiabatic compression ($T_C \to T_H$)</li>
+</ol>
+(a) Is process 2 truly adiabatic? (b) Find the entropy change during process 3. (c) Show that the process equation for process 2 is $PV^{4/3} = \text{const}$.
+</div>
+<div class="solution">
+<p><strong>(a) Adiabatic condition for photon gas:</strong></p>
+<p>Adiabatic means $dQ = 0$. For photon gas, heat exchange occurs via radiation (absorption or emission). During process 2, the enclosure walls act as <strong>perfect reflecting mirrors</strong>, so no radiation is absorbed or emitted. Hence $dQ = 0$ is satisfied: <strong>Yes, process 2 is adiabatic.</strong></p>
+
+<p><strong>(b) Entropy change during process 3 (Isothermal at $T_C$):</strong></p>
+$$U = 3PV \implies dU = 3(P\,dV + V\,dP)$$
+<p>At constant $T$: $P = \frac{1}{3}aT^4 = \text{const}$, so $dP = 0 \implies dU = 3P\,dV$.</p>
+$$dQ = dU + P\,dV = 3P\,dV + P\,dV = 4P\,dV = \frac{4}{3}aT^4\,dV$$
+$$dS = \frac{dQ}{T} = \frac{4}{3}aT^3\,dV$$
+$$\Delta S = \frac{4}{3}aT_C^3(V_2 - V_1) = \boxed{\frac{4}{3}aT_C^3 V_2} \quad\text{(from } V=0\text{ to }V_2)$$
+$$\Rightarrow\quad S = \frac{4}{3}aT^3 V$$
+
+<p><strong>(c) Process equation for adiabatic process 2:</strong></p>
+<p>For adiabatic: $S = \text{const} \implies \frac{4}{3}aT^3V = \text{const} \implies T^3V = \text{const}$</p>
+<p>From $P = \frac{1}{3}aT^4$: $T = (3P/a)^{1/4}$. So $T^3 = (3P/a)^{3/4}$. Substituting:</p>
+$$\left(\frac{3P}{a}\right)^{3/4}V = \text{const} \implies P^{3/4}V = \text{const} \implies P \cdot V^{4/3} = \text{const}$$
+$$\boxed{PV^{4/3} = \text{const} \quad (\gamma = 4/3 \text{ for photon gas})}$$
+</div>
+
+<h2>3. Introduction to Statistical Mechanics</h2>
+
+<p><em>[Diagram: System → two branches: Macroscopic study (Thermodynamics: equilibrium state, ideal gas $PV=nRT$) and Microscopic study → KTG ($N\to\infty$, $V\to\infty$, thermodynamic limit) and Statistical Mechanics ($n$ = finite, quantum).]</em></p>
+
+<div class="note">
+<strong>Key distinction:</strong>
+<ul>
+  <li><strong>Thermodynamics:</strong> Macroscopic laws, deals with equilibrium states, $PV = nRT$</li>
+  <li><strong>KTG:</strong> Microscopic, but takes $N\to\infty$, $V\to\infty$ (thermodynamic limit), treats gas as continuous</li>
+  <li><strong>Statistical Mechanics:</strong> Microscopic + quantum, finite $N$, exact combinatorics</li>
+</ul>
+</div>
+
+<h2>4. Microstates and Macrostates</h2>
+
+<div class="note">
+<p><strong>Macrostate:</strong> A description of the system in terms of macroscopic parameters (total energy, total number of heads, etc.).</p>
+<p><strong>Microstate:</strong> A specific detailed configuration of all individual particles/components consistent with a given macrostate.</p>
+</div>
+
+<h3>100-Coin Example</h3>
+<div class="note">
+Toss 100 coins. The macrostate is specified by "number of tails". The number of microstates (ways to achieve each macrostate):
+<table>
+<tr><th>Macrostate</th><th>Number of Microstates $\Omega$</th></tr>
+<tr><td>0 tails (100 heads)</td><td>$^{100}C_0 = 1$</td></tr>
+<tr><td>1 tail</td><td>$^{100}C_1 = 100$</td></tr>
+<tr><td>2 tails</td><td>$^{100}C_2 = 4{,}950$</td></tr>
+<tr><td>3 tails</td><td>$^{100}C_3 = 161{,}700$</td></tr>
+<tr><td>4 tails</td><td>$^{100}C_4 = 3{,}921{,}225$</td></tr>
+<tr><td>50 tails (most probable)</td><td>$^{100}C_{50} \approx 10^{28}$ (maximum)</td></tr>
+<tr><td>100 tails</td><td>$^{100}C_{100} = 1$</td></tr>
+</table>
+<p>Maximum microstates at $N_C_{N/2}$ (most probable macrostate = "half heads, half tails").</p>
+<p><em>[Physical insight: In statistical mechanics, the equilibrium state = the macrostate with the greatest number of microstates (most probable).]</em></p>
+</div>
+
+<div class="result">
+$$\boxed{\text{Equilibrium state} \Leftrightarrow \text{Largest number of microstates}}$$
+</div>
+
+<h3>Toffee Distribution Example</h3>
+<p>Distribute 100 toffees among 3 students. Two macrostates: $(60, 20, 20)$ and $(50, 30, 20)$ — each represents a different macrostate, and each has a huge but different number of microstates (specific assignments of toffees).</p>
+
+<h2>5. Combinatorics Practice</h2>
+
+<div class="problem">
+<strong>Q3:</strong> In how many ways can 5 books be distributed among 3 persons?
+</div>
+<div class="solution">
+Each book can go to any of 3 persons: $3^5 = \boxed{243}$ ways.
+</div>
+
+<div class="problem">
+<strong>Q4:</strong> Two married couples ($M_1F_1$ and $M_2F_2$) sit in a row of 4 seats. Each couple stays together. How many ways?
+</div>
+<div class="solution">
+Treat each couple as one unit: $2!\times2!\times2! = 8$ ways (2! for ordering couples, 2! for ordering within each couple, twice).
+</div>
+
+<div class="problem">
+<strong>Q5:</strong> How many distinct arrangements of letters in MISSISSIPPI?
+</div>
+<div class="solution">
+Total letters: 11. Repeated: M(1), I(4), S(4), P(2).
+$$\frac{11!}{1!\cdot4!\cdot4!\cdot2!} = \frac{39916800}{1\times24\times24\times2} = \boxed{34650}$$
+</div>
+
+<div class="problem">
+<strong>Q6:</strong> A train goes from station 1 to station 10 (9 stops + start + home = 10 stations total). How many different types of tickets are needed (one ticket per pair of stations)?
+</div>
+<div class="solution">
+$^{10}C_2 = \dfrac{10\times9}{2} = \boxed{45}$ ticket types.
+</div>
+
+<div class="problem">
+<strong>Q7:</strong> 4 boys and 4 girls are to be seated in a row such that no two girls are adjacent. How many arrangements?
+</div>
+<div class="solution">
+Place 4 boys first: $4!$ ways. Then 5 gaps (B_G_B_G_B_G_B) — choose 4 for girls: $^5C_4 = 5$ ways. Arrange 4 girls in chosen gaps: $4!$ ways.
+$$\text{Total} = 4!\times{^5C_4}\times 4! = 24\times5\times24 = \boxed{2880}$$
+</div>
+
+<h2>6. Phase Space and Ensembles</h2>
+
+<div class="note">
+<p><em>[Diagram: Two phase-space "blobs" (ellipsoids) connected by many arrows (trajectories) flowing between them. The blobs represent different regions of phase space. One trajectory shown in red = the actual path of the system in phase space over time.]</em></p>
+
+<p><em>[Side diagram: Histogram with bars of decreasing height — representing probability distribution over macrostates. The tallest bar = most probable macrostate = equilibrium.]</em></p>
+
+<strong>Ensemble:</strong>
+<ul>
+  <li><strong>Definition:</strong> A collection of a large number of <em>mental copies</em> (imagined replicas) of the system, all with the same macroscopic parameters but in all possible microstates.</li>
+  <li><strong>Purpose:</strong> A mathematical tool for studying the average behaviour of a system in statistical mechanics.</li>
+  <li><strong>Ergodic hypothesis:</strong> The time average of a quantity (for one system evolving in time) equals the ensemble average (over all microstates at one time). This justifies using ensembles.</li>
+</ul>
+<p>Phase space trajectory = path of the system's microstate over time. Study of average behaviour in phase space = Statistical Mechanics.</p>
+</div>
+
+</body>
+</html>

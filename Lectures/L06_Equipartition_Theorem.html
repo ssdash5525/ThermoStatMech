@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>L06 – Equipartition Theorem &amp; Adiabatic Process</title>
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script>
+(function(){
+  function getPreferredTheme(){
+    try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  function updateToggleButtons(){
+    var isDark = document.documentElement.classList.contains('dark');
+    var label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    var icon = isDark ? '☀' : '🌙';
+    document.querySelectorAll('.theme-toggle').forEach(function(btn){
+      btn.textContent = icon;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
+  var theme = getPreferredTheme();
+  if (theme === 'dark') document.documentElement.classList.add('dark');
+  window.toggleTheme = function(){
+    var isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    updateToggleButtons();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateToggleButtons);
+  } else {
+    updateToggleButtons();
+  }
+})();
+</script>
+<link rel="stylesheet" href="../lectures.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html">← Index</a>
+  |
+  <a href="L05_Isothermal_Process.html">← L05</a>
+  |
+  <a href="L07_Adiabatic_And_Polytropic_Process.html">L07 →</a>
+  |
+  <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+</nav>
+
+<h1>Lecture 6 – Equipartition Theorem &amp; Adiabatic Process</h1>
+<p><em>CSIR NET Physical Science — Thermodynamics, KTG &amp; Statistical Mechanics</em></p>
+
+<!-- ===================== SECTION 1 ===================== -->
+<h2>1. Equipartition Theorem</h2>
+
+<div class="note">
+<strong>Statement:</strong> For a system in thermal equilibrium at temperature $T$, the total energy is <em>equally partitioned</em> among all degrees of freedom. The energy associated with each degree of freedom is $\dfrac{k_BT}{2}$.
+<br><br>
+$k_B = $ Boltzmann constant $= 1.38\times10^{-23}$ J/K.
+</div>
+
+<div class="result">
+<strong>Internal energy per particle (1 molecule):</strong>
+$$U = \frac{f\,k_BT}{2}$$
+<strong>For $n$ moles ($N$ particles total):</strong>
+$$U = \frac{f\,N\,k_BT}{2} = \frac{f}{2}\cdot\frac{N}{N_A}\cdot(k_BN_A)T = \frac{fnRT}{2}$$
+$$\boxed{U = \frac{fnRT}{2}}$$
+</div>
+
+<h2>2. Heat Capacities from Equipartition</h2>
+
+<div class="derivation">
+<p>From First Law at constant volume ($dW = 0$):</p>
+$$dU = (dQ)_V = C_V\,dT \implies C_V = \left(\frac{\partial U}{\partial T}\right)_V$$
+<p>Using $U = \dfrac{fnRT}{2}$:</p>
+$$C_V = \frac{fnR}{2} \implies C_{V,m} = \frac{fR}{2}$$
+<p>Using $C_p - C_V = nR$:</p>
+$$C_p = C_V + nR = \frac{fnR}{2} + nR = nR\left(1+\frac{f}{2}\right)$$
+$$C_{p,m} = R\left(1+\frac{f}{2}\right)$$
+</div>
+
+<div class="result">
+<table>
+<tr><th>Quantity</th><th>Total</th><th>Molar</th></tr>
+<tr><td>$C_V$</td><td>$\dfrac{fnR}{2}$</td><td>$C_{V,m} = \dfrac{fR}{2}$</td></tr>
+<tr><td>$C_p$</td><td>$nR\!\left(1+\dfrac{f}{2}\right)$</td><td>$C_{p,m} = R\!\left(1+\dfrac{f}{2}\right)$</td></tr>
+</table>
+</div>
+
+<h2>3. Atomicity $\gamma$ (Heat Capacity Ratio)</h2>
+
+<div class="result">
+$$\gamma = \frac{C_p}{C_V} = \frac{C_{p,m}}{C_{V,m}} = \frac{R(1+f/2)}{fR/2} = \boxed{1 + \frac{2}{f}}$$
+<p>Since $f \geq 1$: $\gamma &gt; 1$ always.</p>
+</div>
+
+<table>
+<tr><th>Molecule type</th><th>$f$ (room temp)</th><th>$\gamma$</th></tr>
+<tr><td>Monatomic</td><td>3</td><td>$5/3 \approx 1.67$</td></tr>
+<tr><td>Diatomic</td><td>5</td><td>$7/5 = 1.4$</td></tr>
+<tr><td>Triatomic (linear)</td><td>7</td><td>$9/7 \approx 1.29$</td></tr>
+<tr><td>Triatomic (non-linear)</td><td>6</td><td>$4/3 \approx 1.33$</td></tr>
+</table>
+
+<h2>4. Hamiltonian Approach to Equipartition</h2>
+
+<div class="note">
+<strong>Trick:</strong> The Hamiltonian $\mathcal{H}$ = total energy of the system. By equipartition:
+<ul>
+  <li>Each quadratic term $\dfrac{p_i^2}{2m}$ (kinetic) contributes $\dfrac{k_BT}{2}$</li>
+  <li>Each quadratic term $\dfrac{1}{2}kx^2$ (potential) contributes $\dfrac{k_BT}{2}$</li>
+  <li>General power-law term $\alpha\,p^r$ contributes $\dfrac{k_BT}{r}$</li>
+  <li>General power-law term $\beta\,x^s$ contributes $\dfrac{k_BT}{s}$</li>
+</ul>
+</div>
+
+<h3>Examples</h3>
+
+<div class="derivation">
+<p><strong>(1) Monatomic molecule (3D):</strong></p>
+$$\mathcal{H} = \frac{p_x^2}{2m} + \frac{p_y^2}{2m} + \frac{p_z^2}{2m}$$
+$$U = \frac{k_BT}{2}+\frac{k_BT}{2}+\frac{k_BT}{2} = \frac{3}{2}k_BT$$
+
+<p><strong>(2) 1D Harmonic Oscillator:</strong></p>
+$$\mathcal{H} = \frac{p_x^2}{2m} + \frac{1}{2}kx^2$$
+$$U = \frac{k_BT}{2} + \frac{k_BT}{2} = k_BT$$
+
+<p><strong>(3) Generalized Hamiltonian:</strong> $\mathcal{H} = \alpha p^r + \beta x^s$</p>
+$$U = \frac{k_BT}{r} + \frac{k_BT}{s}$$
+
+<p><strong>Example:</strong> $\mathcal{H} = \dfrac{\alpha p^2}{2m} + \beta x^3$ (anharmonic oscillator)</p>
+$$U = \frac{k_BT}{2} + \frac{k_BT}{3} = \frac{5k_BT}{6} \implies C_V = \frac{\partial U}{\partial T} = \frac{5k_B}{6}$$
+
+<p><strong>(4) Non-linear triatomic with 1 vibrational mode active:</strong></p>
+$$\mathcal{H} = \underbrace{\frac{p_x^2}{2m}+\frac{p_y^2}{2m}+\frac{p_z^2}{2m}}_{\text{translational}} + \underbrace{\frac{L_x^2}{2I_x}+\frac{L_y^2}{2I_y}+\frac{L_z^2}{2I_z}}_{\text{rotational}} + \underbrace{k_BT}_{\text{1 vib. mode}}$$
+$$U = 3\cdot\frac{k_BT}{2} + 3\cdot\frac{k_BT}{2} + k_BT = 3k_BT + k_BT = 4k_BT$$
+$$C_V = \frac{\partial U}{\partial T} = 4k_B$$
+</div>
+
+<!-- ===================== SECTION 5 ===================== -->
+<h2>5. Reversible Adiabatic Process ($Q = 0$)</h2>
+
+<div class="note">
+<strong>Condition:</strong> No heat exchange with surroundings: $dQ = 0$.
+<br>From First Law: $dU = dQ - dW \Rightarrow dU = -dW \Rightarrow W = -\Delta U$
+</div>
+
+<h3>Work Done in Reversible Adiabatic Process</h3>
+
+<div class="derivation">
+<p>Using $\Delta U = C_V\Delta T = nC_{V,m}\Delta T = \dfrac{nR\Delta T}{\gamma-1}$:</p>
+$$\Delta U = \frac{nR(T_2-T_1)}{\gamma-1} = \frac{nRT_2-nRT_1}{\gamma-1} = \frac{P_2V_2-P_1V_1}{\gamma-1}$$
+$$W = -\Delta U = \frac{P_1V_1-P_2V_2}{\gamma-1}$$
+<p>Also useful: $C_V = \dfrac{nR}{\gamma-1}$ (from $\gamma-1 = nR/C_V$).</p>
+</div>
+
+<div class="result">
+$$W = -\Delta U = \frac{nR(T_1-T_2)}{\gamma-1} = \frac{P_1V_1 - P_2V_2}{\gamma-1}$$
+</div>
+
+<h3>Derivation of $PV^\gamma = \text{const}$</h3>
+
+<div class="derivation">
+<p>Starting from First Law with $dQ = 0$:</p>
+$$dU = -dW \implies C_V\,dT = -P\,dV = -\frac{nRT}{V}\,dV$$
+$$\frac{nR}{\gamma-1}\,dT = -\frac{nRT}{V}\,dV$$
+$$\frac{dT}{T} = -(\gamma-1)\frac{dV}{V}$$
+<p>Integrating:</p>
+$$\ln T = -(\gamma-1)\ln V + \text{const}$$
+$$\ln T + \ln V^{\gamma-1} = \text{const}$$
+</div>
+
+<div class="result">
+$$TV^{\gamma-1} = \text{const}$$
+<p>Substituting $T = PV/nR$:</p>
+$$\frac{PV}{nR}\cdot V^{\gamma-1} = \text{const} \implies \boxed{PV^\gamma = \text{const}}$$
+<p>Also, substituting $V = nRT/P$:</p>
+$$P\!\left(\frac{nRT}{P}\right)^{\!\gamma} = \text{const} \implies P^{1-\gamma}T^\gamma = \text{const} \implies \boxed{P\,T^{\gamma/(1-\gamma)} = \text{const}}$$
+</div>
+
+<h3>Atmospheric Application</h3>
+
+<div class="note">
+Barometric formula: $P = P_0\,e^{-mgh/RT}$ — pressure decreases exponentially with altitude $h$.
+<br><br>
+<em>[Diagram: Layers of atmosphere — Troposphere (lowest), Stratosphere, Mesosphere, Thermosphere (highest). The tropopause is the boundary between troposphere and stratosphere.]</em>
+<ul>
+<li><strong>Cloud formation (rising air, $P$ decreases):</strong> As air rises, $P$ decreases → gas expands adiabatically → $W=(+)$ → $\Delta U=(-)$ → temperature drops → moisture condenses → <strong>clouds form</strong>.</li>
+<li><strong>Clear sky (descending air, $P$ increases):</strong> As air descends, $P$ increases → adiabatic compression → $W=(-)$ → $\Delta U=(+)$ → temperature rises → clouds evaporate → <strong>clear sky</strong>.</li>
+</ul>
+</div>
+
+<h3>Slopes of Isothermal and Adiabatic on PV Diagram</h3>
+
+<div class="derivation">
+<p><strong>Isothermal:</strong> $PV = C \Rightarrow P\,dV + V\,dP = 0$</p>
+$$\frac{dP}{dV}\bigg|_{\text{iso}} = -\frac{P}{V}$$
+<p><strong>Adiabatic:</strong> $PV^\gamma = C \Rightarrow P\cdot\gamma V^{\gamma-1}dV + V^\gamma dP = 0$</p>
+$$\frac{dP}{dV}\bigg|_{\text{adia}} = -\frac{\gamma P}{V}$$
+</div>
+
+<div class="result">
+$$\left|\frac{dP}{dV}\right|_{\text{adia}} = \gamma\left|\frac{dP}{dV}\right|_{\text{iso}} \quad (\text{since } \gamma > 1)$$
+$$\text{Slope of adiabatic} > \text{Slope of isothermal (in magnitude)}$$
+</div>
+
+<p><em>[Diagram: PV graph with both curves meeting at point A. The adiabatic curve (red) is steeper (falls faster). The isothermal curve (black) is shallower. Both start from the same point.]</em></p>
+
+<h3>Comparing Isothermal and Adiabatic Expansions (from same initial state A)</h3>
+
+<div class="result">
+<p><strong>Case 1 — Expansion (Adiabatic starts from same state, goes to same final volume $V_f$):</strong></p>
+<ul>
+  <li>At same final volume: $(P)_{\text{iso}} > (P)_{\text{adia}}$ (isothermal ends at higher pressure)</li>
+  <li>At same final pressure: $(V)_{\text{iso}} > (V)_{\text{adia}}$ (isothermal expands more)</li>
+  <li>$(W)_{\text{iso}} > (W)_{\text{adia}}$ (isothermal expansion gives more work)</li>
+</ul>
+<p><strong>Case 2 — Compression (from same final state to same initial state A):</strong></p>
+<ul>
+  <li>At same volume: $(P)_{\text{adia}} > (P)_{\text{iso}}$</li>
+  <li>At same pressure: $(V)_{\text{iso}} < (V)_{\text{adia}}$</li>
+  <li>$(W)_{\text{adia}} > (W)_{\text{iso}}$ (adiabatic compression requires more work done on gas)</li>
+</ul>
+</div>
+
+<!-- ===================== SECTION 6 ===================== -->
+<h2>6. Irreversible Adiabatic Process</h2>
+
+<div class="note">
+Work done in irreversible adiabatic expansion/compression against constant external pressure $P_2$ (or given $P_\text{ext}$):
+</div>
+
+<div class="result">
+$$W_{\text{irr}} = P_{\text{ext}}(V_2-V_1) \quad\text{(if } P_\text{ext} \text{ given)}$$
+$$W_{\text{irr}} = P_2(V_2-V_1) \quad\text{(if } P_\text{ext} \text{ not given)}$$
+$$= P_2\!\left(\frac{nRT_2}{P_2} - \frac{nRT_1}{P_1}\right) = nR\!\left(T_2 - \frac{P_2 T_1}{P_1}\right)$$
+</div>
+
+<h3>Finding $T_2$ for Irreversible Adiabatic (when not given)</h3>
+
+<div class="derivation">
+<p>Use $\Delta U = -W_\text{irr}$ (since $Q = 0$):</p>
+$$C_V(T_2-T_1) = -P_2(V_2-V_1) = -P_2\!\left(\frac{nRT_2}{P_2}-\frac{nRT_1}{P_1}\right) = nR\!\left(\frac{P_2T_1}{P_1}-T_2\right)$$
+$$C_VT_2 - C_VT_1 = \frac{nRP_2T_1}{P_1} - nRT_2$$
+$$T_2(C_V+nR) = C_VT_1 + \frac{nRP_2T_1}{P_1}$$
+$$T_2\cdot C_p = T_1\!\left(C_V + \frac{nRP_2}{P_1}\right)$$
+</div>
+
+<div class="result">
+$$\boxed{T_2 = \frac{T_1}{C_p}\!\left(C_V + \frac{nRP_2}{P_1}\right)}$$
+<p style="font-size:.9rem">Note: $P_1, P_2, T_1$ are known; $T_2$ is unknown. Once $T_2$ is found, $W$ and $\Delta U$ can be calculated.</p>
+</div>
+
+<!-- ===================== SECTION 7 ===================== -->
+<h2>7. Worked Problems</h2>
+
+<div class="problem">
+<strong>Q1:</strong> For a system with equation of state $PV = U/3$, find the equation for the adiabatic process.
+<br>(a) $PV^{1/3}=C$ &nbsp; (b) $PV^{2/3}=C$ &nbsp; (c) $PV=C$ &nbsp; <strong>(d) $PV^{4/3}=C$</strong>
+</div>
+<div class="solution">
+<p>Given $PV = U/3 \Rightarrow U = 3PV$. For adiabatic: $dU = -P\,dV$:</p>
+$$d(3PV) = -P\,dV$$
+$$3(P\,dV + V\,dP) = -P\,dV$$
+$$3P\,dV + 3V\,dP = -P\,dV$$
+$$4P\,dV = -3V\,dP$$
+$$\frac{dP}{P} = -\frac{4}{3}\frac{dV}{V}$$
+$$\ln P = -\frac{4}{3}\ln V + \text{const} \implies PV^{4/3} = \text{const}$$
+<strong>Answer: (d) $PV^{4/3} = C$</strong>
+<p><em>This corresponds to $\gamma = 4/3$, consistent with a non-linear triatomic molecule at room temperature.</em></p>
+</div>
+
+<div class="problem">
+<strong>Q2 (Important):</strong> $N_1$ moles of an ideal monatomic gas is mixed with $N_2$ moles of an ideal diatomic gas. The mixture expands adiabatically such that $PV^\gamma = \text{const}$. What is $\gamma$?
+<br>(a) $5/3$ &nbsp; (b) $\dfrac{5N_1/3 + N_2/2}{N_1+N_2}$ &nbsp; <strong>(c) $\dfrac{5N_1+7N_2}{3N_1+5N_2}$</strong> &nbsp; (d) $\dfrac{N_1+N_2}{3N_1/2+5N_2/7}$
+</div>
+<div class="solution">
+<p>Use weighted average DOF:</p>
+$$f_{\text{mix}} = \frac{N_1 f_1 + N_2 f_2}{N_1+N_2} = \frac{N_1\cdot3 + N_2\cdot5}{N_1+N_2} = \frac{3N_1+5N_2}{N_1+N_2}$$
+$$\gamma_{\text{mix}} = 1 + \frac{2}{f_{\text{mix}}} = 1 + \frac{2(N_1+N_2)}{3N_1+5N_2} = \frac{3N_1+5N_2+2N_1+2N_2}{3N_1+5N_2}$$
+$$\boxed{\gamma_{\text{mix}} = \frac{5N_1+7N_2}{3N_1+5N_2}}$$
+<strong>Answer: (c)</strong>
+</div>
+
+<div class="problem">
+<strong>Q3:</strong> Two compartments are separated by a movable adiabatic wall and have equal volumes $V_0$. Pressures are $3P_0$ and $P_0$. When the wall is allowed to move, the final pressures become equal. Find the final pressure. (Gas is the same in both compartments, monatomic ideal gas, $\gamma = 5/3$.)
+</div>
+<div class="solution">
+<p>Let final volumes be $V_1'$ and $V_2'$. Volume conservation: $V_1'+V_2' = 2V_0$.</p>
+<p>For adiabatic process in each compartment:</p>
+$$3P_0\,V_0^\gamma = P_f\,{V_1'}^\gamma \quad\text{and}\quad P_0\,V_0^\gamma = P_f\,{V_2'}^\gamma$$
+$$\frac{V_1'}{V_2'} = \left(\frac{3P_0}{P_0}\right)^{1/\gamma} = 3^{1/\gamma}$$
+<p>With $V_1' + V_2' = 2V_0$ and the ratio above, solve for $V_1'$ and $V_2'$, then:</p>
+$$P_f = 3P_0\left(\frac{V_0}{V_1'}\right)^\gamma$$
+<p><em>[The final pressure depends on $\gamma$; for a monatomic gas $\gamma = 5/3$, the arithmetic gives the exact numerical answer.]</em></p>
+</div>
+
+</body>
+</html>

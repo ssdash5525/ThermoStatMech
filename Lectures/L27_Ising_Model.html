@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>L27 – Ising Model: Hamiltonian, PYQs &amp; Equipartition Proof</title>
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script>
+(function(){
+  function getPreferredTheme(){
+    try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  function updateToggleButtons(){
+    var isDark = document.documentElement.classList.contains('dark');
+    var label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    var icon = isDark ? '☀' : '🌙';
+    document.querySelectorAll('.theme-toggle').forEach(function(btn){
+      btn.textContent = icon;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
+  var theme = getPreferredTheme();
+  if (theme === 'dark') document.documentElement.classList.add('dark');
+  window.toggleTheme = function(){
+    var isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    updateToggleButtons();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateToggleButtons);
+  } else {
+    updateToggleButtons();
+  }
+})();
+</script>
+<link rel="stylesheet" href="../lectures.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html">← Index</a> |
+  <a href="L26_Boltzmann_Statistics_Examples.html">← L26</a> |
+  <a href="L28_Grand_Canonical_Ensemble_And_Fugacity.html">L28 →</a>
+  |
+  <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+</nav>
+
+<h1>L27 – Ising Model: Hamiltonian, PYQs &amp; Equipartition Proof</h1>
+<p><em>Topics: Ising model definition, Hamiltonian, partition function, PYQs (2-spin, 3-spin triangle, asymmetric H), equipartition theorem proof from Z_c</em></p>
+
+<h2>1. The Ising Model</h2>
+<div class="box">
+<p>The Ising model is a crude but analytically tractable model for simulating the physics of ferromagnetic substances.</p>
+
+<h3>Key assumptions</h3>
+<ol>
+  <li>The system is an array of $N$ <strong>fixed lattice sites</strong> on a periodic lattice (1D, 2D, or 3D; cubic, hexagonal, etc.).</li>
+  <li>Each site $i$ carries a <strong>spin variable</strong> $S_i = \pm 1$ (+1 = up, −1 = down).</li>
+  <li>Spins interact only with their <strong>nearest neighbours</strong>.</li>
+  <li>All exchange couplings are equal: $J_{ij} = J$ for nearest-neighbour pairs.</li>
+</ol>
+
+<h3>Hamiltonian</h3>
+$$\boxed{\varepsilon = -\frac{J}{2}\sum_{i\neq j} S_i S_j - B\sum_{i=1}^N S_i}$$
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>$-\dfrac{J}{2}\displaystyle\sum_{i\neq j}S_iS_j$</td><td>Exchange interaction (factor $\frac{1}{2}$ avoids double-counting). $J>0$: ferromagnetic (parallel spins lower energy). $J<0$: antiferromagnetic.</td></tr>
+<tr><td>$-B\displaystyle\sum_{i=1}^N S_i$</td><td>External magnetic field interaction ($B = 0$ in the basic model).</td></tr>
+<tr><td>$J_{ij}$</td><td>Strength parameter of exchange interaction $\propto 1/(\text{bond length})$.</td></tr>
+</table>
+
+<h3>Partition function</h3>
+$$Z_c = \sum_{\{S_1,\ldots,S_N\}=\pm 1} \exp\!\left[\frac{\beta J}{2}\sum_{i\neq j}S_iS_j + \beta B\sum_{i=1}^N S_i\right]$$
+</div>
+
+<h2>2. PYQ — Two Ising Spins (CSIR NET June 2013)</h2>
+<div class="problem">
+Two Ising spins $S_1$ and $S_2$ each take values $\pm 1$ with interaction energy $\varepsilon = -JS_1S_2$. For large $T$, the average energy varies as $C/k_BT$. Find $C$.<br>
+(a) $-2J^2$ &ensp; (b) $-J^2$ &ensp; (c) $J^2$ &ensp; (d) $4J$
+</div>
+<div class="solution">
+<table>
+<tr><th>$S_1$</th><th>$S_2$</th><th>$\varepsilon = -JS_1S_2$</th></tr>
+<tr><td>$+1$</td><td>$+1$</td><td>$-J$</td></tr>
+<tr><td>$+1$</td><td>$-1$</td><td>$+J$</td></tr>
+<tr><td>$-1$</td><td>$+1$</td><td>$+J$</td></tr>
+<tr><td>$-1$</td><td>$-1$</td><td>$-J$</td></tr>
+</table>
+
+$$Z_c = 2e^{\beta J} + 2e^{-\beta J} = 2(e^{\beta J}+e^{-\beta J})$$
+
+$$U = -\frac{\partial\ln Z_c}{\partial\beta} = -\frac{Je^{\beta J} - Je^{-\beta J}}{e^{\beta J}+e^{-\beta J}} = -J\tanh(\beta J)$$
+
+For large $T$ ($\beta J\ll 1$), $\tanh(\beta J)\approx\beta J$:
+$$U \approx -J\cdot\frac{J}{k_BT} = \frac{-J^2}{k_BT}$$
+
+$$\boxed{C = -J^2} \quad\textbf{Answer: (b)}$$
+</div>
+
+<h2>3. PYQ — Three-Spin Ring, Minimum Energy (NET Dec 2012)</h2>
+<div class="problem">
+Three Ising spins $S_1, S_2, S_3$ on a ring with energy $\varepsilon = -J(S_1S_2 + S_2S_3 + S_3S_1)$. Find the minimum energy and the number of spin configurations with that energy.
+<br>(a) $J$, 1 &ensp; (b) $-3J$, 2 &ensp; (c) $-3J$, 1 &ensp; (d) $-6J$, 2
+</div>
+<div class="solution">
+<table>
+<tr><th>$S_1$</th><th>$S_2$</th><th>$S_3$</th><th>$\varepsilon$</th></tr>
+<tr><td>+1</td><td>+1</td><td>+1</td><td style="font-weight:bold">$-3J$</td></tr>
+<tr><td>+1</td><td>+1</td><td>−1</td><td>$+J$</td></tr>
+<tr><td>+1</td><td>−1</td><td>+1</td><td>$+J$</td></tr>
+<tr><td>+1</td><td>−1</td><td>−1</td><td>$+J$</td></tr>
+<tr><td>−1</td><td>+1</td><td>+1</td><td>$+J$</td></tr>
+<tr><td>−1</td><td>+1</td><td>−1</td><td>$+J$</td></tr>
+<tr><td>−1</td><td>−1</td><td>+1</td><td>$+J$</td></tr>
+<tr><td>−1</td><td>−1</td><td>−1</td><td style="font-weight:bold">$-3J$</td></tr>
+</table>
+Minimum energy $= -3J$ (both spins all-aligned), achieved by 2 configurations (all-up and all-down).
+$$\boxed{-3J\text{ and }2} \quad\textbf{Answer: (b)}$$
+</div>
+
+<h2>4. PYQ — Triangle Partition Function</h2>
+<div class="problem">
+Three Ising spins at the vertices of a triangle interact with ferromagnetic exchange $J$ (same Hamiltonian as Q3). The partition function at temperature $T$ is:
+<br>(a) $2e^{3\beta J} + 6e^{-\beta J}$ &ensp; (b) $2e^{-3\beta J}+6e^{\beta J}$ &ensp; (c) $2e^{3\beta J}+6e^{-3\beta J}+3e^{\beta J}+3e^{-\beta J}$ &ensp; (d) $[2\cosh(\beta J)]^3$
+</div>
+<div class="solution">
+From Q3: 2 configurations with $\varepsilon=-3J$ and 6 configurations with $\varepsilon=+J$:
+$$Z_c = 2e^{-\beta(-3J)} + 6e^{-\beta(+J)} = \boxed{2e^{3\beta J}+6e^{-\beta J}} \quad\textbf{Answer: (a)}$$
+</div>
+
+<h2>5. PYQ — Asymmetric Hamiltonian (CSIR NET June 2015)</h2>
+<div class="problem">
+The Hamiltonian for three Ising spins $S_0, S_1, S_2$ taking values $\pm 1$ is $\mathcal{H} = -JS_0(S_1+S_2)$. The average energy in terms of $\beta = 1/k_BT$ is:
+<br>(a) $\dfrac{-1+\cosh(2\beta J)}{2\beta\sinh(2\beta J)}$ &ensp;
+(b) $-2J(1+\cosh(2\beta J))$ &ensp;
+(c) $-2\beta J$ &ensp;
+(d) $\dfrac{-2J\sinh(2\beta J)}{1+\cosh(2\beta J)}$
+</div>
+<div class="solution">
+<div class="derivation">
+<table>
+<tr><th>$S_0$</th><th>$S_1$</th><th>$S_2$</th><th>$\varepsilon = -JS_0(S_1+S_2)$</th></tr>
+<tr><td>+1</td><td>+1</td><td>+1</td><td>$-2J$</td></tr>
+<tr><td>+1</td><td>+1</td><td>−1</td><td>$0$</td></tr>
+<tr><td>+1</td><td>−1</td><td>+1</td><td>$0$</td></tr>
+<tr><td>+1</td><td>−1</td><td>−1</td><td>$+2J$</td></tr>
+<tr><td>−1</td><td>+1</td><td>+1</td><td>$+2J$</td></tr>
+<tr><td>−1</td><td>+1</td><td>−1</td><td>$0$</td></tr>
+<tr><td>−1</td><td>−1</td><td>+1</td><td>$0$</td></tr>
+<tr><td>−1</td><td>−1</td><td>−1</td><td>$-2J$</td></tr>
+</table>
+
+$$Z_c = 2e^{2\beta J} + 4e^0 + 2e^{-2\beta J} = 4 + 2(e^{2\beta J}+e^{-2\beta J}) = 4 + 4\cosh(2\beta J)$$
+
+$$U = -\frac{\partial\ln Z_c}{\partial\beta} = -\frac{4\cdot 2J\sinh(2\beta J)}{4+4\cosh(2\beta J)} = -\frac{2J\sinh(2\beta J)}{1+\cosh(2\beta J)}$$
+</div>
+
+$$\boxed{U = \frac{-2J\sinh(2\beta J)}{1+\cosh(2\beta J)}} \quad\textbf{Answer: (d)}$$
+</div>
+
+<h2>6. Proof of the Equipartition Theorem from $Z_c$</h2>
+<div class="box">
+<p>For any Hamiltonian of the form $H = \alpha p_i^r + \beta q_j^s$ (each quadratic-like term), the canonical partition function gives $\langle\varepsilon\rangle = k_BT/r + k_BT/s$.</p>
+
+<h3>General proof — free particle (1D)</h3>
+<p>$\varepsilon = p^2/2m$ (kinetic only, $r=2$).</p>
+<div class="derivation">
+$$Z = \int_{-\infty}^{\infty} e^{-\beta p^2/2m}\,dp = \sqrt{\frac{2\pi m}{\beta}} = \sqrt{2\pi mk_BT}$$
+$$U = -\frac{\partial\ln Z}{\partial\beta} = -\frac{\partial}{\partial\beta}\left[\frac{1}{2}\ln\frac{1}{\beta} + \text{const}\right] = -\frac{1}{2}\cdot\frac{-1}{\beta} = \frac{1}{2\beta}$$
+$$\boxed{U = \frac{1}{2}k_BT} \quad \text{(½ }k_BT\text{ per quadratic DOF)}$$
+</div>
+
+<h3>Harmonic oscillator (1D)</h3>
+<p>$\varepsilon = p^2/2m + \frac{1}{2}Kx^2$ (two quadratic terms, $r=s=2$).</p>
+<div class="derivation">
+$$Z = \int_{-\infty}^{\infty}\int_{-\infty}^{\infty} e^{-\beta(p^2/2m + Kx^2/2)}\,dp\,dx = \sqrt{\frac{2\pi m}{\beta}}\cdot\sqrt{\frac{2\pi}{\beta K}} \propto \frac{1}{\beta}$$
+$$U = -\frac{\partial\ln Z}{\partial\beta} = -\frac{\partial}{\partial\beta}(-\ln\beta + \text{const}) = \frac{1}{\beta}$$
+$$\boxed{U = k_BT} \quad \text{(}k_BT\text{ total for 2 quadratic DOF)}$$
+</div>
+
+<h3>General Hamiltonian $H = \alpha p^r + \beta q^s$</h3>
+<div class="result">
+Each term $\propto x^n$ in the Hamiltonian contributes $k_BT/n$ to the mean energy. For $n=2$ (quadratic): $k_BT/2$ per term. The equipartition theorem follows.
+$$\langle H\rangle = \frac{k_BT}{r} + \frac{k_BT}{s}$$
+</div>
+</div>
+
+<nav style="margin-top:2rem;">
+  <a href="../index.html">← Index</a> |
+  <a href="L26_Boltzmann_Statistics_Examples.html">← L26</a> |
+  <a href="L28_Grand_Canonical_Ensemble_And_Fugacity.html">L28 →</a>
+</nav>
+</body>
+</html>

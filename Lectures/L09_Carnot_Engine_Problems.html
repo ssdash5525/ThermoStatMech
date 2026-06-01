@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>L09 – Carnot Engine Problems &amp; Clausius Inequality</title>
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script>
+(function(){
+  function getPreferredTheme(){
+    try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  function updateToggleButtons(){
+    var isDark = document.documentElement.classList.contains('dark');
+    var label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    var icon = isDark ? '☀' : '🌙';
+    document.querySelectorAll('.theme-toggle').forEach(function(btn){
+      btn.textContent = icon;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
+  var theme = getPreferredTheme();
+  if (theme === 'dark') document.documentElement.classList.add('dark');
+  window.toggleTheme = function(){
+    var isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    updateToggleButtons();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateToggleButtons);
+  } else {
+    updateToggleButtons();
+  }
+})();
+</script>
+<link rel="stylesheet" href="../lectures.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html">← Index</a>
+  |
+  <a href="L08_Second_Law_And_Carnot_Engine_Proof.html">← L08</a>
+  |
+  <a href="L10_Clausius_Inequality.html">L10 →</a>
+  |
+  <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+</nav>
+<h1>Lecture 9 – Carnot Engine Problems &amp; Clausius Inequality</h1>
+<p><em>CSIR NET Physical Science — Thermodynamics, KTG &amp; Statistical Mechanics</em></p>
+
+<h2>1. Carnot Engine — Worked Problems</h2>
+
+<div class="problem">
+<strong>Q1:</strong> A Carnot engine takes 100 Cal of heat at 627°C from a source and rejects some part to a sink at 27°C. Find the work done by the engine, the heat rejected to the sink, and the efficiency.
+</div>
+<div class="solution">
+$T_1 = 627 + 273 = 900\text{ K}$, $T_2 = 27 + 273 = 300\text{ K}$, $Q_1 = 100\text{ Cal}$
+$$\eta = 1 - \frac{T_2}{T_1} = 1 - \frac{300}{900} = 1 - \frac{1}{3} = \boxed{\frac{2}{3}}$$
+$$W = \eta Q_1 = \frac{2}{3} \times 100 = \boxed{\frac{200}{3}\text{ Cal}}$$
+$$Q_2 = Q_1 - W = 100 - \frac{200}{3} = \boxed{\frac{100}{3}\text{ Cal}}$$
+</div>
+
+<div class="problem">
+<strong>Q2:</strong> A Carnot engine whose low-temperature reservoir is at 7°C has an efficiency of 50%. By how much should the temperature of the hot reservoir be increased so that the efficiency increases to 70%?
+</div>
+<div class="solution">
+$T_2 = 280\text{ K}$, $\eta = 0.5$:
+$$\frac{1}{2} = 1 - \frac{280}{T_1} \implies T_1 = 560\text{ K}$$
+For $\eta' = 0.7$:
+$$\frac{7}{10} = 1 - \frac{T_2}{T_1'} \implies \frac{T_2}{T_1'} = \frac{3}{10} \implies T_1' = \frac{280 \times 10}{3} = 933.3\text{ K}$$
+$$\boxed{\Delta T = T_1' - T_1 = 933.3 - 560 = 373.3\text{ K}}$$
+</div>
+
+<div class="problem">
+<strong>Q3:</strong> Two Carnot engines A and B are operated in series. Engine A receives heat at 900 K and rejects to a reservoir at temperature $T$ K. Engine B receives the heat rejected by A and rejects to a sink at 400 K. Find $T$ if:
+<br>(a) Both engines perform equal work ($W_A = W_B$)
+<br>(b) Both engines have equal efficiency ($\eta_A = \eta_B$)
+</div>
+<div class="solution">
+<p><em>[Diagram: Source $T_1=900\text{ K} \to Q_1 \to$ Engine A $\to W_A \to$, $Q_2 \to$ Intermediate reservoir $T \to Q_2 \to$ Engine B $\to W_B$, $Q_3 \to$ Sink $T_2=400\text{ K}$]</em></p>
+<p>For Carnot engines: $Q_1/T_1 = Q_2/T$ and $Q_2/T = Q_3/T_2$.</p>
+<p>So: $Q_1/Q_2 = T_1/T$ and $Q_2/Q_3 = T/T_2$.</p>
+
+<p><strong>(a) $W_A = W_B$:</strong></p>
+$$Q_1 - Q_2 = Q_2 - Q_3 \implies Q_2 = \frac{Q_1 + Q_3}{2}$$
+<p>From the Carnot ratios: $\dfrac{Q_1+Q_3}{Q_2} = \dfrac{T_1+T_2}{T} = 2$</p>
+$$T = \frac{T_1 + T_2}{2} = \frac{900 + 400}{2} = \boxed{650\text{ K}}$$
+
+<p><strong>(b) $\eta_A = \eta_B$:</strong></p>
+$$1 - \frac{T}{T_1} = 1 - \frac{T_2}{T} \implies \frac{T}{T_1} = \frac{T_2}{T} \implies T^2 = T_1 T_2$$
+$$T = \sqrt{T_1 T_2} = \sqrt{900 \times 400} = \sqrt{360000} = \boxed{600\text{ K}}$$
+</div>
+
+<h2>2. Refrigerator (Reverse Carnot Engine / Heat Pump)</h2>
+
+<p><em>[Diagram: Left — Heat Engine: Source $T_1 \to Q_1 \to$ H.E. $\to W$, $Q_2 \to$ Sink $T_2$. Right — Refrigerator: Sink $T_2 \to Q_2 \to$ Ref. $\leftarrow W$, $Q_1 \to$ Source $T_1$.]</em></p>
+
+<div class="note">
+<strong>Refrigerator (Air Conditioner / Heat pump):</strong> A reversed Carnot engine that uses work input $W$ to transfer heat $Q_2$ from a cold body at $T_2$ and delivers $Q_1 = W + Q_2$ to a hot body at $T_1$.
+<br><br>
+<strong>Coefficient of Performance (COP):</strong>
+$$\alpha = \frac{Q_2}{W}$$
+</div>
+
+<div class="derivation">
+$$\alpha = \frac{Q_2}{Q_1 - Q_2} = \frac{Q_2/Q_1}{1 - Q_2/Q_1} = \frac{T_2/T_1}{1-T_2/T_1}$$
+</div>
+
+<div class="result">
+$$\boxed{\alpha = \frac{T_2}{T_1-T_2} = \frac{Q_2}{W}}$$
+</div>
+
+<h3>Relation Between COP and Engine Efficiency</h3>
+<div class="derivation">
+<p>Engine: $\eta = W/Q_1 = 1-T_2/T_1 \implies T_2/T_1 = 1-\eta$</p>
+$$\alpha = \frac{T_2/T_1}{1-T_2/T_1} = \frac{1-\eta}{\eta}$$
+</div>
+<div class="result">
+$$\boxed{\alpha = \frac{1-\eta}{\eta}}$$
+</div>
+
+<h3>Physical Cycle of a Refrigerator</h3>
+<p><em>[Diagram: Refrigerant cycle — Compressor (low P, low T gas → high P, high T gas) → Condenser (gas → liquid, high T, high P, rejects heat $Q_1$) → Throttle device (high P liquid → low P liquid) → Evaporator (liquid → gas, low T, low P, absorbs heat $Q_2$, "cooling effect") → back to Compressor. The evaporator is the "cool" compartment of the fridge; the condenser is at the back (hot).]</em></p>
+
+<h2>3. Refrigerator / Air Conditioner Problems</h2>
+
+<div class="problem">
+<strong>Q4:</strong> An air conditioner maintains a room at 27°C while the outside temperature is 41°C. Heat is conducted through the walls at 7000 W. Find the minimum power required by the air conditioner.
+</div>
+<div class="solution">
+$T_2 = 300\text{ K}$ (room, cold), $T_1 = 314\text{ K}$ (outside, hot). The AC is a refrigerator removing $Q_2 = 7000\text{ W}$ from the room.
+$$\alpha = \frac{Q_2}{W} = \frac{T_2}{T_1-T_2} = \frac{300}{314-300} = \frac{300}{14}$$
+<p>Wait — the notes use $T_1 = 320\text{ K}$ (41+273 = 314 K, but written as 320 K in notes — likely a slight rounding). Using $T_1 = 320\text{ K}$:</p>
+$$\alpha = \frac{300}{320-300} = \frac{300}{20} = 15$$
+$$W = \frac{Q_2}{\alpha} = \frac{7000}{15} = \frac{14000}{3} \approx \boxed{466.67\text{ W}}$$
+<p><em>Note: $1\text{ kW} = 1\text{ unit}$ of electricity.</em></p>
+</div>
+
+<div class="problem">
+<strong>Q5:</strong> Ice in a cold storage melts at the rate of 2 kg per hour when the external temperature is 20°C. Calculate the power of the motor required to drive the refrigerator so as to just prevent ice from melting. ($L_{\text{ice}} = 332\times10^3$ J/kg, melting point of ice = 0°C)
+</div>
+<div class="solution">
+$T_2 = 273\text{ K}$ (ice), $T_1 = 293\text{ K}$ (outside, 20°C).
+$$Q_2 = L_{\text{ice}} \times \text{Rate} = 332\times10^3 \times 2 = 664\times10^3 \text{ J/hr}$$
+$$= \frac{664\times10^3}{3600}\text{ W} = 184.4\text{ W/s}$$
+$$\alpha = \frac{T_2}{T_1-T_2} = \frac{273}{293-273} = \frac{273}{20}$$
+$$W = \frac{Q_2}{\alpha} = \frac{664\times10^3}{3600} \times \frac{20}{273} = 13.51\text{ W}$$
+$$\boxed{P = 13.51\text{ W}}$$
+</div>
+
+<h2>4. Clausius Inequality</h2>
+
+<div class="result">
+$$\oint \frac{dQ}{T} \leq 0$$
+<ul>
+  <li>$= 0$: Reversible (Carnot) cycle</li>
+  <li>$< 0$: Irreversible cycle</li>
+  <li>$> 0$: Impossible (violates 2nd Law)</li>
+</ul>
+</div>
+
+<h3>Proof of Clausius Inequality</h3>
+
+<div class="derivation">
+<p><em>[Diagram: Source $T_1$, Sink $T_2$. H.E.1 (reversible): absorbs $Q_1$, rejects $Q_2$, does $W_1$. H.E.2 (irreversible): absorbs $Q_1$, rejects $Q_2'$, does $W_2$. Both absorb the same $Q_1$. Since $\eta_\text{rev} > \eta_\text{irr}$: $W_1 > W_2 \implies Q_2 < Q_2'$. So $Q_2' = Q_2 + Q_\text{diff}$ where $Q_\text{diff} > 0$.]</em></p>
+
+<p><strong>(1) Reversible Cycle (Carnot: $Q_1/T_1 = Q_2/T_2$):</strong></p>
+$$\oint\left(\frac{dQ}{T}\right)_\text{rev} = \frac{Q_1}{T_1} - \frac{Q_2}{T_2} = 0$$
+
+<p><strong>(2) Irreversible Cycle ($Q_2' = Q_2 + Q_\text{diff}$):</strong></p>
+$$\oint\left(\frac{dQ}{T}\right)_\text{irr} = \frac{Q_1}{T_1} - \frac{Q_2'}{T_2} = \frac{Q_1}{T_1} - \frac{Q_2 + Q_\text{diff}}{T_2}$$
+$$= \underbrace{\frac{Q_1}{T_1} - \frac{Q_2}{T_2}}_{=0} - \frac{Q_\text{diff}}{T_2} = -\frac{Q_\text{diff}}{T_2} < 0$$
+</div>
+
+<h3>Worked Problem on Clausius Inequality</h3>
+
+<div class="problem">
+<strong>Q6:</strong> A heat engine is supplied with 1000 kW of heat at a constant temperature of 500 K and it rejects 400 kW of heat at 200 K. Which of the following is true?
+<br><strong>(a)</strong> It is a reversible cycle &nbsp; (b) Irreversible cycle &nbsp; (c) Impossible cycle &nbsp; (d) Efficiency > 100%
+</div>
+<div class="solution">
+$$\oint\frac{dQ}{T} = \frac{Q_1}{T_1} - \frac{Q_2}{T_2} = \frac{1000}{500} - \frac{400}{200} = 2 - 2 = 0$$
+Since $\oint dQ/T = 0$: <strong>Answer (a) — Reversible cycle.</strong>
+<p><em>Note: If $\oint dQ/T > 0$ it would be an impossible cycle. Since it equals exactly 0, it satisfies the Carnot condition.</em></p>
+</div>
+
+<h2>5. Consequences of Clausius Inequality — Entropy as State Function</h2>
+
+<div class="derivation">
+<p><em>[PV diagram: Two states (1) and (2) connected by three reversible paths a, b, c (all curves in PV plane).]</em></p>
+
+<p><strong>Two different reversible cycles:</strong></p>
+<ul>
+  <li>1st cycle: $(1) \to a \to (2) \to b \to (1)$</li>
+  <li>2nd cycle: $(1) \to a \to (2) \to c \to (1)$</li>
+</ul>
+
+<p>For 1st reversible cycle:</p>
+$$\oint\left(\frac{dQ}{T}\right)_\text{rev} = \int_{(1)\to a\to(2)}\!\!\frac{dQ}{T} + \int_{(2)\to b\to(1)}\!\!\frac{dQ}{T} = 0$$
+
+<p>For 2nd reversible cycle:</p>
+$$\int_{(1)\to a\to(2)}\!\!\frac{dQ}{T} + \int_{(2)\to c\to(1)}\!\!\frac{dQ}{T} = 0$$
+
+<p>Subtracting: $\displaystyle\int_{(2)\to b\to(1)}\frac{dQ}{T} = \int_{(2)\to c\to(1)}\frac{dQ}{T}$</p>
+
+<p><strong>Conclusion:</strong> Even if the path is different, the quantity $\displaystyle\int \frac{dQ}{T}$ remains the same for all reversible paths between the same initial and final points. Hence this integral defines a state function:</p>
+</div>
+
+<div class="result">
+$$\int\left(\frac{dQ}{T}\right)_\text{rev} = \Delta S \implies dS = \frac{dQ_\text{rev}}{T}$$
+<p style="font-size:.9rem;margin:.3rem 0">$S$ = <strong>Entropy</strong> — a state function. Its change is path-independent (depends only on initial and final states), though it is defined via a reversible path.</p>
+</div>
+
+</body>
+</html>

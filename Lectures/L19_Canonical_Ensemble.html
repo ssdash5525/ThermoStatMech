@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>L19 – Canonical Ensemble &amp; Partition Function</title>
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script>
+(function(){
+  function getPreferredTheme(){
+    try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  function updateToggleButtons(){
+    var isDark = document.documentElement.classList.contains('dark');
+    var label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    var icon = isDark ? '☀' : '🌙';
+    document.querySelectorAll('.theme-toggle').forEach(function(btn){
+      btn.textContent = icon;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
+  var theme = getPreferredTheme();
+  if (theme === 'dark') document.documentElement.classList.add('dark');
+  window.toggleTheme = function(){
+    var isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    updateToggleButtons();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateToggleButtons);
+  } else {
+    updateToggleButtons();
+  }
+})();
+</script>
+<link rel="stylesheet" href="../lectures.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html">← Index</a> |
+  <a href="L18_Microstates_And_Combinatorics.html">← L18</a> |
+  <a href="L20_Classical_Ideal_Gas_Partition_Function.html">L20 →</a>
+  |
+  <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+</nav>
+
+<h1>L19 – Canonical Ensemble &amp; Partition Function</h1>
+<p><em>Topics: Three ensembles compared, derivation of Boltzmann factor, canonical partition function, classical ideal gas Z_N</em></p>
+
+<h2>1. The Three Ensembles</h2>
+<div class="box">
+<table>
+<tr><th>Ensemble</th><th>Fixed variables</th><th>System type</th><th>Wall conditions</th><th>Thermodynamic potential</th></tr>
+<tr>
+  <td><strong>Microcanonical</strong></td>
+  <td>$(N, V, E)$</td>
+  <td>Isolated</td>
+  <td>Impermeable, rigid, insulating</td>
+  <td>$S = k_B\ln\Omega$</td>
+</tr>
+<tr>
+  <td><strong>Canonical</strong></td>
+  <td>$(N, V, T)$</td>
+  <td>Closed (heat bath)</td>
+  <td>Impermeable, rigid, conducting</td>
+  <td>$A$ or $F = -k_BT\ln Z_c$</td>
+</tr>
+<tr>
+  <td><strong>Grand Canonical</strong></td>
+  <td>$(T, V, \mu)$</td>
+  <td>Open</td>
+  <td>Permeable, rigid, conducting</td>
+  <td>$\Phi = -k_BT\ln Z_G$</td>
+</tr>
+</table>
+
+<p>$A$ or $F$ = <strong>Helmholtz free energy</strong>; $\Phi$ = grand canonical potential; $Z_c$ = canonical partition function; $Z_G$ = grand canonical partition function.</p>
+</div>
+
+<h2>2. Derivation of the Canonical Partition Function</h2>
+<div class="box">
+<p><strong>Setup:</strong> A small system (energy $\varepsilon$, fixed $N,V$) is in contact with a much larger heat bath (energy $\varepsilon_B \gg \varepsilon$, temperature $T_B$). Total energy $\varepsilon_T = \varepsilon + \varepsilon_B = $ const.</p>
+
+<p>Total microstates of the composite system:</p>
+$$\Omega_\text{total} = \int \Omega_s(\varepsilon)\,\Omega_B(\varepsilon_T - \varepsilon)\,d\varepsilon$$
+
+<p>Microstates when the system has energy exactly $\varepsilon$:</p>
+$$\Omega(\varepsilon) = \Omega_s(\varepsilon) \times \Omega_B(\varepsilon_T - \varepsilon) = \Omega_s(\varepsilon)\,e^{S_B(\varepsilon_T - \varepsilon)/k_B}$$
+
+<h3>Taylor expand the bath entropy</h3>
+<p>Since $\varepsilon \ll \varepsilon_B$ and $\varepsilon \ll \varepsilon_T$:</p>
+$$S_B(\varepsilon_T - \varepsilon) = S_B(\varepsilon_T) + \varepsilon\frac{\partial S_B}{\partial\varepsilon} + \frac{\varepsilon^2}{2!}\frac{\partial^2 S_B}{\partial\varepsilon^2} + \cdots \approx S_B(\varepsilon_T) + \varepsilon\frac{\partial S_B}{\partial\varepsilon}$$
+
+<p>Now $\dfrac{\partial S_B}{\partial \varepsilon} = \dfrac{\partial S_B}{\partial \varepsilon_B}\cdot\dfrac{\partial \varepsilon_B}{\partial \varepsilon}$. Since $\varepsilon_B = \varepsilon_T - \varepsilon$, $\dfrac{\partial \varepsilon_B}{\partial \varepsilon} = -1$.</p>
+$$\frac{\partial S_B}{\partial\varepsilon} = -\frac{\partial S_B}{\partial\varepsilon_B} = -\frac{1}{T_B}$$
+
+Therefore:
+$$S_B(\varepsilon_T - \varepsilon) \approx S_B(\varepsilon_T) - \frac{\varepsilon}{T_B}$$
+
+Substituting:
+$$\Omega(\varepsilon) = \Omega_s(\varepsilon)\,\exp\!\left[\frac{S_B(\varepsilon_T)}{k_B}\right]\exp\!\left[-\frac{\varepsilon}{k_BT}\right]$$
+
+<h3>Probability of the system having energy $\varepsilon$</h3>
+$$P(\varepsilon) = \frac{\Omega(\varepsilon)}{\Omega_\text{total}} = \frac{\Omega_s(\varepsilon)\,e^{-\varepsilon/k_BT}}{\displaystyle\int\Omega_s(\varepsilon)\,e^{-\varepsilon/k_BT}\,d\varepsilon}$$
+
+The denominator is the <strong>canonical partition function</strong>:
+$$\boxed{Z_c = \int\Omega_s(\varepsilon)\,e^{-\varepsilon/k_BT}\,d\varepsilon}$$
+
+<div class="result">
+The Boltzmann factor $e^{-\varepsilon/k_BT}$ arises purely from the bath's entropy and the smallness of the system compared to the bath — it is not an assumption, it is derived.
+</div>
+</div>
+
+<h2>3. Canonical Partition Function — Explicit Forms</h2>
+
+<h3>Case 1: Continuous Systems</h3>
+<div class="box">
+$$\boxed{Z_c = \frac{1}{h^f}\int d^f q\int d^f p\;e^{-\varepsilon/k_BT}}$$
+where $f$ = total degrees of freedom.
+
+<p>For a single particle in 3D: $f=3$, so $Z_1 = \frac{1}{h^3}\int d^3q\int d^3p\,e^{-\varepsilon/k_BT}$</p>
+
+<table>
+<tr><th>Case</th><th>$Z_N$</th></tr>
+<tr><td>$N$ <strong>distinguishable</strong> particles</td><td>$Z_N = [Z_1]^N$</td></tr>
+<tr><td>$N$ <strong>indistinguishable</strong> particles</td><td>$Z_N = \dfrac{[Z_1]^N}{N!}$</td></tr>
+</table>
+</div>
+
+<h3>Case 2: Discrete Systems</h3>
+<div class="box">
+$$Z_c = \sum_i g_i\,e^{-\beta\varepsilon_i} \quad (\beta = 1/k_BT)$$
+where $g_i$ = degeneracy of the $i$-th energy level.
+
+<p>Probability of system being in the $i$-th energy level:</p>
+$$\boxed{P(\varepsilon_i) = \frac{g_i\,e^{-\beta\varepsilon_i}}{Z_c}}$$
+</div>
+
+<h2>4. Classical Ideal Gas — Canonical Partition Function</h2>
+<div class="box">
+<p><strong>System:</strong> $N$ monoatomic, non-interacting, 3D, non-relativistic, indistinguishable particles in volume $V$. Dispersion: $\varepsilon = p^2/2m$.</p>
+
+<h3>Single-particle partition function $Z_1$</h3>
+$$Z_1 = \frac{1}{h^3}\int d^3q\int d^3p\;e^{-\beta p^2/2m} = \frac{V}{h^3}\int_0^\infty e^{-\beta p^2/2m}\cdot 4\pi p^2\,dp$$
+$$= \frac{4\pi V}{h^3}\int_0^\infty p^2\,e^{-\beta p^2/2m}\,dp$$
+
+Using the standard integral: $\displaystyle\int_0^\infty x^m e^{-\alpha x^n}dx = \frac{1}{n\,\alpha^{(m+1)/n}}\,\Gamma\!\left(\frac{m+1}{n}\right)$
+
+With $m=2$, $n=2$, $\alpha = \beta/2m$:
+$$\int_0^\infty p^2\,e^{-\beta p^2/2m}dp = \frac{1}{2}\left(\frac{\beta}{2m}\right)^{-3/2}\Gamma\!\left(\frac{3}{2}\right) = \frac{1}{2}\left(\frac{2m}{\beta}\right)^{3/2}\frac{\sqrt{\pi}}{2}$$
+
+$$Z_1 = \frac{4\pi V}{h^3}\cdot\frac{1}{2}\left(\frac{2m}{\beta}\right)^{3/2}\frac{\sqrt{\pi}}{2} = \frac{V}{h^3}(2\pi mk_BT)^{3/2}$$
+
+Define the <strong>thermal de Broglie wavelength</strong>:
+$$\lambda_\text{th} = \frac{h}{\sqrt{2\pi mk_BT}}$$
+
+$$\boxed{Z_1 = \frac{V}{\lambda_\text{th}^3}}$$
+
+<h3>$N$-particle partition function (indistinguishable)</h3>
+$$Z_N = \frac{[Z_1]^N}{N!} = \frac{V^N}{\lambda_\text{th}^{3N}\,N!}$$
+$$\boxed{Z_N = \frac{V^N}{N!}\left(\frac{2\pi mk_BT}{h^2}\right)^{3N/2}}$$
+
+This is the canonical partition function for the classical ideal gas. All thermodynamic properties can now be derived from $F = -k_BT\ln Z_N$.
+</div>
+
+<h2>Summary: Key Relations</h2>
+<div class="key">
+<table>
+<tr><th>Quantity</th><th>Relation</th></tr>
+<tr><td>Helmholtz free energy</td><td>$F = -k_BT\ln Z_c$</td></tr>
+<tr><td>Average energy</td><td>$\langle E\rangle = -\dfrac{\partial\ln Z_c}{\partial\beta}$</td></tr>
+<tr><td>Entropy</td><td>$S = -\left(\dfrac{\partial F}{\partial T}\right)_V = k_B\ln Z_c + k_BT\dfrac{\partial\ln Z_c}{\partial T}$</td></tr>
+<tr><td>Pressure</td><td>$P = -\left(\dfrac{\partial F}{\partial V}\right)_T = k_BT\dfrac{\partial\ln Z_c}{\partial V}$</td></tr>
+<tr><td>Chemical potential</td><td>$\mu = \left(\dfrac{\partial F}{\partial N}\right)_T = -k_BT\dfrac{\partial\ln Z_c}{\partial N}$</td></tr>
+</table>
+</div>
+
+<nav style="margin-top:2rem;">
+  <a href="../index.html">← Index</a> |
+  <a href="L18_Microstates_And_Combinatorics.html">← L18</a> |
+  <a href="L20_Classical_Ideal_Gas_Partition_Function.html">L20 →</a>
+</nav>
+</body>
+</html>

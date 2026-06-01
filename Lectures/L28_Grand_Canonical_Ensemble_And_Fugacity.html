@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>L28 – Grand Canonical Ensemble, Fugacity &amp; PYQs</title>
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script>
+(function(){
+  function getPreferredTheme(){
+    try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  function updateToggleButtons(){
+    var isDark = document.documentElement.classList.contains('dark');
+    var label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    var icon = isDark ? '☀' : '🌙';
+    document.querySelectorAll('.theme-toggle').forEach(function(btn){
+      btn.textContent = icon;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
+  var theme = getPreferredTheme();
+  if (theme === 'dark') document.documentElement.classList.add('dark');
+  window.toggleTheme = function(){
+    var isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    updateToggleButtons();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateToggleButtons);
+  } else {
+    updateToggleButtons();
+  }
+})();
+</script>
+<link rel="stylesheet" href="../lectures.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html">← Index</a> |
+  <a href="L27_Ising_Model.html">← L27</a> |
+  <a href="L29_Two_Level_Quantum_System_PYQs.html">L29 →</a>
+  |
+  <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+</nav>
+
+<h1>L28 – Grand Canonical Ensemble, Fugacity &amp; PYQs</h1>
+<p><em>Topics: Grand partition function, fugacity, average energy and particle number in GCE, particle fluctuations, linear potential PYQ, 3D harmonic trap PYQ</em></p>
+
+<h2>1. Grand Canonical Ensemble — Partition Function &amp; Fugacity</h2>
+<div class="box">
+<p>The <strong>grand canonical ensemble</strong> $(T, V, \mu)$ describes an open system exchanging both energy and particles with a reservoir. The grand partition function sums over all particle numbers $N$ and all states:</p>
+
+$$\boxed{Z_{G.C.} = \sum_N z^N\,Z_c(N)}$$
+
+<p>where $Z_c(N)$ is the canonical partition function for exactly $N$ particles, and $z$ is the <strong>fugacity</strong>:</p>
+
+$$\alpha = -\frac{\mu}{k_BT} = -\beta\mu, \qquad z = e^{-\alpha} = e^{\mu\beta} = e^{\mu/k_BT}$$
+$$\ln z = \mu\beta \qquad\Rightarrow\qquad \boxed{\mu = k_BT\ln z}$$
+
+<h3>Physical meaning of fugacity</h3>
+<p>Fugacity (Gibbs-N-Lewis, 1901) is a measure of chemical potential expressed in units of pressure. It directly relates to the tendency of a substance to prefer one phase over another.</p>
+<ul>
+  <li>At fixed $T$ and $P$, each phase of a substance has a different fugacity.</li>
+  <li><strong>The phase with the lowest fugacity is the most thermodynamically stable.</strong></li>
+  <li>Fugacity is a calculated, not directly measured, property — intrinsically related to $\mu$, but easier to handle mathematically.</li>
+</ul>
+
+<p>Applications: (1) Predicting the stable phase of a pure substance. (2) Predicting the equilibrium phase and reaction state of multi-component mixtures at various $T$ and $P$ without laboratory experiments.</p>
+</div>
+
+<h2>2. Average Energy in the Grand Canonical Ensemble</h2>
+<div class="box">
+<div class="derivation">
+$$\langle\varepsilon\rangle = \frac{\displaystyle\sum_N\frac{1}{h^f}\iint \varepsilon\, e^{-\beta(\varepsilon-\mu N)}\,d^fp\,d^fq}{Z_{G.C.}}$$
+
+The grand partition function is: $Z_G = \displaystyle\sum_N\frac{1}{h^f}\iint e^{-\beta(\varepsilon-\mu N)}\,d^fp\,d^fq$
+
+Differentiating $\ln Z_G$ with respect to $\beta$ (treating $\mu$ as constant):
+$$-\frac{\partial\ln Z_G}{\partial\beta} = \frac{\displaystyle\sum_N\frac{1}{h^f}\iint(\varepsilon-\mu N)\,e^{-\beta(\varepsilon-\mu N)}\,d^fp\,d^fq}{Z_G} = \langle\varepsilon\rangle - \mu\langle N\rangle$$
+</div>
+
+$$\boxed{\langle\varepsilon\rangle = -\frac{\partial\ln Z_{G.C.}}{\partial\beta} + \mu\langle N\rangle}$$
+
+<p>Two contributions: the first term (like the canonical result) comes from energy exchange; the second term $\mu\langle N\rangle$ accounts for energy due to changing particle number.</p>
+</div>
+
+<h2>3. Average Number of Particles</h2>
+<div class="box">
+<p>Analogous to $\langle\varepsilon\rangle = -\partial\ln Z_c/\partial\beta$ in the canonical ensemble:</p>
+$$\boxed{\langle N\rangle = -\frac{\partial\ln Z_{G.C.}}{\partial\alpha} = \frac{1}{\beta}\frac{\partial\ln Z_{G.C.}}{\partial\mu}}$$
+</div>
+
+<h2>4. Particle Number Fluctuations</h2>
+<div class="box">
+<p>Analogous to energy fluctuations $(\Delta\varepsilon)^2 = -\partial U/\partial\beta$:</p>
+$$(\Delta N)^2 = \langle N^2\rangle - \langle N\rangle^2 = -\frac{\partial\langle N\rangle}{\partial\alpha}$$
+$$\boxed{(\Delta N)^2 = \frac{1}{\beta}\frac{\partial\langle N\rangle}{\partial\mu}}$$
+</div>
+
+<h2>5. PYQ — Grand Partition Function for 3D Relativistic Gas</h2>
+<div class="problem">
+Consider a system of indistinguishable particles in 3D with energy $\varepsilon = |\vec{p}|c$. The system is at inverse temperature $\beta$, volume $V$, chemical potential $\mu$. Find the grand partition function.
+<br>(a) $\exp\!\left[e^{\beta\mu}\dfrac{8\pi V}{(\beta hc)^3}\right]$ &ensp;
+(b) $e^{\beta\mu}\dfrac{6\pi V}{(\beta hc)^3}$ &ensp;
+(c) $\exp\!\left[e^{\beta\mu}\dfrac{6\pi V}{(\beta hc)^3}\right]$ &ensp;
+(d) $e^{\beta\mu}\dfrac{8\pi V}{(\beta hc)^3}$
+</div>
+<div class="solution">
+<strong>Step 1 — Single-particle canonical partition function (1 particle, spin degeneracy 2):</strong>
+$$Z_c^{(1)} = \frac{2}{h^3}\iint e^{-\beta|\vec{p}|c}\,d^3p\,d^3q = \frac{2V}{h^3}\int_0^\infty e^{-\beta pc}\cdot4\pi p^2\,dp = \frac{8\pi V}{h^3}\int_0^\infty p^2 e^{-\beta pc}\,dp$$
+
+Using $\int_0^\infty p^n e^{-ap}\,dp = n!/a^{n+1}$ with $n=2$, $a=\beta c$:
+$$Z_c^{(1)} = \frac{8\pi V}{h^3}\cdot\frac{2}{(\beta c)^3} = \frac{8\pi V}{(\beta hc)^3}$$
+
+<strong>Step 2 — $N$-particle canonical partition function (indistinguishable):</strong>
+$$Z_c(N) = \frac{\left[Z_c^{(1)}\right]^N}{N!} = \frac{1}{N!}\left[\frac{8\pi V}{(\beta hc)^3}\right]^N$$
+
+<strong>Step 3 — Grand partition function:</strong>
+$$Z_{G.C.} = \sum_{N=0}^\infty e^{\beta\mu N}\cdot\frac{1}{N!}\left[\frac{8\pi V}{(\beta hc)^3}\right]^N = \sum_{N=0}^\infty \frac{1}{N!}\left[e^{\beta\mu}\frac{8\pi V}{(\beta hc)^3}\right]^N = \exp\!\left[e^{\beta\mu}\frac{8\pi V}{(\beta hc)^3}\right]$$
+
+$$\boxed{Z_{G.C.} = \exp\!\left[\frac{8\pi V\,e^{\beta\mu}}{(\beta hc)^3}\right]} \quad\textbf{Answer: (a)}$$
+</div>
+
+<h2>6. PYQ — Linear Confining Potential (CSIR NET June 2011)</h2>
+<div class="problem">
+A particle is confined to the region $x\geq 0$ by a potential $U(x) = U_0 x$. Find the mean position at temperature $T$.<br>
+(a) $k_BT/U_0$ &ensp; (b) $(k_BT)^2/U_0$ &ensp; (c) $\sqrt{k_BT/U_0}$ &ensp; (d) $U_0k_BT$
+</div>
+<div class="solution">
+Total energy: $\varepsilon = p^2/2m + U_0x$.
+
+Since the kinetic and potential parts factorize, the $p$-integrals cancel:
+$$\langle x\rangle = \frac{\displaystyle\int_0^\infty x\,e^{-\beta U_0 x}\,dx}{\displaystyle\int_0^\infty e^{-\beta U_0 x}\,dx} = \frac{1/(\beta U_0)^2}{1/(\beta U_0)} = \frac{1}{\beta U_0}$$
+
+$$\boxed{\langle x\rangle = \frac{k_BT}{U_0}} \quad\textbf{Answer: (a)}$$
+</div>
+
+<h2>7. PYQ — 3D Harmonic Trap (CSIR NET 2013)</h2>
+<div class="problem">
+$N$ classical non-interacting particles of mass $m$ at temperature $T$ are confined by the external potential $\frac{1}{2}Ar^2$ in three dimensions. The internal energy of the system is:<br>
+(a) $3Nk_BT$ &ensp; (b) $\frac{3}{2}Nk_BT$ &ensp; (c) $(2mA)^{3/2}Nk_BT$ &ensp; (d) $N\sqrt{A/m}\ln(k_BT/m)$
+</div>
+<div class="solution">
+Each particle has $\varepsilon = \dfrac{p_x^2+p_y^2+p_z^2}{2m} + \dfrac{1}{2}A(x^2+y^2+z^2)$, which has <strong>6 quadratic terms</strong>.
+
+By the <strong>Equipartition Theorem</strong>: each quadratic term contributes $\frac{1}{2}k_BT$.
+$$U_\text{per particle} = 6\times\frac{1}{2}k_BT = 3k_BT \qquad\Rightarrow\qquad U_\text{total} = \boxed{3Nk_BT} \quad\textbf{Answer: (a)}$$
+
+(Confirmed by explicit calculation: $Z_c \propto \beta^{-3}$, $U = -\partial\ln Z_c/\partial\beta = 3/\beta = 3k_BT$ per particle.)
+</div>
+
+<h2>Summary: Grand Canonical Relations</h2>
+<div class="key">
+<table>
+<tr><th>Quantity</th><th>Relation</th></tr>
+<tr><td>Grand partition function</td><td>$Z_G = \sum_N z^N Z_c(N)$</td></tr>
+<tr><td>Fugacity</td><td>$z = e^{\mu/k_BT}$, $\quad\mu = k_BT\ln z$</td></tr>
+<tr><td>Average energy</td><td>$\langle\varepsilon\rangle = -\partial\ln Z_G/\partial\beta + \mu\langle N\rangle$</td></tr>
+<tr><td>Average particle number</td><td>$\langle N\rangle = (1/\beta)\,\partial\ln Z_G/\partial\mu$</td></tr>
+<tr><td>Particle fluctuation</td><td>$(\Delta N)^2 = (1/\beta)\,\partial\langle N\rangle/\partial\mu$</td></tr>
+</table>
+</div>
+
+<nav style="margin-top:2rem;">
+  <a href="../index.html">← Index</a> |
+  <a href="L27_Ising_Model.html">← L27</a> |
+  <a href="L29_Two_Level_Quantum_System_PYQs.html">L29 →</a>
+</nav>
+</body>
+</html>

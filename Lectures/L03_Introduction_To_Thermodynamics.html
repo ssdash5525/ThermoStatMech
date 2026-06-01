@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>L03 – Introduction to Thermodynamics</title>
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script>
+(function(){
+  function getPreferredTheme(){
+    try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  function updateToggleButtons(){
+    var isDark = document.documentElement.classList.contains('dark');
+    var label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    var icon = isDark ? '☀' : '🌙';
+    document.querySelectorAll('.theme-toggle').forEach(function(btn){
+      btn.textContent = icon;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
+  var theme = getPreferredTheme();
+  if (theme === 'dark') document.documentElement.classList.add('dark');
+  window.toggleTheme = function(){
+    var isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    updateToggleButtons();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateToggleButtons);
+  } else {
+    updateToggleButtons();
+  }
+})();
+</script>
+<link rel="stylesheet" href="../lectures.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html">← Index</a>
+  |
+  <a href="L02_Maxwell_Boltzmann_Speed_Distribution.html">← L02</a>
+  |
+  <a href="L04_Work_Done_And_First_Law.html">L04 →</a>
+  |
+  <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+</nav>
+
+<h1>Lecture 3 – Introduction to Thermodynamics</h1>
+<p><em>CSIR NET Physical Science — Thermodynamics, Stats &amp; KTG</em></p>
+
+<!-- ===================== SECTION 1 ===================== -->
+<h2>1. System and Surroundings</h2>
+
+<div class="note">
+<ul>
+  <li><strong>System:</strong> The object or part of the universe under study.</li>
+  <li><strong>Surroundings:</strong> Everything outside the system that can interact with it.</li>
+  <li><strong>Universe:</strong> System + Surroundings.</li>
+</ul>
+</div>
+
+<p><em>[Diagram: A circle labeled "System (Study)" inside a rectangle labeled "Surrounding". Together they form the Universe.]</em></p>
+
+<!-- ===================== SECTION 2 ===================== -->
+<h2>2. Equilibrium</h2>
+
+<div class="note">
+<strong>Definition:</strong> If there is no change in the properties of a system with respect to time, the system is said to be in <em>equilibrium</em>.
+</div>
+
+<h3>Types of Equilibrium</h3>
+
+<div class="note">
+<ol>
+  <li>
+    <strong>Mechanical Equilibrium:</strong> Pressure does not change with time.<br>
+    <em>[Diagram: Two chambers separated by a movable piston. Both sides have pressure $P$, volumes $V_1$ and $V_2$. At mechanical equilibrium the piston is stationary.]</em>
+  </li>
+  <li>
+    <strong>Thermal Equilibrium:</strong> Temperature does not change with time.
+  </li>
+  <li>
+    <strong>Chemical Equilibrium:</strong> No net chemical reaction takes place; chemical composition does not change with time.<br>
+    <ul>
+      <li>Irreversible: $A + B \rightarrow C$ (1 mol + 1 mol → 1 mol, reaction goes only forward)</li>
+      <li>Reversible: $A + B \rightleftharpoons C$ (forward and reverse reactions both occur)</li>
+    </ul>
+    <em>[Diagram: Graph of concentration vs time for reversible reaction. Concentrations of A and B start high and decrease; concentration of C starts at zero and increases. All three curves level off at constant values — this is chemical equilibrium.]</em>
+  </li>
+  <li>
+    <strong>Thermodynamic Equilibrium:</strong> All three equilibria (mechanical + thermal + chemical) are simultaneously satisfied.
+  </li>
+</ol>
+</div>
+
+<h3>States of a System</h3>
+
+<table>
+  <tr><th>State</th><th>Description</th></tr>
+  <tr><td><strong>Thermodynamic Equilibrium</strong></td><td>All three equilibria (1)+(2)+(3) satisfied simultaneously</td></tr>
+  <tr><td><strong>Non-Thermodynamic Equilibrium</strong></td><td>At least one and at most two equilibria are NOT satisfied</td></tr>
+  <tr><td><strong>Non-Equilibrium</strong></td><td>All three equilibria are not satisfied</td></tr>
+</table>
+
+<!-- ===================== SECTION 3 ===================== -->
+<h2>3. Thermodynamic Variables and Equation of State</h2>
+
+<div class="note">
+<strong>Thermodynamic Variables / Functions:</strong> Variables with which the state of a system is described: $P, V, T, n$.
+<br><br>
+The relationship between these variables is called the <strong>Equation of State</strong>.
+</div>
+
+<div class="result">
+$$PV = nRT \quad \text{(Equation of State for Ideal Gas)}$$
+</div>
+
+<!-- ===================== SECTION 4 ===================== -->
+<h2>4. Types of Systems</h2>
+
+<table>
+  <tr><th>System Type</th><th>Exchange of Matter</th><th>Exchange of Energy</th></tr>
+  <tr><td><strong>Open System</strong></td><td>✓ Yes</td><td>✓ Yes</td></tr>
+  <tr><td><strong>Closed System</strong></td><td>✗ No</td><td>✓ Yes</td></tr>
+  <tr><td><strong>Isolated System</strong></td><td>✗ No</td><td>✗ No</td></tr>
+</table>
+
+<!-- ===================== SECTION 5 ===================== -->
+<h2>5. State Functions vs Path Functions</h2>
+
+<h3>State Functions</h3>
+<div class="note">
+Functions whose values depend only on the <em>initial and final state</em> of the system, and <strong>not</strong> on the path followed between the two states.
+<br><br>
+<strong>Examples:</strong> Entropy ($S$), Internal Energy ($U$), Enthalpy ($H$), Gibbs Free Energy ($G$), Helmholtz Free Energy ($F$).
+<br><br>
+Key result: $\Delta U = C_V \Delta T$ (path-independent)
+</div>
+
+<p><em>[Diagram: PV graph showing two states $(P_1, V_1, T)$ and $(P_2, V_2, T)$ connected by multiple different curved paths. Regardless of which path is taken, $\Delta U$ is the same — it only depends on the endpoints, not the route.]</em></p>
+
+<h3>Path Functions</h3>
+<div class="note">
+Functions whose value <em>depends on the path followed</em> between the two states.
+<br><br>
+<strong>Examples:</strong> Work done ($W$), Heat ($Q$).
+</div>
+
+<p><em>[Diagram: PV graph showing two different paths from state 1 to state 2. The area under each path (= work done) is different, illustrating that work is a path function.]</em></p>
+
+<!-- ===================== SECTION 6 ===================== -->
+<h2>6. Extensive and Intensive Variables</h2>
+
+<h3>Extensive Variables</h3>
+<div class="note">
+Depend on the <em>size</em> of the system or the <em>amount of matter</em> present inside the system. They are <strong>additive</strong> in nature.
+<br><br>
+<strong>Examples:</strong> Volume, Mass, Number of particles, Heat Capacity ($C$), Internal Energy ($U$), Enthalpy ($H$), Entropy ($S$), Helmholtz free energy ($F$), Gibbs free energy ($G$).
+</div>
+
+<h3>Intensive Variables</h3>
+<div class="note">
+Do <em>not</em> depend on the size of the system or amount of matter inside it.
+<br><br>
+<strong>Examples:</strong> Specific heat capacity, Latent heat, Molar heat capacity, Density, Pressure ($P$), Temperature ($T$), Chemical potential ($\mu$), Melting &amp; boiling point, Refractive index.
+</div>
+
+<div class="note">
+<strong>Important Rule:</strong> The ratio of two extensive quantities is always an <strong>intensive</strong> quantity.
+<br><br>
+Examples:
+<ul>
+  <li>Density $= \dfrac{\text{mass (ext.)}}{\text{volume (ext.)}} \Rightarrow$ Intensive</li>
+  <li>Pressure $= \dfrac{F\text{ (ext.)}}{A\text{ (ext.)}} \Rightarrow$ Intensive</li>
+  <li>Specific heat $s = \dfrac{Q\text{ (ext.)}}{m\,\Delta T\text{ (ext.)}} \Rightarrow$ Intensive</li>
+  <li>Molar heat capacity $C_m = \dfrac{Q\text{ (ext.)}}{n\,\Delta T\text{ (ext.)}} \Rightarrow$ Intensive</li>
+  <li>Latent heat $L = \dfrac{Q\text{ (ext.)}}{m\text{ (ext.)}} \Rightarrow$ Intensive</li>
+</ul>
+</div>
+
+<p><em>[Thought experiment on gravitational acceleration $g$: Three scenarios — elephant of mass $M_1$ standing on a platform of height $h$, a mass $M_2$ on another platform, and both $M_1+M_2$ together. The free-fall formula $h = \tfrac{1}{2}gt^2 \Rightarrow t = \sqrt{2h/g}$. Since $g = 9.8\text{ m/s}^2$ is the same for all masses, $g$ is independent of mass and hence an <strong>intensive</strong> quantity (ratio of force to mass — both extensive).]</em></p>
+
+<!-- ===================== SECTION 7 ===================== -->
+<h2>7. Zeroth Law of Thermodynamics (Temperature Concept)</h2>
+
+<div class="note">
+<strong>Zeroth Law:</strong> If two systems A and B are each in thermal equilibrium with a third system C, then A and B are in thermal equilibrium with each other.
+<br><br>
+<em>Consequence:</em> The <strong>lowest temperature</strong> of the universe (absolute zero) is independent of the substance or material used to measure it. This is a universal quantity.
+<br><br>
+<em>[Diagram: Objects A and B connected via C. If $T_A > T_B$, heat flows from A to B through C until equilibrium. The conclusion — that the lowest achievable temperature is material-independent — is established by contradiction: if it were material-dependent, one could always find a colder material, leading to an infinite regress.]</em>
+</div>
+
+<!-- ===================== SECTION 8 ===================== -->
+<h2>8. Heat Capacity</h2>
+
+<div class="note">
+<strong>Heat Capacity ($C$):</strong> The amount of heat given to a system to raise its temperature by 1°C or 1 K.
+$$Q = C\,\Delta T$$
+$$C = \frac{Q}{\Delta T} \quad \left(\frac{\text{J}}{\text{K}} \text{ or } \frac{\text{cal}}{°\text{C}}\right)$$
+<p>Note: $1\text{ cal} = 4.18\text{ J}$</p>
+<p>$C$ has two forms: $C_p$ (at constant pressure) and $C_V$ (at constant volume).</p>
+</div>
+
+<h3>Specific Heat Capacity ($s$)</h3>
+<div class="note">
+The amount of heat supplied to <strong>1 g</strong> (or 1 kg) of a substance to raise its temperature by 1°C (or 1 K).
+$$Q = ms\,\Delta T \implies s = \frac{Q}{m\,\Delta T} \quad \left(\frac{\text{cal}}{\text{g}\cdot°\text{C}}\right)$$
+<p>Since $s = \dfrac{Q(\text{ext.})}{m(\text{ext.})\cdot\Delta T} \Rightarrow$ <strong>Intensive</strong> quantity.</p>
+</div>
+
+<h3>Molar Heat Capacity ($C_m$)</h3>
+<div class="note">
+The amount of heat supplied to <strong>1 mole</strong> of a substance to raise its temperature by 1°C or 1 K.
+$$Q = nC_m\,\Delta T \implies C_m = \frac{Q}{n\,\Delta T}$$
+$$C = nC_m \quad \Rightarrow \quad C_m = \frac{C}{n}$$
+<p>Two types: $C_{V,m}$ (constant volume) and $C_{p,m}$ (constant pressure).</p>
+<p>$C_m$ is an <strong>intensive</strong> quantity (ratio of two extensive quantities).</p>
+</div>
+
+<h3>Latent Heat ($L$)</h3>
+<div class="note">
+The amount of heat given to 1 g or 1 kg of a substance to <strong>change its phase</strong> at constant temperature and pressure (no temperature change during phase transition).
+$$L = \frac{Q}{m} \quad \Rightarrow \quad \text{Intensive quantity}$$
+</div>
+
+</body>
+</html>

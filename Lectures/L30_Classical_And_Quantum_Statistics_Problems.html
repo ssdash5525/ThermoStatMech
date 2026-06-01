@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>L30 – Most Probable Distribution, Distribution Functions &amp; Ideal Bose Gas</title>
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script>
+(function(){
+  function getPreferredTheme(){
+    try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  function updateToggleButtons(){
+    var isDark = document.documentElement.classList.contains('dark');
+    var label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    var icon = isDark ? '☀' : '🌙';
+    document.querySelectorAll('.theme-toggle').forEach(function(btn){
+      btn.textContent = icon;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
+  var theme = getPreferredTheme();
+  if (theme === 'dark') document.documentElement.classList.add('dark');
+  window.toggleTheme = function(){
+    var isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    updateToggleButtons();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateToggleButtons);
+  } else {
+    updateToggleButtons();
+  }
+})();
+</script>
+<link rel="stylesheet" href="../lectures.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html">← Index</a> |
+  <a href="L29_Two_Level_Quantum_System_PYQs.html">← L29</a> |
+  <a href="L31_Bose_Einstein_Condensation.html">L31 →</a>
+  |
+  <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+</nav>
+
+<h1>L30 – Most Probable Distribution, Distribution Functions &amp; Ideal Bose Gas</h1>
+<p><em>Topics: MB most probable distribution via Lagrange multipliers, general f(ε) for MB/BE/FD, classical limit, ideal Bose-Einstein gas, density of states, degeneracy regimes, two-mode QHO PYQ</em></p>
+
+<h2>1. PYQ — Two-Mode QHO (CSIR NET June 2012)</h2>
+<div class="problem">
+A system has two normal modes of vibration with frequencies $\omega_1 = \omega$ and $\omega_2 = 2\omega$. What is the probability that at temperature $T$ the system has energy less than $4\hbar\omega$? (Let $x = e^{-\beta\hbar\omega}$ and $Z$ be the partition function.)
+<br>(a) $x^{3/2}(x+2x^2)/Z$ &ensp; (b) $x^{3/2}(1+x+x^2)/Z$ &ensp; (c) $x^{3/2}(1+2x^2)/Z$ &ensp; (d) $x^{3/2}(1+x+2x^2)/Z$
+</div>
+<div class="solution">
+<div class="derivation">
+Energy: $\varepsilon = \left(n_1+\tfrac{1}{2}\right)\hbar\omega + \left(n_2+\tfrac{1}{2}\right)2\hbar\omega = \hbar\omega\!\left(n_1 + 2n_2 + \frac{3}{2}\right)$
+
+Condition $\varepsilon < 4\hbar\omega$: $n_1 + 2n_2 + \frac{3}{2} < 4 \Rightarrow n_1 + 2n_2 \leq 2$
+
+<table>
+<tr><th>$(n_1,n_2)$</th><th>$n_1+2n_2$</th><th>Energy $\varepsilon$</th><th>Degeneracy</th></tr>
+<tr><td>$(0,0)$</td><td>$0$</td><td>$\tfrac{3}{2}\hbar\omega$</td><td>1</td></tr>
+<tr><td>$(1,0)$</td><td>$1$</td><td>$\tfrac{5}{2}\hbar\omega$</td><td>1</td></tr>
+<tr><td>$(2,0)$</td><td>$2$</td><td>$\tfrac{7}{2}\hbar\omega$</td><td rowspan="2">2 (combined)</td></tr>
+<tr><td>$(0,1)$</td><td>$2$</td><td>$\tfrac{7}{2}\hbar\omega$</td></tr>
+</table>
+
+$$P(\varepsilon < 4\hbar\omega) = \frac{1\cdot e^{-3\beta\hbar\omega/2} + 1\cdot e^{-5\beta\hbar\omega/2} + 2\cdot e^{-7\beta\hbar\omega/2}}{Z} = \frac{x^{3/2} + x^{5/2} + 2x^{7/2}}{Z}$$
+</div>
+$$\boxed{P = \frac{x^{3/2}(1+x+2x^2)}{Z}} \quad\textbf{Answer: (d)}$$
+</div>
+
+<h2>2. Most Probable Distribution — Derivation for MB Statistics</h2>
+<div class="box">
+<p>The most probable distribution is the one that maximises $\Omega_{M.B.} = N!\prod_i g_i^{n_i}/n_i!$ subject to $\sum_i n_i = N$ and $\sum_i n_i\varepsilon_i = E$ (fixed).</p>
+
+<h3>Taking the variation</h3>
+<div class="derivation">
+$$\ln\Omega_{M.B.} = \ln N! + \sum_i(n_i\ln g_i - \ln n_i!)$$
+
+Applying Stirling ($\ln n_i! \approx n_i\ln n_i - n_i$):
+$$\ln\Omega_{M.B.} = N\ln N - N + \sum_i(n_i\ln g_i - n_i\ln n_i + n_i) = N\ln N + \sum_i(n_i\ln g_i - n_i\ln n_i)$$
+
+(The $-N + \sum_i n_i = 0$ terms cancel.) Taking the variation:
+$$\delta(\ln\Omega_{M.B.}) = \sum_i\left(\ln g_i - 1 - \ln n_i\right)\delta n_i = -\sum_i\left(\ln\frac{n_i}{g_i} + 1\right)\delta n_i$$
+</div>
+
+<h3>Lagrange's method of undetermined multipliers</h3>
+<p>To relax the constraints $\sum_i n_i = N$ (multiplier $\alpha$) and $\sum_i\varepsilon_i n_i = E$ (multiplier $\beta$), set:</p>
+$$\delta(\ln\Omega_{M.B.}) = 0 \;\Rightarrow\; \sum_i\left(\ln\frac{n_i}{g_i} + \alpha + \beta\varepsilon_i\right)\delta n_i = 0$$
+
+Since the $\delta n_i$ are independent, each bracket must vanish:
+$$\ln\frac{n_i}{g_i} = -(\alpha + \beta\varepsilon_i) \;\Rightarrow\; \frac{n_i}{g_i} = e^{-(\alpha+\beta\varepsilon_i)}$$
+
+Identifying $\alpha = -\mu/k_BT = -\beta\mu$:
+$$\boxed{f_{M.B.}(\varepsilon_i) = \frac{n_i}{g_i} = \frac{1}{e^{\beta(\varepsilon_i-\mu)}}}$$
+</div>
+
+<h2>3. All Three Distribution Functions</h2>
+<div class="box">
+<p>Analogous derivations for BE and FD give:</p>
+<table>
+<tr><th>Statistics</th><th>Most probable distribution $f(\varepsilon_i)$</th></tr>
+<tr><td>Maxwell-Boltzmann (MB)</td><td>$f_{M.B.} = \dfrac{1}{e^{\beta(\varepsilon_i-\mu)}}$</td></tr>
+<tr><td>Bose-Einstein (BE)</td><td>$f_{B.E.} = \dfrac{1}{e^{\beta(\varepsilon_i-\mu)}-1}$</td></tr>
+<tr><td>Fermi-Dirac (FD)</td><td>$f_{F.D.} = \dfrac{1}{e^{\beta(\varepsilon_i-\mu)}+1}$</td></tr>
+</table>
+
+<div class="key">
+<strong>Unified form:</strong> $f(\varepsilon_i) = \dfrac{n_i}{g_i} = \dfrac{1}{e^{\beta(\varepsilon_i-\mu)} + a}$ where:
+$a = 0$ (MB), $a = +1$ (FD), $a = -1$ (BE).
+</div>
+</div>
+
+<h2>4. Classical Limit of Quantum Distributions</h2>
+<div class="box">
+<p>When $g_i \gg n_i$ (many more available states than particles — low occupancy), the $\pm 1$ in the BE/FD denominators becomes negligible:</p>
+$$\frac{g_i}{n_i} = e^{(\alpha+\beta\varepsilon_i)} \pm 1 \approx e^{(\alpha+\beta\varepsilon_i)} \;\Rightarrow\; \frac{n_i}{g_i} \approx \frac{1}{e^{\beta(\varepsilon_i-\mu)}} \quad\text{(classical/MB)}$$
+
+<div class="result">
+At sufficiently high energies (or high $T$, low density): $f_{B.E.} \approx f_{M.B.} \approx f_{F.D.}$<br>
+At low energies: $\boxed{f_{B.E.} > f_{M.B.} > f_{F.D.}}$<br>
+Bosons tend to cluster; fermions are suppressed by the Pauli exclusion.
+</div>
+</div>
+
+<h2>5. Ideal Bose-Einstein Gas</h2>
+<div class="box">
+<p>BE distribution written in terms of fugacity $z = e^{-\alpha} = e^{\mu\beta}$:</p>
+$$\frac{n_i}{g_i} = \frac{1}{e^{\beta\varepsilon_i}/z - 1}$$
+
+<h3>Constraint on fugacity from ground state ($\varepsilon_0 = 0$)</h3>
+$$\frac{n_0}{g_0} = \frac{1}{1/z - 1} \geq 0 \;\Rightarrow\; \frac{1}{z} \geq 1 \;\Rightarrow\; \boxed{0 < z \leq 1}$$
+<p>$z$ is the <strong>degeneracy parameter</strong>. Since $\alpha = -\beta\mu \geq 0$, we have $\mu \leq 0$ for an ideal Bose gas. (Bosons always have negative or zero chemical potential.)</p>
+</div>
+
+<h2>6. Density of States &amp; Number Density</h2>
+<div class="box">
+<p>For a 3D non-relativistic Bose gas with spin degeneracy $g_s$:</p>
+$$g(\varepsilon) = \frac{d\Omega}{d\varepsilon} = \frac{g_s\,2\pi V(2m)^{3/2}}{h^3}\,\varepsilon^{1/2}$$
+
+<p>Number density $n = N/V$:</p>
+$$n = \int_0^\infty g(\varepsilon)\,f(\varepsilon)\,d\varepsilon = \frac{g_s\,2\pi V(2m)^{3/2}}{h^3}\int_0^\infty\frac{\varepsilon^{1/2}\,d\varepsilon}{e^{(\alpha+\beta\varepsilon)}-1}$$
+
+Substituting $\beta\varepsilon = x$, $d\varepsilon = k_BT\,dx$:
+$$\boxed{n = \frac{g_s V}{h^3}(2\pi mk_BT)^{3/2}\,\Sigma_1}$$
+
+where $\Sigma_1 = \dfrac{2}{\sqrt{\pi}}\displaystyle\int_0^\infty\!\frac{x^{1/2}\,dx}{e^{(\alpha+x)}-1} = \sum_{r=1}^\infty\frac{z^r}{r^{3/2}}$ is the <strong>Bose-Einstein function</strong>.
+</div>
+
+<h2>7. Two Limiting Cases</h2>
+<div class="box">
+<table>
+<tr><th>Regime</th><th>$z$</th><th>$\Sigma_1$</th><th>$n$</th></tr>
+<tr><td>Quantum ($z\to1$, BEC onset)</td><td>$z_\text{max}=1$</td><td>$\Sigma_1 = 2.61$</td><td>$n = \dfrac{2.61\,g_s V}{h^3}(2\pi mk_BT)^{3/2}$</td></tr>
+<tr><td>Classical ($z\ll 1$)</td><td>$z\ll 1$</td><td>$\Sigma_1 \approx z$</td><td>$n = \dfrac{g_s V}{h^3}(2\pi mk_BT)^{3/2}\,z$</td></tr>
+</table>
+
+<p>In the classical limit: $n/V = z/\lambda_\text{th}^3$, so $\lambda_\text{th}^3(n/V) = z$. This ties the fugacity directly to the ratio of thermal wavelength to inter-particle volume.</p>
+</div>
+
+<h2>8. Degeneracy Regimes</h2>
+<div class="key">
+<table>
+<tr><th>Regime</th><th>Condition</th><th>$z$</th><th>Physics</th></tr>
+<tr><td>Non-degenerate</td><td>$\lambda_\text{th} \ll (V/n)^{1/3}$</td><td>$z\ll 1$</td><td>Classical ideal gas (MB statistics valid)</td></tr>
+<tr><td>Weakly degenerate</td><td>$\lambda_\text{th} \approx (V/n)^{1/3}$</td><td>$z\approx 1$</td><td>Just entering quantum regime</td></tr>
+<tr><td>Strongly degenerate</td><td>$\lambda_\text{th} > (V/n)^{1/3}$</td><td>$z\to 1$</td><td>Quantum (BEC for bosons; Fermi sea for fermions)</td></tr>
+</table>
+</div>
+
+<nav style="margin-top:2rem;">
+  <a href="../index.html">← Index</a> |
+  <a href="L29_Two_Level_Quantum_System_PYQs.html">← L29</a> |
+  <a href="L31_Bose_Einstein_Condensation.html">L31 →</a>
+</nav>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>L17 – Microcanonical Ensemble &amp; Phase Space</title>
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script>
+(function(){
+  function getPreferredTheme(){
+    try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  function updateToggleButtons(){
+    var isDark = document.documentElement.classList.contains('dark');
+    var label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    var icon = isDark ? '☀' : '🌙';
+    document.querySelectorAll('.theme-toggle').forEach(function(btn){
+      btn.textContent = icon;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
+  var theme = getPreferredTheme();
+  if (theme === 'dark') document.documentElement.classList.add('dark');
+  window.toggleTheme = function(){
+    var isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    updateToggleButtons();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateToggleButtons);
+  } else {
+    updateToggleButtons();
+  }
+})();
+</script>
+<link rel="stylesheet" href="../lectures.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html">← Index</a> |
+  <a href="L16_Entropy_In_Statistical_Mechanics.html">← L16</a> |
+  <a href="L18_Microstates_And_Combinatorics.html">L18 →</a>
+  |
+  <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+</nav>
+
+<h1>L17 – Microcanonical Ensemble &amp; Phase Space</h1>
+<p><em>Topics: Chemical equilibrium, phase space, quantization of phase space, microstates Ω in 1D/2D/3D, density of states, occupation probability</em></p>
+
+<h2>1. Chemical Equilibrium (conclusion from L16)</h2>
+<div class="box">
+<p>For two subsystems separated by a conducting, non-rigid, permeable wall ($N, V, \varepsilon$ all exchange), with $N_1 + N_2 = N = $ const:</p>
+$$\frac{d\Omega}{dN_1} = 0 \quad\Rightarrow\quad \Omega_2\frac{d\Omega_1}{dN_1} = \Omega_1\frac{d\Omega_2}{dN_2}$$
+$$\Rightarrow \left(\frac{\partial S_2}{\partial N_2}\right)_{E,V} = \left(\frac{\partial S_1}{\partial N_1}\right)_{E,V}$$
+<p>From $TdS = dU + PdV - \mu\,dN$: $\left(\frac{\partial S}{\partial N}\right)_{U,V} = -\mu/T$</p>
+$$\Rightarrow \frac{\mu_2}{T_2} = \frac{\mu_1}{T_1} \quad\xrightarrow{T_1=T_2}\quad \boxed{\mu_1 = \mu_2} \quad\text{(Chemical Equilibrium)}$$
+<div class="result">The act of exchanging particles is to equalise the chemical potential.</div>
+</div>
+
+<h2>2. Phase Space</h2>
+<div class="box">
+<p>For a 1D particle: <strong>phase space</strong> is the 2D space of coordinates $(x, p_x)$. The state of the particle at any instant is a point in phase space; the time evolution is a trajectory.</p>
+
+<div class="example">
+<strong>Problem: Phase space trajectory of a 1D classical harmonic oscillator</strong><br>
+Energy: $\varepsilon = \frac{p_x^2}{2m} + \frac{1}{2}Kx^2$<br>
+Rearranging: $\frac{p_x^2}{2m\varepsilon} + \frac{x^2}{2\varepsilon/K} = 1$ (equation of an ellipse)<br>
+Semi-axes: $a = \sqrt{2m\varepsilon}$ (momentum axis), $b = \sqrt{2\varepsilon/K}$ (position axis)<br>
+$$\text{Phase space area} = \pi ab = \pi\sqrt{2m\varepsilon}\cdot\sqrt{\frac{2\varepsilon}{K}} = 2\pi\varepsilon\sqrt{\frac{m}{K}}$$
+$$\boxed{\text{Area} = \frac{2\pi\varepsilon}{\omega}} \quad \text{where } \omega = \sqrt{K/m}$$
+</div>
+</div>
+
+<h2>3. Quantization of Phase Space</h2>
+<div class="box">
+<p>From the Heisenberg uncertainty principle, the minimum cell size in phase space is set by Planck's constant:</p>
+$$\Delta x\,\Delta p \geq \hbar \quad\Rightarrow\quad \Delta x\,\Delta p = h \quad\text{(one quantum state per cell)}$$
+<p>A narrow strip in $(x,p)$ phase space of width $h$ in the $p$ direction contains exactly one quantum state per length $h$.</p>
+</div>
+
+<h2>4. Counting Microstates — $\Omega$ in Phase Space</h2>
+<div class="box">
+<p>The number of accessible microstates up to energy $\varepsilon$ is the total phase space volume divided by the cell size $h^f$ (where $f$ = degrees of freedom per particle, $= $ dimension here):</p>
+
+<table>
+<tr><th>Dimension</th><th>Formula</th></tr>
+<tr><td>1D</td><td>$\Omega_{1D} = \dfrac{\displaystyle\int dq\displaystyle\int dp}{h}$</td></tr>
+<tr><td>2D</td><td>$\Omega_{2D} = \dfrac{\displaystyle\int d^2q\displaystyle\int d^2p}{h^2}$</td></tr>
+<tr><td>3D</td><td>$\Omega_{3D} = \dfrac{\displaystyle\int d^3q\displaystyle\int d^3p}{h^3}$</td></tr>
+</table>
+
+<p>For particles with spin $s$, include spin degeneracy $g_s = 2s+1$: $\Omega = g_s \dfrac{\int d^f q\int d^f p}{h^f}$</p>
+</div>
+
+<h2>5. Explicit Results for Free Particles</h2>
+
+<h3>1D Non-Relativistic Free Particle (box of length $L$)</h3>
+<div class="box">
+$$\varepsilon = \frac{p^2}{2m} \Rightarrow p = \pm\sqrt{2m\varepsilon}$$
+$$\Omega_{1D} = \frac{\int_0^L dq \int_{-\sqrt{2m\varepsilon}}^{+\sqrt{2m\varepsilon}} dp}{h} = \frac{L \cdot 2\sqrt{2m\varepsilon}}{h}$$
+$$\boxed{\Omega_{1D} = \frac{2L\sqrt{2m\varepsilon}}{h}}$$
+</div>
+
+<h3>1D Relativistic Free Particle</h3>
+<div class="box">
+$$\varepsilon = pc \Rightarrow p = \frac{\varepsilon}{c}; \quad p = \pm\frac{\varepsilon}{c}$$
+$$\boxed{\Omega_{1D} = \frac{2L\varepsilon}{hc}} \propto \varepsilon$$
+</div>
+
+<h3>2D Non-Relativistic Free Particle (area $A$)</h3>
+<div class="box">
+$$\Omega_{2D} = \frac{A\int 2\pi p\,dp}{h^2} = \frac{\pi A p^2}{h^2} = \frac{\pi A (2m\varepsilon)}{h^2}$$
+$$\boxed{\Omega_{2D} = \frac{2\pi m A \varepsilon}{h^2}} \propto \varepsilon$$
+</div>
+
+<h3>2D Relativistic Free Particle</h3>
+<div class="box">
+$$p = \varepsilon/c \Rightarrow \Omega_{2D} = \frac{\pi A p^2}{h^2} = \frac{\pi A \varepsilon^2}{h^2 c^2}$$
+$$\boxed{\Omega_{2D} = \frac{\pi A\varepsilon^2}{h^2c^2}} \propto \varepsilon^2$$
+</div>
+
+<h3>3D Non-Relativistic Free Particle (volume $V$)</h3>
+<div class="box">
+$$\Omega_{3D} = \frac{V\int 4\pi p^2\,dp}{h^3} = \frac{4\pi V p^3}{3h^3}\bigg|_{p=\sqrt{2m\varepsilon}}$$
+$$\boxed{\Omega_{3D} = \frac{4\pi V(2m\varepsilon)^{3/2}}{3h^3}} \propto \varepsilon^{3/2}$$
+</div>
+
+<h3>3D Relativistic Free Particle</h3>
+<div class="box">
+$$p = \varepsilon/c \Rightarrow \Omega_{3D} = \frac{4\pi V p^3}{3h^3} = \frac{4\pi V \varepsilon^3}{3h^3c^3}$$
+$$\boxed{\Omega_{3D} = \frac{4\pi V\varepsilon^3}{3h^3c^3}} \propto \varepsilon^3$$
+</div>
+
+<h2>6. General Formula</h2>
+<div class="box">
+<p>For a $d$-dimensional space with position volume $x^d$:</p>
+$$\Omega_d = \frac{x^d \cdot \pi^{d/2} \cdot p^d}{\left(\frac{d}{2}\right)!\, h^d}$$
+
+<p>For a general dispersion relation $\varepsilon = ap^s$ (where $a$ = const, $s$ = power):</p>
+$$p = \left(\frac{\varepsilon}{a}\right)^{1/s} \Rightarrow \Omega_d \propto \varepsilon^{d/s}$$
+
+<div class="key">
+<strong>Trick:</strong> $\Omega_d \propto \varepsilon^{d/s}$ — just remember $d$ = dimension, $s$ = power in dispersion relation.
+</div>
+
+<p>Verification:</p>
+<ul>
+  <li>2D, non-rel ($\varepsilon = p^2/2m$, $s=2$): $\Omega \propto \varepsilon^{2/2} = \varepsilon$ ✓</li>
+  <li>2D, rel ($\varepsilon = pc$, $s=1$): $\Omega \propto \varepsilon^{2/1} = \varepsilon^2$ ✓</li>
+  <li>3D, non-rel: $\Omega \propto \varepsilon^{3/2}$ ✓</li>
+  <li>3D, rel: $\Omega \propto \varepsilon^{3/1} = \varepsilon^3$ ✓</li>
+</ul>
+</div>
+
+<h2>7. Density of States</h2>
+<div class="box">
+<p>The <strong>density of states</strong> $g(\varepsilon)$ or $D(\varepsilon)$ is the number of microstates per unit energy:</p>
+$$g(\varepsilon) = D(\varepsilon) = \frac{d\Omega}{d\varepsilon}$$
+
+<p>Since $\Omega_d \propto \varepsilon^{d/s}$:</p>
+$$\boxed{g(\varepsilon) \propto \varepsilon^{d/s - 1}} \quad\text{(general trick)}$$
+
+<table>
+<tr><th>System</th><th>$\Omega$</th><th>$g(\varepsilon)$</th></tr>
+<tr><td>1D non-rel</td><td>$\propto\varepsilon^{1/2}$</td><td>$\propto\varepsilon^{-1/2}$ (decreasing)</td></tr>
+<tr><td>1D rel</td><td>$\propto\varepsilon^1$</td><td>$\propto\varepsilon^0 = $ const</td></tr>
+<tr><td>2D non-rel</td><td>$\propto\varepsilon^1$</td><td>$\propto\varepsilon^0 = $ const</td></tr>
+<tr><td>2D rel</td><td>$\propto\varepsilon^2$</td><td>$\propto\varepsilon^1$ (linear)</td></tr>
+<tr><td>3D non-rel</td><td>$\propto\varepsilon^{3/2}$</td><td>$\propto\varepsilon^{1/2}$ (increasing)</td></tr>
+<tr><td>3D rel</td><td>$\propto\varepsilon^3$</td><td>$\propto\varepsilon^2$ (quadratic)</td></tr>
+</table>
+</div>
+
+<h2>8. Occupation Probability and Concentration</h2>
+<div class="box">
+<p>The number concentration (particles per volume) is:</p>
+$$n = \int D(\varepsilon)\, f(\varepsilon)\, d\varepsilon$$
+<p>where $D(\varepsilon)$ is the density of states and $f(\varepsilon)$ is the <strong>occupation probability</strong>:</p>
+$$f(\varepsilon) = \frac{1}{e^{(\varepsilon - \mu)/k_BT} \pm a}$$
+<ul>
+  <li>$a = 1$: Fermi-Dirac statistics (fermions, half-integer spin)</li>
+  <li>$a = -1$: Bose-Einstein statistics (bosons, integer spin)</li>
+  <li>$a = 0$: Maxwell-Boltzmann statistics (classical, high-T limit)</li>
+</ul>
+</div>
+
+<h2>Practice Problem</h2>
+<div class="example">
+<strong>An isolated system consists of two weakly interacting spin-½ particles 'A' and 'B' placed in a magnetic field $B'$. Find the number of microstates, allowed macrostates, and energy of each state.</strong><br><br>
+<p>For each spin-½ particle in field $B'$:</p>
+<ul>
+  <li>Up spin ($\uparrow$): $\varepsilon = -\mu_B B'$</li>
+  <li>Down spin ($\downarrow$): $\varepsilon = +\mu_B B'$</li>
+</ul>
+<p>Each particle has 2 states, so total microstates $= 2 \times 2 = 4$:</p>
+<table>
+<tr><th>Macrostate</th><th>Microstates</th><th>$\Omega$</th><th>Total Energy</th></tr>
+<tr><td>Both up ($\uparrow\uparrow$)</td><td>A↑B↑</td><td>1</td><td>$-2\mu_B B'$</td></tr>
+<tr><td>One up, one down</td><td>A↑B↓ , A↓B↑</td><td>2</td><td>0</td></tr>
+<tr><td>Both down ($\downarrow\downarrow$)</td><td>A↓B↓</td><td>1</td><td>$+2\mu_B B'$</td></tr>
+</table>
+<p>Total microstates = 4, Total macrostates = 3.</p>
+</div>
+
+<nav style="margin-top:2rem;">
+  <a href="../index.html">← Index</a> |
+  <a href="L16_Entropy_In_Statistical_Mechanics.html">← L16</a> |
+  <a href="L18_Microstates_And_Combinatorics.html">L18 →</a>
+</nav>
+</body>
+</html>
