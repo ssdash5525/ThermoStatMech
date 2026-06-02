@@ -37,47 +37,72 @@
 </script>
 <style>
 :root {
-  --bg: #eff4ff;
-  --text: #0f172a;
-  --header-from: #07182f;
-  --header-to: #0c1a39;
-  --header-color: #e2e8f0;
-  --badge-bg: rgba(203,213,230,.2);
-  --badge-border: rgba(203,213,230,.4);
-  --badge-text: #e2e8f0;
-  --card-bg: #ffffff;
-  --card-title: #0f172a;
-  --card-desc: #334155;
-  --footer-text: #475569;
-  --tag-bg: #e0f2fe;
-  --tag-text: #0c4a6e;
-  --tag-hot-bg: #fee2e2;
-  --tag-hot-text: #b91c1c;
-  --tag-sm-bg: #dcfce7;
-  --tag-sm-text: #166534;
-  --toggle-bg: #0a244e;
-  --toggle-text: #dbeafe;
-  --toggle-border: #7b9cf0;
+  /* surfaces */
+  --bg:              #eff4ff;
+  --text:            #0f172a;
+  --header-from:     #07182f;
+  --header-to:       #0c1a39;
+  --header-color:    #e2e8f0;
+  --badge-bg:        rgba(203,213,230,.2);
+  --badge-border:    rgba(203,213,230,.4);
+  --badge-text:      #e2e8f0;
+  --card-bg:         #ffffff;
+  --card-title:      #0f172a;
+  --card-desc:       #334155;
+  --footer-text:     #475569;
+  /* tags */
+  --tag-bg:          #e0f2fe;
+  --tag-text:        #0c4a6e;
+  --tag-hot-bg:      #fee2e2;
+  --tag-hot-text:    #b91c1c;
+  --tag-sm-bg:       #dcfce7;
+  --tag-sm-text:     #166534;
+  /* toggle */
+  --toggle-bg:       #0a244e;
+  --toggle-text:     #dbeafe;
+  --toggle-border:   #7b9cf0;
+  /* section & card chrome */
+  --section-title-color:  #1d3557;
+  --section-title-border: #e63946;
+  --card-num-color:       #1d4ed8;
+  --card-border-default:  #457b9d;
+  --card-border-stat:     #2d6a4f;
+  --card-border-ktg:      #e63946;
+  --card-unavail-border:  #c8c8c8;
 }
 html.dark {
-  --bg: #020617;
-  --text: #e2e8f0;
-  --header-from: #020617;
-  --header-to: #08122c;
-  --header-color: #e2e8f0;
-  --badge-bg: rgba(226,232,240,.14);
-  --badge-border: rgba(226,232,240,.25);
-  --badge-text: #e2e8f0;
-  --card-bg: #08112a;
-  --card-title: #e2e8f0;
-  --card-desc: #cbd5e1;
-  --footer-text: #94a3b8;
-  --tag-bg: #172554;
-  --tag-text: #93c5fd;
-  --tag-hot-bg: #4d151d;
-  --tag-hot-text: #fb7185;
-  --tag-sm-bg: #052e14;
-  --tag-sm-text: #4ade80;
+  /* ── Surfaces ── */
+  --bg:              #0d1117;
+  --text:            #e6edf3;
+  --header-from:     #010409;
+  --header-to:       #0d1117;
+  --header-color:    #c9d1d9;
+  --badge-bg:        rgba(201,209,217,.12);
+  --badge-border:    rgba(201,209,217,.2);
+  --badge-text:      #c9d1d9;
+  --card-bg:         #161b22;
+  --card-title:      #e6edf3;
+  --card-desc:       #8b949e;
+  --footer-text:     #6e7681;
+  /* ── Tags ── */
+  --tag-bg:          #0c1f3f;
+  --tag-text:        #79c0ff;
+  --tag-hot-bg:      #2d0f15;
+  --tag-hot-text:    #f85149;
+  --tag-sm-bg:       #0c2416;
+  --tag-sm-text:     #3fb950;
+  /* ── Toggle ── */
+  --toggle-bg:       #21262d;
+  --toggle-text:     #e6edf3;
+  --toggle-border:   #30363d;
+  /* ── Section & card chrome ── */
+  --section-title-color:  #79c0ff;
+  --section-title-border: #f85149;
+  --card-num-color:       #58a6ff;
+  --card-border-default:  #388bfd;
+  --card-border-stat:     #3fb950;
+  --card-border-ktg:      #f85149;
+  --card-unavail-border:  #30363d;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
 body{font-family:'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
@@ -86,7 +111,7 @@ header h1{font-size:1.9rem;margin-bottom:.4rem;letter-spacing:.5px;color:var(--h
 header p{opacity:.95;font-size:.95rem;color:var(--header-color);}
 .badge{display:inline-block;background:var(--badge-bg);border:1px solid var(--badge-border);border-radius:20px;padding:.25rem .9rem;font-size:.8rem;margin:.5rem .3rem 0;letter-spacing:.5px;color:var(--badge-text);}
 main{width:100%;padding:2rem 1.5rem 4rem;}
-.section-title{font-size:1.25rem;font-weight:700;color:#1d3557;border-left:5px solid #e63946;padding-left:.75rem;margin:2.5rem 0 1.2rem;}
+.section-title{font-size:1.25rem;font-weight:700;color:var(--section-title-color);border-left:5px solid var(--section-title-border);padding-left:.75rem;margin:2.5rem 0 1.2rem;}
 
 /* ── Responsive grid ─────────────────────────────────────────────────────────
    Phones (< 500px): always 2 equal columns.
@@ -104,15 +129,14 @@ a.card,div.card{
   background:var(--card-bg);border-radius:10px;
   padding:1.1rem 1.1rem 1.3rem;
   display:flex;flex-direction:column;
-  border-top:3px solid #457b9d;
+  border-top:3px solid var(--card-border-default);
 }
 a.card{text-decoration:none;color:inherit;box-shadow:0 1px 8px rgba(0,0,0,.1);transition:transform .18s,box-shadow .18s;}
-html.dark a.card{background:#112a3a;border-top-color:#60a5fa;color:#e2e8f0;box-shadow:0 1px 8px rgba(0,0,0,.35);}
 a.card:hover{transform:translateY(-3px);box-shadow:0 5px 16px rgba(0,0,0,.18);}
-a.card.stat{border-top-color:#2d6a4f;}
-a.card.ktg{border-top-color:#e63946;}
-div.card{border-top:3px solid #c8c8c8;opacity:.8;cursor:default;}
-html.dark div.card{background:#112a3a;border-top-color:#334155;opacity:.9;}
+a.card.stat{border-top-color:var(--card-border-stat);}
+a.card.ktg{border-top-color:var(--card-border-ktg);}
+div.card{border-top:3px solid var(--card-unavail-border);opacity:.8;cursor:default;}
+html.dark div.card{opacity:.9;}
 
 /* ── Scale text down on narrow cards (≤3 columns = ≤749px) ───────────────── */
 @media(max-width:749px){
@@ -122,10 +146,8 @@ html.dark div.card{background:#112a3a;border-top-color:#334155;opacity:.9;}
 }
 .card.unavailable{opacity:.35;filter:grayscale(.55);}
 .card.checking{opacity:.6;}
-.card-num{font-weight:700;color:#1d4ed8;margin-bottom:.45rem;letter-spacing:.03em;}
-html.dark .card-num{color:#7dd3fc;}
-.card-title{font-size:1.05rem;font-weight:700;color:#0f172a;margin-bottom:.55rem;line-height:1.3;}
-html.dark .card-title{color:#e2e8f0;}
+.card-num{font-weight:700;color:var(--card-num-color);margin-bottom:.45rem;letter-spacing:.03em;}
+.card-title{font-size:1.05rem;font-weight:700;color:var(--card-title);margin-bottom:.55rem;line-height:1.3;}
 .card-desc{color:var(--card-desc);margin-bottom:.9rem;line-height:1.65;flex:1;}
 html.dark .card-desc{color:#cbd5e1;}
 .tag{display:inline-block;background:var(--tag-bg);color:var(--tag-text);border-radius:12px;padding:.1rem .55rem;font-size:.72rem;margin-top:.5rem;margin-right:.25rem;}

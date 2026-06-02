@@ -39,43 +39,74 @@
   --toggle-text: #dbeafe;
 }
 :root.dark {
-  --bg: #020617;
-  --text: #e2e8f0;
-  --h1: #a5b4fc;
-  --h2: #93c5fd;
-  --h3: #60a5fa;
-  --card-bg: #08112a;
-  --card-border: #1e3a8a;
-  --shadow: 0 1px 6px rgba(0, 0, 0, .45);
-  --result-bg: #112f5c;
-  --result-border: #60a5fa;
-  --derivation-bg: #0f172a;
-  --derivation-border: #94a3b8;
-  --problem-bg: #3e151f;
-  --problem-border: #fb7185;
-  --solution-bg: #043523;
-  --solution-border: #4ade80;
-  --note-bg: #4e3610;
-  --note-border: #facc15;
-  --table-border: #1e293b;
-  --th-bg: #0a1c3a;
-  --th-border: #2563eb;
-  --td-border: #1e293b;
-  --nav-bg: #020b1f;
-  --nav-text: #f8fafc;
-  --nav-link: #93c5fd;
-  --row-even: #0e172f;
-  --chaos-bg: #1e1b4b;
-  --chaos-border: #8b5cf6;
-  --key-bg: #3a2e09;
-  --key-border: #fb7185;
-  --example-bg: #0f3521;
-  --example-border: #4ade80;
-  --pyq-bg: #081021;
-  --pyq-border: #818cf8;
-  --toggle-bg: #1e293b;
-  --toggle-border: #3b82f6;
-  --toggle-text: #e2e8f0;
+  /* ── Surfaces ── */
+  --bg:              #0d1117;   /* page background  */
+  --text:            #e6edf3;   /* body text        */
+
+  /* ── Headings ── */
+  --h1:              #c9d1d9;   /* near-white       */
+  --h2:              #58a6ff;   /* bright blue      */
+  --h3:              #79c0ff;   /* lighter blue     */
+
+  /* ── Cards / boxes ── */
+  --card-bg:         #161b22;   /* elevated surface */
+  --card-border:     #30363d;
+  --shadow:          0 1px 8px rgba(0,0,0,.55);
+
+  /* ── Result (blue) ── */
+  --result-bg:       #0c1f3f;
+  --result-border:   #58a6ff;
+
+  /* ── Derivation (slate) ── */
+  --derivation-bg:   #161b22;
+  --derivation-border: #6e7681;
+
+  /* ── Problem (red) ── */
+  --problem-bg:      #2d0f15;
+  --problem-border:  #f85149;
+
+  /* ── Solution (green) ── */
+  --solution-bg:     #0c2416;
+  --solution-border: #3fb950;
+
+  /* ── Note (amber) ── */
+  --note-bg:         #271c07;
+  --note-border:     #d29922;
+
+  /* ── Tables ── */
+  --table-border:    #30363d;
+  --th-bg:           #1c2333;
+  --th-border:       #30363d;
+  --td-border:       #21262d;
+
+  /* ── Nav ── */
+  --nav-bg:          #010409;
+  --nav-text:        #e6edf3;
+  --nav-link:        #58a6ff;
+
+  /* ── Striped rows ── */
+  --row-even:        #161b22;
+
+  /* ── Chaos (purple) ── */
+  --chaos-bg:        #1e1240;
+  --chaos-border:    #bc8cff;
+
+  /* ── Key (gold) ── */
+  --key-bg:          #2b1d00;
+  --key-border:      #d29922;
+
+  /* ── Example (emerald) ── */
+  --example-bg:      #0c2416;
+  --example-border:  #3fb950;
+
+  /* ── PYQ (indigo) ── */
+  --pyq-bg:          #161a3d;
+  --pyq-border:      #818cf8;
+
+  /* ── Toggle button ── */
+  --toggle-bg:       #21262d;
+  --toggle-border:   #30363d;
+  --toggle-text:     #e6edf3;
 }
 body {
   font-family: 'Segoe UI', sans-serif;
