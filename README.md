@@ -52,7 +52,6 @@ Open `index.html` in any browser — no build step, no server required (local fi
 
 ## Features
 
-- **MathJax 3** — all equations rendered from LaTeX source
 - **Dark / light mode** — toggle persists via `localStorage`; initialises before first paint (no flash)
 - **Responsive grid** — `auto-fill` columns stay ~230 px wide at any viewport; scales from 2 columns on phones to 7+ on wide monitors
 - **Colour-coded blocks** per content type:
