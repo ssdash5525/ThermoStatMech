@@ -57,7 +57,23 @@
 Two compartments separated by a movable adiabatic wall; each initially has volume $V_0$. Pressures are $3P_0$ and $P_0$. When the wall is released, the final pressures equalise. Find the final pressure $P_f$.
 </div>
 <div class="solution">
-<p><em>[Diagram: Box divided by a movable adiabatic wall. Left compartment: $3P_0, V_0$, final $P,V_1$. Right compartment: $P_0, V_0$, final $P,V_2$.]</em></p>
+<figure style="text-align:center;margin:.6rem 0;">
+<svg viewBox="0 0 340 100" style="width:100%;max-width:340px;display:block;margin:0 auto;" aria-label="Adiabatic wall box two compartments">
+<style>.ab1t{fill:var(--text,#333);font-family:sans-serif;font-size:11px}</style>
+<rect x="10" y="15" width="320" height="70" rx="4" style="fill:none;stroke:var(--text,#444);stroke-width:2"/>
+<rect x="168" y="15" width="8" height="70" style="fill:var(--text,#444);opacity:.4"/>
+<text x="170" y="11" class="ab1t" text-anchor="middle" font-size="9">adiabatic wall</text>
+<!-- Left -->
+<text x="89" y="42" class="ab1t" text-anchor="middle" font-weight="bold">Left</text>
+<text x="89" y="56" class="ab1t" text-anchor="middle">P = 3P₀, V = V₀</text>
+<text x="89" y="70" class="ab1t" text-anchor="middle" style="fill:#e63946">→ final P, V₁</text>
+<!-- Right -->
+<text x="253" y="42" class="ab1t" text-anchor="middle" font-weight="bold">Right</text>
+<text x="253" y="56" class="ab1t" text-anchor="middle">P = P₀, V = V₀</text>
+<text x="253" y="70" class="ab1t" text-anchor="middle" style="fill:#2563eb">→ final P, V₂</text>
+<text x="172" y="96" class="ab1t" text-anchor="middle">V₁ + V₂ = 2V₀  (volume conserved)</text>
+</svg>
+</figure>
 <p>Volume conservation: $V_1 + V_2 = 2V_0$.</p>
 <p>Adiabatic process in each compartment ($PV^\gamma = \text{const}$):</p>
 $$\text{Left:}\quad (3P_0)(V_0)^\gamma = P\,(V_1)^\gamma \implies V_1 = \frac{(3P_0)^{1/\gamma}V_0}{P^{1/\gamma}}$$
@@ -131,7 +147,41 @@ A cyclic process ABCA is performed on an ideal gas. Identify each segment and ca
 <tr><td>C → A</td><td>$U\rho = \text{const} \Rightarrow P = \text{const}$</td><td><strong>Isobaric</strong> (constant pressure) — rectangular hyperbola</td></tr>
 </table>
 
-<p><em>[PV diagram: A at (P₀/2, V₀) bottom-left, B at (P₀, V₀) top-left. A→B: vertical line (isochoric). B→C: curve (isothermal expansion to C at (P₀/2, 2V₀)). C→A: horizontal line left (isobaric compression). The cycle forms a shape like a triangle.]</em></p>
+<figure style="text-align:center;margin:.8rem 0;">
+<svg viewBox="0 0 320 215" style="width:100%;max-width:320px;display:block;margin:0 auto;" aria-label="PV cycle A-B-C-A triangle">
+<style>.tr1ax{stroke:var(--text,#444);fill:none;stroke-width:1.5}.tr1t{fill:var(--text,#444);font-family:Georgia,Times,serif}</style>
+<defs><marker id="tr1a" markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto"><polygon points="0,0 6,2.5 0,5" style="fill:var(--text,#444)"/></marker></defs>
+<line x1="45" y1="185" x2="295" y2="185" class="tr1ax" marker-end="url(#tr1a)"/>
+<line x1="47" y1="189" x2="47" y2="12" class="tr1ax" marker-end="url(#tr1a)"/>
+<text x="298" y="190" class="tr1t" font-size="14" font-style="italic">V</text>
+<text x="31" y="20" class="tr1t" font-size="14" font-style="italic">P</text>
+<!-- Tick marks -->
+<line x1="90" y1="181" x2="90" y2="189"/><text x="90" y="200" class="tr1t" font-size="11" text-anchor="middle">V₀</text>
+<line x1="215" y1="181" x2="215" y2="189"/><text x="215" y="200" class="tr1t" font-size="11" text-anchor="middle">2V₀</text>
+<line x1="43" y1="80" x2="51" y2="80"/><text x="40" y="84" class="tr1t" font-size="11" text-anchor="end">P₀</text>
+<line x1="43" y1="133" x2="51" y2="133"/><text x="40" y="137" class="tr1t" font-size="11" text-anchor="end">P₀/2</text>
+<!-- Dashed guides -->
+<line x1="47" y1="80" x2="90" y2="80" style="stroke:var(--text,#444);stroke-dasharray:3,3;stroke-width:1"/>
+<line x1="47" y1="133" x2="90" y2="133" style="stroke:var(--text,#444);stroke-dasharray:3,3;stroke-width:1"/>
+<line x1="215" y1="133" x2="215" y2="185" style="stroke:var(--text,#444);stroke-dasharray:3,3;stroke-width:1"/>
+<!-- Shaded area -->
+<path d="M 90,80 L 90,133 C 145,133 185,133 215,133 Z" style="fill:#2563eb;opacity:.12"/>
+<!-- A→B: isochoric (vertical up) -->
+<line x1="90" y1="133" x2="90" y2="80" stroke="#e63946" stroke-width="2.2" marker-end="url(#tr1a)"/>
+<text x="58" y="108" class="tr1t" font-size="11" style="fill:#e63946">A→B isochoric</text>
+<!-- B→C: isothermal (curve right+down) -->
+<path d="M 90,80 C 135,82 185,110 215,133" stroke="#2563eb" stroke-width="2.2" fill="none"/>
+<polygon points="207,130 216,134 210,141" style="fill:#2563eb"/>
+<text x="158" y="96" class="tr1t" font-size="11" style="fill:#2563eb">B→C isothermal</text>
+<!-- C→A: isobaric (horizontal left) -->
+<line x1="215" y1="133" x2="90" y2="133" stroke="#16a34a" stroke-width="2.2" marker-end="url(#tr1a)"/>
+<text x="152" y="148" class="tr1t" font-size="11" style="fill:#16a34a">C→A isobaric</text>
+<!-- Point labels -->
+<circle cx="90" cy="133" r="4" style="fill:#e63946"/><text x="75" y="143" class="tr1t" font-size="12" font-weight="bold">A</text>
+<circle cx="90" cy="80" r="4" style="fill:#2563eb"/><text x="75" y="76" class="tr1t" font-size="12" font-weight="bold">B</text>
+<circle cx="215" cy="133" r="4" style="fill:#16a34a"/><text x="220" y="143" class="tr1t" font-size="12" font-weight="bold">C</text>
+</svg>
+</figure>
 </div>
 
 <!-- ===================== SECTION 5 ===================== -->
@@ -142,7 +192,34 @@ An ideal monatomic gas is trapped in a cylinder closed at its right end. The cyl
 <br>(a) $\dfrac{3m_1R}{2m_2}$ &nbsp; (b) $\dfrac{-3m_1R}{2m_2}$ &nbsp; (c) $\dfrac{3m_2R}{2m_1}$ &nbsp; <strong>(d) $\dfrac{-3m_2R}{2m_1}$</strong>
 </div>
 <div class="solution">
-<p><em>[Diagram: Piston (left, movable, adiabatic) → gas $m_1$ → Fixed heat-conducting partition → gas $m_2$ → Closed right wall (constant volume). Force $F$ pushes piston. The left gas undergoes some process; the right gas is at constant volume (V = const) throughout.]</em></p>
+<figure style="text-align:center;margin:.6rem 0;">
+<svg viewBox="0 0 420 90" style="width:100%;max-width:420px;display:block;margin:0 auto;" aria-label="Piston force partition closed wall">
+<style>.ps1t{fill:var(--text,#333);font-family:sans-serif;font-size:11px}</style>
+<defs><marker id="ps1a" markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto"><polygon points="0,0 6,2.5 0,5" style="fill:var(--text,#444)"/></marker></defs>
+<!-- Outer box -->
+<rect x="55" y="10" width="350" height="65" rx="3" style="fill:none;stroke:var(--text,#444);stroke-width:2"/>
+<!-- Movable adiabatic piston (left) -->
+<rect x="55" y="10" width="12" height="65" style="fill:var(--text,#444);opacity:.45"/>
+<text x="61" y="7" class="ps1t" text-anchor="middle" font-size="9">piston</text>
+<!-- Fixed conducting partition (middle) -->
+<rect x="218" y="10" width="6" height="65" style="fill:#d97706;opacity:.7"/>
+<text x="221" y="7" class="ps1t" text-anchor="middle" font-size="9" style="fill:#d97706">partition</text>
+<!-- Closed right wall -->
+<rect x="393" y="10" width="12" height="65" style="fill:var(--text,#444);opacity:.55"/>
+<text x="399" y="7" class="ps1t" text-anchor="middle" font-size="9">wall</text>
+<!-- Gas m1 (left compartment) -->
+<text x="138" y="38" class="ps1t" text-anchor="middle" font-weight="bold">gas m₁</text>
+<text x="138" y="52" class="ps1t" text-anchor="middle">(adiabatic walls)</text>
+<!-- Gas m2 (right compartment) -->
+<text x="305" y="38" class="ps1t" text-anchor="middle" font-weight="bold">gas m₂</text>
+<text x="305" y="52" class="ps1t" text-anchor="middle">V = const</text>
+<!-- Force F arrow -->
+<line x1="10" y1="42" x2="53" y2="42" style="stroke:#e63946;stroke-width:2" marker-end="url(#ps1a)"/>
+<text x="5" y="38" class="ps1t" font-weight="bold" style="fill:#e63946">F</text>
+<!-- Heat conducting arrow -->
+<text x="221" y="82" class="ps1t" text-anchor="middle" font-size="10" style="fill:#d97706">heat-conducting</text>
+</svg>
+</figure>
 
 <p>Since the right compartment has constant volume ($V = \text{const}$) and the partition is heat-conducting, the two sides are in thermal contact → $dT_1 = dT_2 = dT$ (same temperature change).</p>
 <p>The system (left + right gas together) is thermally isolated from outside (piston and walls are adiabatic): $dQ_{\text{total}} = 0$</p>

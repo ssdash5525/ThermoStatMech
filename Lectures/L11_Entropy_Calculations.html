@@ -111,7 +111,25 @@ $$\boxed{\Delta S = 2mc\ln\!\left(\frac{T_1+T_2}{2\sqrt{T_1T_2}}\right)}$$
 <br>(a) $0.69S$ &nbsp; (b) $0.54S$ &nbsp; (c) $0.27S$ &nbsp; <strong>(d) $0.19S$</strong>
 </div>
 <div class="solution">
-<p><em>[Diagram: Metallic cube (300 K, heat capacity $S$) inside a box representing the reservoir at 600 K. Heat flows from reservoir to cube until the cube reaches 600 K.]</em></p>
+<figure style="text-align:center;margin:.6rem 0;">
+<svg viewBox="0 0 260 130" style="width:100%;max-width:260px;display:block;margin:0 auto;" aria-label="Metal cube inside reservoir">
+<style>.mc2t{fill:var(--text,#333);font-family:sans-serif;font-size:11px}</style>
+<defs><marker id="mc2a" markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto"><polygon points="0,0 6,2.5 0,5" style="fill:#e63946"/></marker></defs>
+<!-- Reservoir outer box -->
+<rect x="10" y="10" width="240" height="110" rx="5" style="fill:#fde8e8;stroke:#e63946;stroke-width:2"/>
+<text x="130" y="26" class="mc2t" text-anchor="middle" style="fill:#e63946" font-weight="bold">Reservoir  T₂ = 600 K</text>
+<!-- Metallic cube inner -->
+<rect x="75" y="38" width="110" height="62" rx="4" style="fill:#dbeafe;stroke:#2563eb;stroke-width:2"/>
+<text x="130" y="62" class="mc2t" text-anchor="middle" style="fill:#2563eb" font-weight="bold">Metal cube</text>
+<text x="130" y="76" class="mc2t" text-anchor="middle" style="fill:#2563eb">T₁ = 300 K</text>
+<text x="130" y="90" class="mc2t" text-anchor="middle" style="fill:#2563eb">heat cap. = C</text>
+<!-- Heat flow arrows inward -->
+<line x1="30" y1="68" x2="74" y2="68" style="stroke:#e63946;stroke-width:2" marker-end="url(#mc2a)"/>
+<line x1="230" y1="68" x2="186" y2="68" style="stroke:#e63946;stroke-width:2" marker-end="url(#mc2a)"/>
+<text x="43" y="63" class="mc2t" style="fill:#e63946;font-size:10">Q →</text>
+<text x="193" y="63" class="mc2t" style="fill:#e63946;font-size:10">← Q</text>
+</svg>
+</figure>
 $$Q = S(600-300) = 300S \quad\text{(heat absorbed by cube)}$$
 $$(\Delta S)_{\text{cube}} = \int_{300}^{600}\frac{S\,dT}{T} = S\ln\frac{600}{300} = S\ln 2$$
 $$(\Delta S)_{\text{reservoir}} = -\frac{Q}{T_{\text{res}}} = -\frac{300S}{600} = -\frac{S}{2}$$

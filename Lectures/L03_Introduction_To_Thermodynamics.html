@@ -120,7 +120,28 @@
       <li>Irreversible: $A + B \rightarrow C$ (1 mol + 1 mol → 1 mol, reaction goes only forward)</li>
       <li>Reversible: $A + B \rightleftharpoons C$ (forward and reverse reactions both occur)</li>
     </ul>
-    <em>[Diagram: Graph of concentration vs time for reversible reaction. Concentrations of A and B start high and decrease; concentration of C starts at zero and increases. All three curves level off at constant values — this is chemical equilibrium.]</em>
+    <figure style="text-align:center;margin:.5rem 0;">
+    <svg viewBox="0 0 330 175" style="width:100%;max-width:330px;display:block;margin:0 auto;" aria-label="Chemical equilibrium concentration vs time">
+    <style>.ce1ax{stroke:var(--text,#444);fill:none;stroke-width:1.4}.ce1t{fill:var(--text,#444);font-family:Georgia,Times,serif}</style>
+    <defs><marker id="ce1a" markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto"><polygon points="0,0 6,2.5 0,5" style="fill:var(--text,#444)"/></marker></defs>
+    <line x1="45" y1="148" x2="315" y2="148" class="ce1ax" marker-end="url(#ce1a)"/>
+    <line x1="47" y1="152" x2="47" y2="12" class="ce1ax" marker-end="url(#ce1a)"/>
+    <text x="318" y="153" class="ce1t" font-size="13" font-style="italic">t</text>
+    <text x="22" y="18" class="ce1t" font-size="12">[conc]</text>
+    <!-- A: starts high, decreases to equilibrium (red) -->
+    <path d="M 50,30 C 90,32 130,75 170,92 C 200,105 240,110 300,110" stroke="#e63946" stroke-width="2" fill="none"/>
+    <text x="55" y="26" class="ce1t" font-size="12" style="fill:#e63946" font-weight="bold">A</text>
+    <!-- B: same as A (blue) -->
+    <path d="M 50,38 C 90,40 130,82 170,99 C 200,112 240,117 300,117" stroke="#2563eb" stroke-width="2" fill="none"/>
+    <text x="55" y="52" class="ce1t" font-size="12" style="fill:#2563eb" font-weight="bold">B</text>
+    <!-- C: starts 0, increases to equilibrium (green) -->
+    <path d="M 50,148 C 90,145 130,112 170,95 C 200,82 240,70 300,66" stroke="#16a34a" stroke-width="2" fill="none"/>
+    <text x="295" y="62" class="ce1t" font-size="12" style="fill:#16a34a" font-weight="bold">C</text>
+    <!-- Equilibrium dashed vertical -->
+    <line x1="170" y1="148" x2="170" y2="18" style="stroke:var(--text,#444);stroke-dasharray:4,3;stroke-width:1"/>
+    <text x="172" y="160" class="ce1t" font-size="10">equil.</text>
+    </svg>
+    </figure>
   </li>
   <li>
     <strong>Thermodynamic Equilibrium:</strong> All three equilibria (mechanical + thermal + chemical) are simultaneously satisfied.
@@ -172,7 +193,26 @@ Functions whose values depend only on the <em>initial and final state</em> of th
 Key result: $\Delta U = C_V \Delta T$ (path-independent)
 </div>
 
-<p><em>[Diagram: PV graph showing two states $(P_1, V_1, T)$ and $(P_2, V_2, T)$ connected by multiple different curved paths. Regardless of which path is taken, $\Delta U$ is the same — it only depends on the endpoints, not the route.]</em></p>
+<figure style="text-align:center;margin:.8rem 0;">
+<svg viewBox="0 0 300 185" style="width:100%;max-width:300px;display:block;margin:0 auto;" aria-label="State function: same ΔU for all paths">
+<style>.sf1ax{stroke:var(--text,#444);fill:none;stroke-width:1.4}.sf1t{fill:var(--text,#444);font-family:Georgia,Times,serif}</style>
+<defs><marker id="sf1a" markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto"><polygon points="0,0 6,2.5 0,5" style="fill:var(--text,#444)"/></marker></defs>
+<line x1="45" y1="163" x2="285" y2="163" class="sf1ax" marker-end="url(#sf1a)"/>
+<line x1="47" y1="167" x2="47" y2="12" class="sf1ax" marker-end="url(#sf1a)"/>
+<text x="288" y="168" class="sf1t" font-size="14" font-style="italic">V</text>
+<text x="31" y="20" class="sf1t" font-size="14" font-style="italic">P</text>
+<circle cx="78" cy="48" r="4" style="fill:#e63946"/><text x="84" y="44" class="sf1t" font-size="11" style="fill:#e63946">1 (P₁,V₁)</text>
+<circle cx="240" cy="138" r="4" style="fill:#e63946"/><text x="198" y="132" class="sf1t" font-size="11" style="fill:#e63946">2 (P₂,V₂)</text>
+<!-- Three paths, all same endpoints -->
+<path d="M 78,48 C 100,50 185,88 240,138" stroke="#2563eb" stroke-width="1.8" fill="none"/>
+<path d="M 78,48 C 110,38 200,75 240,138" stroke="#16a34a" stroke-width="1.8" fill="none"/>
+<path d="M 78,48 C 90,80 170,118 240,138" stroke="#f97316" stroke-width="1.8" fill="none"/>
+<text x="165" y="78" class="sf1t" font-size="11" style="fill:#2563eb">path 1</text>
+<text x="172" y="58" class="sf1t" font-size="11" style="fill:#16a34a">path 2</text>
+<text x="130" y="135" class="sf1t" font-size="11" style="fill:#f97316">path 3</text>
+<text x="162" y="178" class="sf1t" font-size="11" text-anchor="middle">ΔU same for all paths</text>
+</svg>
+</figure>
 
 <h3>Path Functions</h3>
 <div class="note">
@@ -181,7 +221,29 @@ Functions whose value <em>depends on the path followed</em> between the two stat
 <strong>Examples:</strong> Work done ($W$), Heat ($Q$).
 </div>
 
-<p><em>[Diagram: PV graph showing two different paths from state 1 to state 2. The area under each path (= work done) is different, illustrating that work is a path function.]</em></p>
+<figure style="text-align:center;margin:.8rem 0;">
+<svg viewBox="0 0 300 185" style="width:100%;max-width:300px;display:block;margin:0 auto;" aria-label="Path function: different areas = different work">
+<style>.pf1ax{stroke:var(--text,#444);fill:none;stroke-width:1.4}.pf1t{fill:var(--text,#444);font-family:Georgia,Times,serif}</style>
+<defs><marker id="pf1a" markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto"><polygon points="0,0 6,2.5 0,5" style="fill:var(--text,#444)"/></marker></defs>
+<line x1="45" y1="163" x2="285" y2="163" class="pf1ax" marker-end="url(#pf1a)"/>
+<line x1="47" y1="167" x2="47" y2="12" class="pf1ax" marker-end="url(#pf1a)"/>
+<text x="288" y="168" class="pf1t" font-size="14" font-style="italic">V</text>
+<text x="31" y="20" class="pf1t" font-size="14" font-style="italic">P</text>
+<circle cx="78" cy="48" r="4" style="fill:#e63946"/>
+<circle cx="240" cy="138" r="4" style="fill:#e63946"/>
+<text x="84" y="44" class="pf1t" font-size="11" style="fill:#e63946">1</text>
+<text x="246" y="135" class="pf1t" font-size="11" style="fill:#e63946">2</text>
+<!-- Path A (upper curve) with shaded area - larger work -->
+<path d="M 78,48 C 110,38 200,75 240,138 L 240,163 L 78,163 Z" style="fill:#2563eb;opacity:.15"/>
+<path d="M 78,48 C 110,38 200,75 240,138" stroke="#2563eb" stroke-width="2" fill="none"/>
+<text x="148" y="78" class="pf1t" font-size="11" style="fill:#2563eb">Path A (W large)</text>
+<!-- Path B (lower curve) with shaded area - smaller work -->
+<path d="M 78,48 C 90,80 170,118 240,138 L 240,163 L 78,163 Z" style="fill:#e63946;opacity:.13"/>
+<path d="M 78,48 C 90,80 170,118 240,138" stroke="#e63946" stroke-width="2" fill="none"/>
+<text x="120" y="148" class="pf1t" font-size="11" style="fill:#e63946">Path B (W small)</text>
+</svg>
+<figcaption style="font-size:.82rem;color:var(--text,#555);opacity:.7;margin-top:.2rem;">Different paths between the same endpoints enclose different areas ⟹ $W$ is path-dependent.</figcaption>
+</figure>
 
 <!-- ===================== SECTION 6 ===================== -->
 <h2>6. Extensive and Intensive Variables</h2>

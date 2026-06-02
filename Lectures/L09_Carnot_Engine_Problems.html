@@ -281,7 +281,43 @@ $$\oint \frac{dQ}{T} \leq 0$$
 <h3>Proof of Clausius Inequality</h3>
 
 <div class="derivation">
-<p><em>[Diagram: Source $T_1$, Sink $T_2$. H.E.1 (reversible): absorbs $Q_1$, rejects $Q_2$, does $W_1$. H.E.2 (irreversible): absorbs $Q_1$, rejects $Q_2'$, does $W_2$. Both absorb the same $Q_1$. Since $\eta_\text{rev} > \eta_\text{irr}$: $W_1 > W_2 \implies Q_2 < Q_2'$. So $Q_2' = Q_2 + Q_\text{diff}$ where $Q_\text{diff} > 0$.]</em></p>
+<figure style="text-align:center;margin:.8rem 0;">
+<svg viewBox="0 0 400 185" style="width:100%;max-width:400px;display:block;margin:0 auto;" aria-label="Reversible vs irreversible engine same Q1">
+<style>.ri1t{fill:var(--text,#333);font-family:sans-serif;font-size:11px}</style>
+<defs><marker id="ri1a" markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto"><polygon points="0,0 6,2.5 0,5" style="fill:var(--text,#444)"/></marker></defs>
+<!-- Source -->
+<rect x="80" y="5" width="240" height="26" rx="3" style="fill:#fde8e8;stroke:#e63946;stroke-width:1.5"/>
+<text x="200" y="23" class="ri1t" text-anchor="middle" font-weight="bold" style="fill:#e63946">T₁ (Hot Source)</text>
+<!-- Sink -->
+<rect x="80" y="155" width="240" height="26" rx="3" style="fill:#dbeafe;stroke:#2563eb;stroke-width:1.5"/>
+<text x="200" y="173" class="ri1t" text-anchor="middle" font-weight="bold" style="fill:#2563eb">T₂ (Cold Sink)</text>
+<!-- H.E.1 Reversible -->
+<rect x="40" y="68" width="115" height="38" rx="3" style="fill:var(--card-bg,#fff);stroke:#16a34a;stroke-width:1.8"/>
+<text x="97" y="84" class="ri1t" text-anchor="middle" font-weight="bold" style="fill:#16a34a">H.E.1 (rev.)</text>
+<text x="97" y="98" class="ri1t" text-anchor="middle">W₁ = Q₁ − Q₂</text>
+<!-- H.E.2 Irreversible -->
+<rect x="245" y="68" width="115" height="38" rx="3" style="fill:var(--card-bg,#fff);stroke:#f97316;stroke-width:1.8"/>
+<text x="302" y="84" class="ri1t" text-anchor="middle" font-weight="bold" style="fill:#f97316">H.E.2 (irrev.)</text>
+<text x="302" y="98" class="ri1t" text-anchor="middle">W₂ = Q₁ − Q₂′</text>
+<!-- Q1 arrows (same) -->
+<line x1="97" y1="31" x2="97" y2="68" style="stroke:#e63946;stroke-width:1.8" marker-end="url(#ri1a)"/>
+<text x="105" y="52" class="ri1t" style="fill:#e63946">Q₁</text>
+<line x1="302" y1="31" x2="302" y2="68" style="stroke:#e63946;stroke-width:1.8" marker-end="url(#ri1a)"/>
+<text x="310" y="52" class="ri1t" style="fill:#e63946">Q₁</text>
+<!-- Q2 arrows -->
+<line x1="97" y1="106" x2="97" y2="155" style="stroke:#2563eb;stroke-width:1.8" marker-end="url(#ri1a)"/>
+<text x="105" y="133" class="ri1t" style="fill:#2563eb">Q₂</text>
+<line x1="302" y1="106" x2="302" y2="155" style="stroke:#2563eb;stroke-width:1.8" marker-end="url(#ri1a)"/>
+<text x="310" y="133" class="ri1t" style="fill:#2563eb">Q₂′ > Q₂</text>
+<!-- W arrows out -->
+<line x1="155" y1="87" x2="185" y2="87" style="stroke:var(--text,#444);stroke-width:1.8" marker-end="url(#ri1a)"/>
+<text x="163" y="82" class="ri1t">W₁</text>
+<line x1="360" y1="87" x2="388" y2="87" style="stroke:var(--text,#444);stroke-width:1.8" marker-end="url(#ri1a)"/>
+<text x="365" y="82" class="ri1t">W₂</text>
+<!-- Inequality -->
+<text x="200" y="145" class="ri1t" text-anchor="middle" font-size="12" font-weight="bold" style="fill:#16a34a">W₁ > W₂  (η_rev > η_irr)</text>
+</svg>
+</figure>
 
 <p><strong>(1) Reversible Cycle (Carnot: $Q_1/T_1 = Q_2/T_2$):</strong></p>
 $$\oint\left(\frac{dQ}{T}\right)_\text{rev} = \frac{Q_1}{T_1} - \frac{Q_2}{T_2} = 0$$
@@ -306,7 +342,30 @@ Since $\oint dQ/T = 0$: <strong>Answer (a) — Reversible cycle.</strong>
 <h2>5. Consequences of Clausius Inequality — Entropy as State Function</h2>
 
 <div class="derivation">
-<p><em>[PV diagram: Two states (1) and (2) connected by three reversible paths a, b, c (all curves in PV plane).]</em></p>
+<figure style="text-align:center;margin:.8rem 0;">
+<svg viewBox="0 0 330 195" style="width:100%;max-width:330px;display:block;margin:0 auto;" aria-label="Three reversible paths between states 1 and 2">
+<style>.rp1ax{stroke:var(--text,#444);fill:none;stroke-width:1.4}.rp1t{fill:var(--text,#444);font-family:Georgia,Times,serif}</style>
+<defs><marker id="rp1a" markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto"><polygon points="0,0 6,2.5 0,5" style="fill:var(--text,#444)"/></marker></defs>
+<line x1="45" y1="168" x2="308" y2="168" class="rp1ax" marker-end="url(#rp1a)"/>
+<line x1="47" y1="172" x2="47" y2="12" class="rp1ax" marker-end="url(#rp1a)"/>
+<text x="311" y="173" class="rp1t" font-size="14" font-style="italic">V</text>
+<text x="32" y="20" class="rp1t" font-size="14" font-style="italic">P</text>
+<circle cx="78" cy="58" r="4.5" style="fill:var(--text,#444)"/>
+<circle cx="262" cy="138" r="4.5" style="fill:var(--text,#444)"/>
+<text x="64" y="52" class="rp1t" font-size="13" font-weight="bold">(1)</text>
+<text x="268" y="135" class="rp1t" font-size="13" font-weight="bold">(2)</text>
+<path d="M 78,58 C 120,50 205,78 262,138" stroke="#16a34a" stroke-width="2" fill="none"/>
+<polygon points="252,131 263,139 255,146" style="fill:#16a34a"/>
+<text x="165" y="68" class="rp1t" font-size="12" style="fill:#16a34a" font-style="italic">b</text>
+<path d="M 78,58 C 138,68 212,108 262,138" stroke="#2563eb" stroke-width="2" fill="none"/>
+<polygon points="252,134 263,140 254,147" style="fill:#2563eb"/>
+<text x="168" y="95" class="rp1t" font-size="12" style="fill:#2563eb" font-style="italic">a</text>
+<path d="M 78,58 C 105,82 178,128 262,138" stroke="#e63946" stroke-width="2" fill="none"/>
+<polygon points="252,138 263,142 253,148" style="fill:#e63946"/>
+<text x="148" y="120" class="rp1t" font-size="12" style="fill:#e63946" font-style="italic">c</text>
+<text x="180" y="180" class="rp1t" font-size="11" text-anchor="middle">All three reversible — same ΔS</text>
+</svg>
+</figure>
 
 <p><strong>Two different reversible cycles:</strong></p>
 <ul>
