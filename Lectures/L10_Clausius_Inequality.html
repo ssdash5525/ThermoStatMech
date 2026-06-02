@@ -53,7 +53,31 @@
 <h2>1. Consequences of Clausius Inequality — Irreversible Cycle</h2>
 
 <div class="derivation">
-<p><em>[PV diagram: States (1) and (2) connected by three paths: a (reversible, lower curve), b (reversible, upper curve), c (irreversible, outermost curve).]</em></p>
+<figure style="text-align:center;margin:1rem 0;">
+<svg viewBox="0 0 360 215" style="width:100%;max-width:360px;display:block;margin:0 auto;" aria-label="Three paths between states 1 and 2 on PV diagram">
+<style>.cl1ax{stroke:var(--text,#444);fill:none;stroke-width:1.5}.cl1t{fill:var(--text,#444);font-family:Georgia,Times,serif}</style>
+<defs><marker id="cl1a" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0,0 7,2.5 0,5" style="fill:var(--text,#444)"/></marker></defs>
+<line x1="50" y1="193" x2="338" y2="193" class="cl1ax" marker-end="url(#cl1a)"/>
+<line x1="52" y1="197" x2="52" y2="12" class="cl1ax" marker-end="url(#cl1a)"/>
+<text x="341" y="198" class="cl1t" font-size="15" font-style="italic">V</text>
+<text x="37" y="20" class="cl1t" font-size="15" font-style="italic">P</text>
+<!-- States (1) and (2) -->
+<circle cx="80" cy="72" r="5" style="fill:var(--text,#444)"/>
+<circle cx="290" cy="155" r="5" style="fill:var(--text,#444)"/>
+<text x="65" y="67" class="cl1t" font-size="13" font-weight="bold">(1)</text>
+<text x="295" y="153" class="cl1t" font-size="13" font-weight="bold">(2)</text>
+<!-- Path c: outermost (irreversible, orange dashed) -->
+<path d="M 80,72 C 100,35 230,52 290,155" stroke="#f97316" stroke-width="2" fill="none" stroke-dasharray="6,3"/>
+<text x="195" y="45" class="cl1t" font-size="12" style="fill:#f97316" font-style="italic">c (irrev.)</text>
+<!-- Path b: upper reversible (green) -->
+<path d="M 80,72 C 120,62 220,98 290,155" stroke="#16a34a" stroke-width="2" fill="none"/>
+<text x="182" y="73" class="cl1t" font-size="12" style="fill:#16a34a" font-style="italic">b (rev.)</text>
+<!-- Path a: lower reversible (blue) -->
+<path d="M 80,72 C 135,95 225,135 290,155" stroke="#2563eb" stroke-width="2" fill="none"/>
+<text x="178" y="132" class="cl1t" font-size="12" style="fill:#2563eb" font-style="italic">a (rev.)</text>
+</svg>
+<figcaption style="font-size:.82rem;color:var(--text,#555);opacity:.7;margin-top:.3rem;">Three paths from (1) to (2). For the two reversible paths a and b, $\int_{(1)\to a\to(2)} dQ/T = \int_{(1)\to b\to(2)} dQ/T$ (both equal $S_2-S_1$). Path c (irreversible) has $\int dQ/T < S_2 - S_1$.</figcaption>
+</figure>
 
 <p><strong>1st Cycle (Reversible):</strong> $(1)\to a\to(2)\to b\to(1)$</p>
 $$\oint\left(\frac{dQ}{T}\right)_\text{rev} = \int_{(1)\to a\to(2)}\frac{dQ}{T} + \int_{(2)\to b\to(1)}\frac{dQ}{T} = 0$$

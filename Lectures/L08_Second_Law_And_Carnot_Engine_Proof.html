@@ -60,7 +60,50 @@ where $Q_H$ = heat absorbed from hot source, $Q_C$ = heat rejected to cold sink,
 </div>
 
 <div class="derivation">
-<p><em>[Setup diagram: Source at $T_H$, Sink at $T_C$ ($T_H > T_C$). Engine (1) is irreversible: absorbs $Q_H$ from source, rejects $Q_C$ to sink, does work $W = Q_H - Q_C$. Engine (2) is the reversible engine running as a refrigerator: receives work $W$ from (1), takes $Q_C'$ from sink, delivers $Q_H' = W + Q_C'$ to source.]</em></p>
+<figure style="text-align:center;margin:1rem 0;">
+<svg viewBox="0 0 430 245" style="width:100%;max-width:430px;display:block;margin:0 auto;" aria-label="Carnot theorem: engine plus refrigerator">
+<style>
+.ct3t{fill:var(--text,#333);font-family:sans-serif;font-size:11px}
+.ct3b{stroke:var(--text,#444);fill:var(--card-bg,#f0f4ff);stroke-width:1.5;rx:4}
+</style>
+<defs>
+  <marker id="ct3a" markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto"><polygon points="0,0 6,2.5 0,5" style="fill:var(--text,#444)"/></marker>
+  <marker id="ct3r" markerWidth="6" markerHeight="5" refX="1" refY="2.5" orient="auto"><polygon points="6,0 0,2.5 6,5" style="fill:var(--text,#444)"/></marker>
+</defs>
+<!-- Hot source -->
+<rect x="100" y="8" width="230" height="32" rx="4" style="fill:#fde8e8;stroke:#e63946;stroke-width:1.5"/>
+<text x="215" y="29" class="ct3t" text-anchor="middle" font-weight="bold" style="fill:#e63946">Hot Source  T_H</text>
+<!-- Cold sink -->
+<rect x="100" y="205" width="230" height="32" rx="4" style="fill:#dbeafe;stroke:#2563eb;stroke-width:1.5"/>
+<text x="215" y="226" class="ct3t" text-anchor="middle" font-weight="bold" style="fill:#2563eb">Cold Sink  T_C</text>
+<!-- Engine 1 (irreversible) -->
+<rect x="55" y="90" width="130" height="65" rx="4" style="fill:var(--card-bg,#fff);stroke:#f97316;stroke-width:1.8"/>
+<text x="120" y="117" class="ct3t" text-anchor="middle" font-weight="bold" style="fill:#f97316">Engine 1</text>
+<text x="120" y="130" class="ct3t" text-anchor="middle">(irreversible)</text>
+<text x="120" y="144" class="ct3t" text-anchor="middle">η = W/Q_H</text>
+<!-- Engine 2 (reversible, as refrigerator) -->
+<rect x="245" y="90" width="130" height="65" rx="4" style="fill:var(--card-bg,#fff);stroke:#16a34a;stroke-width:1.8"/>
+<text x="310" y="117" class="ct3t" text-anchor="middle" font-weight="bold" style="fill:#16a34a">Engine 2 (rev.)</text>
+<text x="310" y="130" class="ct3t" text-anchor="middle">as Refrigerator</text>
+<text x="310" y="144" class="ct3t" text-anchor="middle">η′ = W/Q_H′</text>
+<!-- Q_H: source → Engine 1 (down) -->
+<line x1="120" y1="40" x2="120" y2="90" style="stroke:#e63946;stroke-width:2" marker-end="url(#ct3a)"/>
+<text x="128" y="67" class="ct3t" style="fill:#e63946">Q_H</text>
+<!-- Q_C: Engine 1 → sink (down) -->
+<line x1="120" y1="155" x2="120" y2="205" style="stroke:#2563eb;stroke-width:2" marker-end="url(#ct3a)"/>
+<text x="128" y="183" class="ct3t" style="fill:#2563eb">Q_C</text>
+<!-- W: Engine 1 → Engine 2 (right) -->
+<line x1="185" y1="122" x2="245" y2="122" style="stroke:var(--text,#444);stroke-width:2" marker-end="url(#ct3a)"/>
+<text x="215" y="116" class="ct3t" text-anchor="middle" font-weight="bold">W →</text>
+<!-- Q_C′: sink → Engine 2 (up) -->
+<line x1="310" y1="205" x2="310" y2="155" style="stroke:#2563eb;stroke-width:2" marker-end="url(#ct3a)"/>
+<text x="320" y="183" class="ct3t" style="fill:#2563eb">Q_C′</text>
+<!-- Q_H′: Engine 2 → source (up) -->
+<line x1="310" y1="90" x2="310" y2="40" style="stroke:#e63946;stroke-width:2" marker-end="url(#ct3a)"/>
+<text x="320" y="67" class="ct3t" style="fill:#e63946">Q_H′</text>
+</svg>
+<figcaption style="font-size:.82rem;color:var(--text,#555);opacity:.7;margin-top:.3rem;">Proof setup: Engine 1 (irreversible) drives Engine 2 (reversible, run as refrigerator) between the same reservoirs.</figcaption>
+</figure>
 
 <p><strong>Assume for contradiction:</strong> $\eta_{\text{irr}} \geq \eta_{\text{rev}}$</p>
 $$\frac{W}{Q_H} \geq \frac{W}{Q_H'} \implies Q_H' \geq Q_H \implies Q_H' - Q_H \geq 0 \quad\cdots(1)$$
@@ -75,7 +118,27 @@ $$Q_C' - Q_C = Q_H' - Q_H \geq 0 \quad[\text{from (1)}] \implies Q_C' \geq Q_C \
   <li>Net heat given to source: $Q_H' - Q_H = Q_C' - Q_C > 0$</li>
   <li>Net heat taken from sink: $Q_C' - Q_C > 0$</li>
 </ul>
-<p><em>[Diagram: Combined box between Source $T_H$ and Sink $T_C$. Net: $\uparrow (Q_H'-Q_H)$ to source, $\downarrow (Q_C'-Q_C)$ from sink, $W = 0$. This transfers heat from cold to hot with NO work input — a <strong>violation of Clausius statement</strong>!]</em></p>
+<figure style="text-align:center;margin:.8rem 0;">
+<svg viewBox="0 0 280 220" style="width:100%;max-width:280px;display:block;margin:0 auto;" aria-label="Combined system Clausius violation">
+<style>.cv1t{fill:var(--text,#333);font-family:sans-serif;font-size:11px}</style>
+<defs><marker id="cv1a" markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto"><polygon points="0,0 6,2.5 0,5" style="fill:var(--text,#444)"/></marker></defs>
+<rect x="55" y="8" width="170" height="28" rx="4" style="fill:#fde8e8;stroke:#e63946;stroke-width:1.5"/>
+<text x="140" y="27" class="cv1t" text-anchor="middle" font-weight="bold" style="fill:#e63946">Hot Source T_H</text>
+<rect x="55" y="184" width="170" height="28" rx="4" style="fill:#dbeafe;stroke:#2563eb;stroke-width:1.5"/>
+<text x="140" y="203" class="cv1t" text-anchor="middle" font-weight="bold" style="fill:#2563eb">Cold Sink T_C</text>
+<rect x="65" y="88" width="150" height="44" rx="4" style="fill:var(--card-bg,#fff);stroke:#7c3aed;stroke-width:2;stroke-dasharray:6,3"/>
+<text x="140" y="106" class="cv1t" text-anchor="middle" font-weight="bold" style="fill:#7c3aed">Combined System</text>
+<text x="140" y="122" class="cv1t" text-anchor="middle">W_net = 0</text>
+<!-- Net heat to source (up, red) -->
+<line x1="140" y1="88" x2="140" y2="36" style="stroke:#e63946;stroke-width:2" marker-end="url(#cv1a)"/>
+<text x="148" y="65" class="cv1t" style="fill:#e63946">(Q_H′−Q_H) ↑</text>
+<!-- Net heat from sink (up into system, blue) -->
+<line x1="140" y1="184" x2="140" y2="132" style="stroke:#2563eb;stroke-width:2" marker-end="url(#cv1a)"/>
+<text x="148" y="162" class="cv1t" style="fill:#2563eb">(Q_C′−Q_C) ↑</text>
+<text x="140" y="215" class="cv1t" text-anchor="middle" font-weight="bold" style="fill:#e63946">⚠ Violates Clausius!</text>
+</svg>
+<figcaption style="font-size:.82rem;color:var(--text,#555);opacity:.7;margin-top:.2rem;">Net effect: heat flows from cold to hot with zero work — a Clausius violation. Contradiction proves $\eta_\text{rev} > \eta_\text{irr}$.</figcaption>
+</figure>
 
 <p>Contradiction → our assumption was wrong:</p>
 </div>

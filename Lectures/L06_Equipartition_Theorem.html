@@ -204,7 +204,29 @@ $$\left|\frac{dP}{dV}\right|_{\text{adia}} = \gamma\left|\frac{dP}{dV}\right|_{\
 $$\text{Slope of adiabatic} > \text{Slope of isothermal (in magnitude)}$$
 </div>
 
-<p><em>[Diagram: PV graph with both curves meeting at point A. The adiabatic curve (red) is steeper (falls faster). The isothermal curve (black) is shallower. Both start from the same point.]</em></p>
+<figure style="text-align:center;margin:1rem 0;">
+<svg viewBox="0 0 360 220" style="width:100%;max-width:360px;display:block;margin:0 auto;" aria-label="Adiabat steeper than isotherm on PV">
+<style>.ad1ax{stroke:var(--text,#444);fill:none;stroke-width:1.5}.ad1t{fill:var(--text,#444);font-family:Georgia,Times,serif}</style>
+<defs><marker id="ad1a" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0,0 7,2.5 0,5" style="fill:var(--text,#444)"/></marker></defs>
+<line x1="55" y1="195" x2="338" y2="195" class="ad1ax" marker-end="url(#ad1a)"/>
+<line x1="57" y1="199" x2="57" y2="12" class="ad1ax" marker-end="url(#ad1a)"/>
+<text x="341" y="200" class="ad1t" font-size="15" font-style="italic">V</text>
+<text x="42" y="20" class="ad1t" font-size="15" font-style="italic">P</text>
+<!-- Common point A -->
+<circle cx="88" cy="58" r="4" style="fill:var(--text,#444)"/>
+<text x="74" y="53" class="ad1t" font-size="13" font-weight="bold">A</text>
+<!-- Isothermal (shallower, blue) -->
+<path d="M 88,58 C 130,62 220,110 310,172" stroke="#2563eb" stroke-width="2.2" fill="none"/>
+<text x="240" y="168" class="ad1t" font-size="11" style="fill:#2563eb">Isothermal (PV = c)</text>
+<!-- Adiabatic (steeper, red) -->
+<path d="M 88,58 C 112,65 170,115 235,185" stroke="#e63946" stroke-width="2.2" fill="none"/>
+<text x="148" y="185" class="ad1t" font-size="11" style="fill:#e63946">Adiabatic (PV^γ = c)</text>
+<!-- Slope labels -->
+<text x="90" y="115" class="ad1t" font-size="10" style="fill:#e63946" transform="rotate(-62,90,115)">|slope| = γP/V</text>
+<text x="165" y="100" class="ad1t" font-size="10" style="fill:#2563eb" transform="rotate(-28,165,100)">|slope| = P/V</text>
+</svg>
+<figcaption style="font-size:.82rem;color:var(--text,#555);opacity:.7;margin-top:.3rem;">Same starting point A. Adiabat falls faster because $\gamma > 1$. At equal $V$, the adiabatic pressure is <em>lower</em> than the isothermal pressure (gas cools during adiabatic expansion).</figcaption>
+</figure>
 
 <h3>Comparing Isothermal and Adiabatic Expansions (from same initial state A)</h3>
 

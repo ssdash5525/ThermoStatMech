@@ -61,7 +61,20 @@
 </ul>
 </div>
 
-<p><em>[Diagram: A circle labeled "System (Study)" inside a rectangle labeled "Surrounding". Together they form the Universe.]</em></p>
+<figure style="text-align:center;margin:.8rem 0;">
+<svg viewBox="0 0 280 175" style="width:100%;max-width:280px;display:block;margin:0 auto;" aria-label="System inside surroundings">
+<style>.ss1t{fill:var(--text,#333);font-family:sans-serif;font-size:12px}</style>
+<!-- Universe rectangle -->
+<rect x="10" y="10" width="260" height="155" rx="6" style="fill:none;stroke:var(--text,#444);stroke-width:2"/>
+<text x="230" y="25" class="ss1t" font-size="11" opacity=".6">Universe</text>
+<!-- Surrounding label (background) -->
+<text x="30" y="148" class="ss1t" font-size="11" opacity=".6">Surrounding</text>
+<!-- System circle -->
+<circle cx="140" cy="92" r="52" style="fill:var(--result-bg,#dbeafe);stroke:#2563eb;stroke-width:2"/>
+<text x="140" y="88" class="ss1t" text-anchor="middle" font-weight="bold" style="fill:#2563eb">System</text>
+<text x="140" y="103" class="ss1t" text-anchor="middle" font-size="11" style="fill:#2563eb">(study)</text>
+</svg>
+</figure>
 
 <!-- ===================== SECTION 2 ===================== -->
 <h2>2. Equilibrium</h2>
@@ -76,7 +89,27 @@
 <ol>
   <li>
     <strong>Mechanical Equilibrium:</strong> Pressure does not change with time.<br>
-    <em>[Diagram: Two chambers separated by a movable piston. Both sides have pressure $P$, volumes $V_1$ and $V_2$. At mechanical equilibrium the piston is stationary.]</em>
+    <figure style="text-align:center;margin:.5rem 0;">
+    <svg viewBox="0 0 300 110" style="width:100%;max-width:300px;display:block;margin:0 auto;" aria-label="Two chambers mechanical equilibrium">
+    <style>.mc1t{fill:var(--text,#333);font-family:sans-serif;font-size:11px}</style>
+    <!-- outer box -->
+    <rect x="10" y="15" width="280" height="75" rx="4" style="fill:none;stroke:var(--text,#444);stroke-width:2"/>
+    <!-- piston -->
+    <rect x="145" y="15" width="10" height="75" style="fill:var(--text,#444);opacity:.4"/>
+    <text x="148" y="12" class="mc1t" text-anchor="middle" font-size="10">piston</text>
+    <!-- left labels -->
+    <text x="78" y="47" class="mc1t" text-anchor="middle">P</text>
+    <text x="78" y="62" class="mc1t" text-anchor="middle" font-style="italic">V₁</text>
+    <!-- right labels -->
+    <text x="222" y="47" class="mc1t" text-anchor="middle">P</text>
+    <text x="222" y="62" class="mc1t" text-anchor="middle" font-style="italic">V₂</text>
+    <!-- equal pressure arrows -->
+    <line x1="100" y1="53" x2="140" y2="53" style="stroke:#e63946;stroke-width:1.5;marker-end:url(#mc1ar)"/>
+    <line x1="160" y1="53" x2="120" y2="53" style="stroke:#e63946;stroke-width:1.5;marker-end:url(#mc1ar)"/>
+    <defs><marker id="mc1ar" markerWidth="5" markerHeight="4" refX="4" refY="2" orient="auto"><polygon points="0,0 5,2 0,4" style="fill:#e63946"/></marker></defs>
+    <text x="150" y="100" class="mc1t" text-anchor="middle">Piston stationary ⟹ P₁ = P₂ = P</text>
+    </svg>
+    </figure>
   </li>
   <li>
     <strong>Thermal Equilibrium:</strong> Temperature does not change with time.

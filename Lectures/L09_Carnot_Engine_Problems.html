@@ -78,7 +78,47 @@ $$\boxed{\Delta T = T_1' - T_1 = 933.3 - 560 = 373.3\text{ K}}$$
 <br>(b) Both engines have equal efficiency ($\eta_A = \eta_B$)
 </div>
 <div class="solution">
-<p><em>[Diagram: Source $T_1=900\text{ K} \to Q_1 \to$ Engine A $\to W_A \to$, $Q_2 \to$ Intermediate reservoir $T \to Q_2 \to$ Engine B $\to W_B$, $Q_3 \to$ Sink $T_2=400\text{ K}$]</em></p>
+<figure style="text-align:center;margin:.8rem 0;">
+<svg viewBox="0 0 220 300" style="width:100%;max-width:220px;display:block;margin:0 auto;" aria-label="Cascaded Carnot engines A and B">
+<style>.cs1t{fill:var(--text,#333);font-family:sans-serif;font-size:11px}</style>
+<defs><marker id="cs1a" markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto"><polygon points="0,0 6,2.5 0,5" style="fill:var(--text,#444)"/></marker></defs>
+<!-- T1 = 900K source -->
+<rect x="35" y="5" width="150" height="28" rx="4" style="fill:#fde8e8;stroke:#e63946;stroke-width:1.5"/>
+<text x="110" y="24" class="cs1t" text-anchor="middle" font-weight="bold" style="fill:#e63946">T₁ = 900 K</text>
+<!-- Engine A -->
+<rect x="60" y="65" width="100" height="40" rx="4" style="fill:var(--card-bg,#fff);stroke:#f97316;stroke-width:1.8"/>
+<text x="110" y="82" class="cs1t" text-anchor="middle" font-weight="bold" style="fill:#f97316">Engine A</text>
+<text x="110" y="96" class="cs1t" text-anchor="middle">(Carnot)</text>
+<!-- Intermediate reservoir T -->
+<rect x="35" y="135" width="150" height="28" rx="4" style="fill:#fef3c7;stroke:#d97706;stroke-width:1.5"/>
+<text x="110" y="154" class="cs1t" text-anchor="middle" font-weight="bold" style="fill:#d97706">Intermediate T</text>
+<!-- Engine B -->
+<rect x="60" y="195" width="100" height="40" rx="4" style="fill:var(--card-bg,#fff);stroke:#f97316;stroke-width:1.8"/>
+<text x="110" y="212" class="cs1t" text-anchor="middle" font-weight="bold" style="fill:#f97316">Engine B</text>
+<text x="110" y="226" class="cs1t" text-anchor="middle">(Carnot)</text>
+<!-- T2 = 400K sink -->
+<rect x="35" y="265" width="150" height="28" rx="4" style="fill:#dbeafe;stroke:#2563eb;stroke-width:1.5"/>
+<text x="110" y="284" class="cs1t" text-anchor="middle" font-weight="bold" style="fill:#2563eb">T₂ = 400 K</text>
+<!-- Q1 -->
+<line x1="110" y1="33" x2="110" y2="65" style="stroke:#e63946;stroke-width:1.8" marker-end="url(#cs1a)"/>
+<text x="118" y="52" class="cs1t" style="fill:#e63946">Q₁ ↓</text>
+<!-- W_A -->
+<line x1="160" y1="85" x2="195" y2="85" style="stroke:var(--text,#444);stroke-width:1.8" marker-end="url(#cs1a)"/>
+<text x="168" y="79" class="cs1t">W_A</text>
+<!-- Q2 -->
+<line x1="110" y1="105" x2="110" y2="135" style="stroke:#d97706;stroke-width:1.8" marker-end="url(#cs1a)"/>
+<text x="118" y="123" class="cs1t" style="fill:#d97706">Q₂ ↓</text>
+<!-- Q2 again (from intermediate to B) -->
+<line x1="110" y1="163" x2="110" y2="195" style="stroke:#d97706;stroke-width:1.8" marker-end="url(#cs1a)"/>
+<text x="118" y="182" class="cs1t" style="fill:#d97706">Q₂ ↓</text>
+<!-- W_B -->
+<line x1="160" y1="215" x2="195" y2="215" style="stroke:var(--text,#444);stroke-width:1.8" marker-end="url(#cs1a)"/>
+<text x="168" y="209" class="cs1t">W_B</text>
+<!-- Q3 -->
+<line x1="110" y1="235" x2="110" y2="265" style="stroke:#2563eb;stroke-width:1.8" marker-end="url(#cs1a)"/>
+<text x="118" y="253" class="cs1t" style="fill:#2563eb">Q₃ ↓</text>
+</svg>
+</figure>
 <p>For Carnot engines: $Q_1/T_1 = Q_2/T$ and $Q_2/T = Q_3/T_2$.</p>
 <p>So: $Q_1/Q_2 = T_1/T$ and $Q_2/Q_3 = T/T_2$.</p>
 
@@ -94,7 +134,42 @@ $$T = \sqrt{T_1 T_2} = \sqrt{900 \times 400} = \sqrt{360000} = \boxed{600\text{ 
 
 <h2>2. Refrigerator (Reverse Carnot Engine / Heat Pump)</h2>
 
-<p><em>[Diagram: Left — Heat Engine: Source $T_1 \to Q_1 \to$ H.E. $\to W$, $Q_2 \to$ Sink $T_2$. Right — Refrigerator: Sink $T_2 \to Q_2 \to$ Ref. $\leftarrow W$, $Q_1 \to$ Source $T_1$.]</em></p>
+<figure style="text-align:center;margin:.8rem 0;">
+<svg viewBox="0 0 420 200" style="width:100%;max-width:420px;display:block;margin:0 auto;" aria-label="Heat engine vs refrigerator">
+<style>.he1t{fill:var(--text,#333);font-family:sans-serif;font-size:11px}</style>
+<defs><marker id="he1a" markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto"><polygon points="0,0 6,2.5 0,5" style="fill:var(--text,#444)"/></marker></defs>
+<!-- === LEFT: HEAT ENGINE === -->
+<text x="105" y="14" class="he1t" text-anchor="middle" font-weight="bold">HEAT ENGINE</text>
+<rect x="25" y="20" width="160" height="24" rx="3" style="fill:#fde8e8;stroke:#e63946;stroke-width:1.5"/>
+<text x="105" y="37" class="he1t" text-anchor="middle" style="fill:#e63946">T₁ (hot source)</text>
+<rect x="55" y="85" width="100" height="30" rx="3" style="fill:var(--card-bg,#fff);stroke:#f97316;stroke-width:1.8"/>
+<text x="105" y="105" class="he1t" text-anchor="middle" font-weight="bold" style="fill:#f97316">H.E.</text>
+<rect x="25" y="150" width="160" height="24" rx="3" style="fill:#dbeafe;stroke:#2563eb;stroke-width:1.5"/>
+<text x="105" y="167" class="he1t" text-anchor="middle" style="fill:#2563eb">T₂ (cold sink)</text>
+<line x1="105" y1="44" x2="105" y2="85" style="stroke:#e63946;stroke-width:1.8" marker-end="url(#he1a)"/>
+<text x="113" y="67" class="he1t" style="fill:#e63946">Q₁</text>
+<line x1="105" y1="115" x2="105" y2="150" style="stroke:#2563eb;stroke-width:1.8" marker-end="url(#he1a)"/>
+<text x="113" y="136" class="he1t" style="fill:#2563eb">Q₂</text>
+<line x1="155" y1="100" x2="185" y2="100" style="stroke:var(--text,#444);stroke-width:1.8" marker-end="url(#he1a)"/>
+<text x="162" y="95" class="he1t">W →</text>
+<!-- Divider -->
+<line x1="210" y1="15" x2="210" y2="185" style="stroke:var(--text,#444);stroke-dasharray:4,3;stroke-width:1;opacity:.4"/>
+<!-- === RIGHT: REFRIGERATOR === -->
+<text x="315" y="14" class="he1t" text-anchor="middle" font-weight="bold">REFRIGERATOR</text>
+<rect x="235" y="20" width="160" height="24" rx="3" style="fill:#fde8e8;stroke:#e63946;stroke-width:1.5"/>
+<text x="315" y="37" class="he1t" text-anchor="middle" style="fill:#e63946">T₁ (hot source)</text>
+<rect x="265" y="85" width="100" height="30" rx="3" style="fill:var(--card-bg,#fff);stroke:#16a34a;stroke-width:1.8"/>
+<text x="315" y="105" class="he1t" text-anchor="middle" font-weight="bold" style="fill:#16a34a">Ref.</text>
+<rect x="235" y="150" width="160" height="24" rx="3" style="fill:#dbeafe;stroke:#2563eb;stroke-width:1.5"/>
+<text x="315" y="167" class="he1t" text-anchor="middle" style="fill:#2563eb">T₂ (cold sink)</text>
+<line x1="315" y1="115" x2="315" y2="150" style="stroke:#2563eb;stroke-width:1.8" marker-end="url(#he1a)"/>
+<text x="323" y="136" class="he1t" style="fill:#2563eb">Q₂</text>
+<line x1="315" y1="85" x2="315" y2="44" style="stroke:#e63946;stroke-width:1.8" marker-end="url(#he1a)"/>
+<text x="323" y="67" class="he1t" style="fill:#e63946">Q₁</text>
+<line x1="235" y1="100" x2="265" y2="100" style="stroke:var(--text,#444);stroke-width:1.8" marker-end="url(#he1a)"/>
+<text x="237" y="95" class="he1t">← W</text>
+</svg>
+</figure>
 
 <div class="note">
 <strong>Refrigerator (Air Conditioner / Heat pump):</strong> A reversed Carnot engine that uses work input $W$ to transfer heat $Q_2$ from a cold body at $T_2$ and delivers $Q_1 = W + Q_2$ to a hot body at $T_1$.
@@ -121,7 +196,51 @@ $$\boxed{\alpha = \frac{1-\eta}{\eta}}$$
 </div>
 
 <h3>Physical Cycle of a Refrigerator</h3>
-<p><em>[Diagram: Refrigerant cycle — Compressor (low P, low T gas → high P, high T gas) → Condenser (gas → liquid, high T, high P, rejects heat $Q_1$) → Throttle device (high P liquid → low P liquid) → Evaporator (liquid → gas, low T, low P, absorbs heat $Q_2$, "cooling effect") → back to Compressor. The evaporator is the "cool" compartment of the fridge; the condenser is at the back (hot).]</em></p>
+<figure style="text-align:center;margin:.8rem 0;">
+<svg viewBox="0 0 380 280" style="width:100%;max-width:380px;display:block;margin:0 auto;" aria-label="Refrigerant cycle">
+<style>.rc1t{fill:var(--text,#333);font-family:sans-serif;font-size:11px}</style>
+<defs><marker id="rc1a" markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto"><polygon points="0,0 6,2.5 0,5" style="fill:var(--text,#444)"/></marker></defs>
+<!-- Compressor (bottom-left) -->
+<rect x="20" y="185" width="110" height="50" rx="4" style="fill:var(--card-bg,#fff);stroke:var(--text,#444);stroke-width:1.8"/>
+<text x="75" y="207" class="rc1t" text-anchor="middle" font-weight="bold">Compressor</text>
+<text x="75" y="221" class="rc1t" text-anchor="middle" font-size="10">Low P,T gas →</text>
+<text x="75" y="233" class="rc1t" text-anchor="middle" font-size="10">High P,T gas</text>
+<!-- Condenser (top-left) -->
+<rect x="20" y="45" width="110" height="50" rx="4" style="fill:#fde8e8;stroke:#e63946;stroke-width:1.8"/>
+<text x="75" y="67" class="rc1t" text-anchor="middle" font-weight="bold" style="fill:#e63946">Condenser</text>
+<text x="75" y="81" class="rc1t" text-anchor="middle" font-size="10">Gas → Liquid</text>
+<text x="75" y="93" class="rc1t" text-anchor="middle" font-size="10">(rejects Q₁) 🔥</text>
+<!-- Throttle (top-right) -->
+<rect x="250" y="45" width="110" height="50" rx="4" style="fill:var(--card-bg,#fff);stroke:#d97706;stroke-width:1.8"/>
+<text x="305" y="67" class="rc1t" text-anchor="middle" font-weight="bold" style="fill:#d97706">Throttle</text>
+<text x="305" y="81" class="rc1t" text-anchor="middle" font-size="10">High P liq. →</text>
+<text x="305" y="93" class="rc1t" text-anchor="middle" font-size="10">Low P liq.</text>
+<!-- Evaporator (bottom-right) -->
+<rect x="250" y="185" width="110" height="50" rx="4" style="fill:#dbeafe;stroke:#2563eb;stroke-width:1.8"/>
+<text x="305" y="207" class="rc1t" text-anchor="middle" font-weight="bold" style="fill:#2563eb">Evaporator</text>
+<text x="305" y="221" class="rc1t" text-anchor="middle" font-size="10">Liq. → Gas</text>
+<text x="305" y="233" class="rc1t" text-anchor="middle" font-size="10">(absorbs Q₂) ❄</text>
+<!-- Arrows: Compressor → Condenser (up, left side) -->
+<line x1="75" y1="185" x2="75" y2="95" style="stroke:var(--text,#444);stroke-width:2" marker-end="url(#rc1a)"/>
+<!-- Condenser → Throttle (right, top) -->
+<line x1="130" y1="70" x2="250" y2="70" style="stroke:var(--text,#444);stroke-width:2" marker-end="url(#rc1a)"/>
+<!-- Throttle → Evaporator (down, right side) -->
+<line x1="305" y1="95" x2="305" y2="185" style="stroke:var(--text,#444);stroke-width:2" marker-end="url(#rc1a)"/>
+<!-- Evaporator → Compressor (left, bottom) -->
+<line x1="250" y1="210" x2="130" y2="210" style="stroke:var(--text,#444);stroke-width:2" marker-end="url(#rc1a)"/>
+<!-- Q₁ arrow (hot, exits condenser upward) -->
+<line x1="75" y1="45" x2="75" y2="20" style="stroke:#e63946;stroke-width:2" marker-end="url(#rc1a)"/>
+<text x="82" y="35" class="rc1t" style="fill:#e63946">Q₁ out</text>
+<!-- Q₂ arrow (cool, enters evaporator from below) -->
+<line x1="305" y1="260" x2="305" y2="235" style="stroke:#2563eb;stroke-width:2" marker-end="url(#rc1a)"/>
+<text x="313" y="255" class="rc1t" style="fill:#2563eb">Q₂ in</text>
+<!-- W arrow into compressor -->
+<line x1="190" y1="210" x2="175" y2="210" style="stroke:var(--text,#444);stroke-width:1;opacity:.4"/>
+<line x1="190" y1="265" x2="190" y2="210" style="stroke:var(--text,#444);stroke-width:2" marker-end="url(#rc1a)"/>
+<text x="196" y="248" class="rc1t">W in</text>
+</svg>
+<figcaption style="font-size:.82rem;color:var(--text,#555);opacity:.7;margin-top:.2rem;">Vapour-compression refrigerant cycle. Condenser (back of fridge, hot) rejects $Q_1$; evaporator (cool compartment) absorbs $Q_2$.</figcaption>
+</figure>
 
 <h2>3. Refrigerator / Air Conditioner Problems</h2>
 

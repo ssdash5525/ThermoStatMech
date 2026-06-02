@@ -55,7 +55,32 @@
 <strong>Q1 (CSIR NET):</strong> A liquid of density $0.2\text{ g/cm}^3$ flows through a calorimeter at the rate of $10\text{ cm}^3/\text{s}$. Heat is added by a 250 W electric heating coil and a temperature difference of 25°C is established in steady state between the inflow and outflow points. Find the specific heat of the liquid.
 </div>
 <div class="solution">
-<p><em>[Diagram: Flow calorimeter — liquid enters at temperature $T_1$, heater of power $P = 250\text{ W}$ is in middle, liquid exits at temperature $T_2 > T_1$ with $\Delta T = T_2 - T_1 = 25°C$. At steady state, all electrical power goes into heating the liquid.]</em></p>
+<figure style="text-align:center;margin:.8rem 0;">
+<svg viewBox="0 0 400 100" style="width:100%;max-width:400px;display:block;margin:0 auto;" aria-label="Flow calorimeter">
+<style>.fc1t{fill:var(--text,#333);font-family:sans-serif;font-size:11px}</style>
+<defs><marker id="fc1a" markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto"><polygon points="0,0 6,2.5 0,5" style="fill:var(--text,#444)"/></marker></defs>
+<!-- Flow pipe -->
+<rect x="35" y="35" width="320" height="30" rx="4" style="fill:var(--result-bg,#dbeafe);stroke:#2563eb;stroke-width:1.5"/>
+<!-- Flow arrow -->
+<line x1="38" y1="50" x2="355" y2="50" style="stroke:#2563eb;stroke-width:1.5;opacity:.3" marker-end="url(#fc1a)"/>
+<!-- Heater in middle -->
+<rect x="155" y="25" width="80" height="50" rx="4" style="fill:#fde8e8;stroke:#e63946;stroke-width:2"/>
+<text x="195" y="48" class="fc1t" text-anchor="middle" font-weight="bold" style="fill:#e63946">Heater</text>
+<text x="195" y="62" class="fc1t" text-anchor="middle" style="fill:#e63946">P = 250 W</text>
+<!-- Entry label -->
+<text x="30" y="26" class="fc1t" text-anchor="middle">In</text>
+<text x="30" y="38" class="fc1t" text-anchor="middle" font-style="italic">T₁</text>
+<!-- Arrow in -->
+<line x1="8" y1="50" x2="35" y2="50" style="stroke:#2563eb;stroke-width:2" marker-end="url(#fc1a)"/>
+<!-- Exit label -->
+<text x="370" y="26" class="fc1t" text-anchor="middle">Out</text>
+<text x="370" y="38" class="fc1t" text-anchor="middle" font-style="italic">T₂</text>
+<!-- Arrow out -->
+<line x1="355" y1="50" x2="390" y2="50" style="stroke:#2563eb;stroke-width:2" marker-end="url(#fc1a)"/>
+<!-- Delta T label -->
+<text x="195" y="88" class="fc1t" text-anchor="middle">ΔT = T₂ − T₁ = 25 °C</text>
+</svg>
+</figure>
 
 $$\frac{dQ}{dt} = P = 250\text{ W}$$
 $$\frac{dQ}{dt} = \frac{dm}{dt}\cdot s\cdot\Delta T$$

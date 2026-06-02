@@ -62,7 +62,37 @@ A cylinder of length $\ell$ is closed at the bottom. A gas at pressure $P_0$ and
 The process is <strong>isothermal</strong>. Find the piston thickness $x$.
 </div>
 <div class="solution">
-<p><em>[Diagram: Cylinder of length $\ell$, area $A$. Initially gas $P_0$, length $\ell$. After inserting two pistons of thickness $x$ each and allowing gas to equilibrate isothermally: Upper piston (top of cylinder, weight pushes down), lower piston below it. The two pistons are separated. Three gas regions: upper $\frac{\ell}{4}$ (approx), middle $\frac{3\ell}{4}-x$, lower $\ell-x$.]</em></p>
+<figure style="text-align:center;margin:.8rem 0;">
+<svg viewBox="0 0 200 260" style="width:100%;max-width:200px;display:block;margin:0 auto;" aria-label="Cylinder with two pistons three gas regions">
+<style>.cy2t{fill:var(--text,#333);font-family:sans-serif;font-size:10px}</style>
+<!-- Cylinder walls -->
+<rect x="60" y="10" width="80" height="235" rx="3" style="fill:none;stroke:var(--text,#444);stroke-width:2"/>
+<!-- Upper piston -->
+<rect x="60" y="68" width="80" height="10" style="fill:var(--text,#444);opacity:.5"/>
+<text x="145" y="76" class="cy2t">piston 1 (mass m)</text>
+<!-- Lower piston -->
+<rect x="60" y="118" width="80" height="10" style="fill:var(--text,#444);opacity:.5"/>
+<text x="145" y="126" class="cy2t">piston 2 (mass m)</text>
+<!-- Region labels -->
+<text x="100" y="45" class="cy2t" text-anchor="middle" font-weight="bold">Region 1</text>
+<text x="100" y="57" class="cy2t" text-anchor="middle">ℓ/4 − x</text>
+<text x="100" y="97" class="cy2t" text-anchor="middle" font-weight="bold">Region 2</text>
+<text x="100" y="109" class="cy2t" text-anchor="middle">3ℓ/4 − x</text>
+<text x="100" y="160" class="cy2t" text-anchor="middle" font-weight="bold">Region 3</text>
+<text x="100" y="172" class="cy2t" text-anchor="middle">ℓ − x</text>
+<!-- Total length bracket -->
+<line x1="148" y1="10" x2="148" y2="245" style="stroke:var(--text,#444);stroke-width:1"/>
+<line x1="143" y1="10" x2="153" y2="10" style="stroke:var(--text,#444);stroke-width:1"/>
+<line x1="143" y1="245" x2="153" y2="245" style="stroke:var(--text,#444);stroke-width:1"/>
+<text x="162" y="133" class="cy2t" transform="rotate(90,162,133)">Total length ℓ</text>
+<!-- P labels -->
+<text x="18" y="45" class="cy2t">P₁ =</text>
+<text x="10" y="57" class="cy2t">P₀+mg/A</text>
+<text x="18" y="97" class="cy2t">P₂ = ?</text>
+<text x="18" y="160" class="cy2t">P₃ =</text>
+<text x="10" y="172" class="cy2t">P₀−mg/A</text>
+</svg>
+</figure>
 
 <p>Initial state: $P_0 \cdot A\ell = nRT$ (total gas).</p>
 <p>Final pressures: $P_1 = P_0 + mg/A$, $P_2 = P_0 - mg/A$.</p>
@@ -89,7 +119,30 @@ $$x = 0.93\ell \quad\text{(physically unreasonable)} \quad\text{or}\quad \boxed{
 Hydrogen gas ($m_1$ kg, molar mass $M_{H_2}$) and helium gas ($m_2$ kg, molar mass $M_{He}$) are separated by a movable adiabatic piston. Two resistors $R_1 = R_0 + \alpha T_1$ and $R_2 = ?$ are embedded in the respective compartments and connected to a battery through a key $K$. When key $K$ is closed, the piston does not move. Find $R_2$.
 </div>
 <div class="solution">
-<p><em>[Diagram: Box with movable adiabatic piston. Left: H₂ ($m_1$, $M_{H_2}$, volume $V_1$), resistor $R_1$. Right: He ($m_2$, $M_{He}$, volume $V_2$), resistor $R_2$. Battery + key in series with both resistors. Piston stationary ⟹ pressure balance throughout.]</em></p>
+<figure style="text-align:center;margin:.8rem 0;">
+<svg viewBox="0 0 360 115" style="width:100%;max-width:360px;display:block;margin:0 auto;" aria-label="H2 and He with resistors and battery">
+<style>.hh1t{fill:var(--text,#333);font-family:sans-serif;font-size:11px}</style>
+<!-- Outer box -->
+<rect x="10" y="10" width="280" height="80" rx="4" style="fill:none;stroke:var(--text,#444);stroke-width:2"/>
+<!-- Adiabatic piston -->
+<rect x="148" y="10" width="8" height="80" style="fill:var(--text,#444);opacity:.4"/>
+<text x="152" y="7" class="hh1t" text-anchor="middle" font-size="9">adiabatic piston</text>
+<!-- Left: H₂ -->
+<text x="79" y="33" class="hh1t" text-anchor="middle" font-weight="bold">H₂</text>
+<text x="79" y="46" class="hh1t" text-anchor="middle">m₁, M_H₂, V₁</text>
+<text x="79" y="59" class="hh1t" text-anchor="middle">R₁ = R₀+αT₁</text>
+<!-- Right: He -->
+<text x="224" y="33" class="hh1t" text-anchor="middle" font-weight="bold">He</text>
+<text x="224" y="46" class="hh1t" text-anchor="middle">m₂, M_He, V₂</text>
+<text x="224" y="59" class="hh1t" text-anchor="middle">R₂ = ?</text>
+<!-- Battery + key circuit below box -->
+<text x="152" y="103" class="hh1t" text-anchor="middle">Battery + Key K (in series with R₁ and R₂)</text>
+<!-- Piston equilibrium note -->
+<text x="295" y="50" class="hh1t" font-size="10" style="fill:#16a34a">Piston</text>
+<text x="295" y="62" class="hh1t" font-size="10" style="fill:#16a34a">stationary</text>
+<text x="295" y="74" class="hh1t" font-size="10" style="fill:#16a34a">P₁ = P₂</text>
+</svg>
+</figure>
 
 <p>Since piston doesn't move: $P_1 = P_2$ at all times, and since $P_i = n_i RT_i/V_i$:</p>
 $$\frac{n_1 T_1}{V_1} = \frac{n_2 T_2}{V_2} \implies \frac{n_1\,dT_1}{V_1} = \frac{n_2\,dT_2}{V_2} \implies \frac{dT_1}{dT_2} = \frac{n_2 V_1}{n_1 V_2}$$

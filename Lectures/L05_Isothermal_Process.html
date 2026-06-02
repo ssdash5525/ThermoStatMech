@@ -121,7 +121,38 @@ $$W = P_{\text{ext}}(V_2-V_1) = 10^5\,(10-5) = 5\times10^5\text{ J}$$
 $$W_{\text{Rev. Iso. Exp.}} > W_{\text{Irr. Iso. Exp.}}$$
 </div>
 
-<p><em>[Diagram: PV graph showing the isothermal curve ($PV = \text{const}$, hyperbola) from $(P_1,V_1)$ to $(P_2,V_2)$. The reversible work (area under the smooth hyperbola — larger, blue hatched region) is greater than the irreversible work (area of rectangle $P_2 \times (V_2-V_1)$ — smaller, green hatched region). As the step size $\Delta \to 0$ (infinite number of small irreversible steps), the irreversible process approaches the reversible process.]</em></p>
+<figure style="text-align:center;margin:1rem 0;">
+<svg viewBox="0 0 430 250" style="width:100%;max-width:430px;display:block;margin:0 auto;" aria-label="Reversible vs irreversible expansion PV">
+<style>.rv1ax{stroke:var(--text,#444);fill:none;stroke-width:1.5}.rv1t{fill:var(--text,#444);font-family:Georgia,Times,serif}</style>
+<defs><marker id="rv1a" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0,0 7,2.5 0,5" style="fill:var(--text,#444)"/></marker></defs>
+<line x1="58" y1="222" x2="418" y2="222" class="rv1ax" marker-end="url(#rv1a)"/>
+<line x1="60" y1="226" x2="60" y2="12" class="rv1ax" marker-end="url(#rv1a)"/>
+<text x="421" y="227" class="rv1t" font-size="15" font-style="italic">V</text>
+<text x="44" y="20" class="rv1t" font-size="15" font-style="italic">P</text>
+<!-- Tick marks -->
+<line x1="95" y1="218" x2="95" y2="226"/><text x="95" y="237" class="rv1t" font-size="11" text-anchor="middle" font-style="italic">V₁</text>
+<line x1="375" y1="218" x2="375" y2="226"/><text x="375" y="237" class="rv1t" font-size="11" text-anchor="middle" font-style="italic">V₂</text>
+<line x1="56" y1="55" x2="64" y2="55"/><text x="52" y="59" class="rv1t" font-size="11" text-anchor="end" font-style="italic">P₁</text>
+<line x1="56" y1="185" x2="64" y2="185"/><text x="52" y="189" class="rv1t" font-size="11" text-anchor="end" font-style="italic">P₂</text>
+<!-- Irreversible work area (small, green, rectangle at P₂) -->
+<rect x="95" y="185" width="280" height="37" style="fill:#16a34a;opacity:.20"/>
+<!-- Reversible work area (large, blue, under hyperbola) -->
+<path d="M 95,55 C 140,58 260,120 375,185 L 375,222 L 95,222 Z" style="fill:#2563eb;opacity:.15"/>
+<!-- Isothermal hyperbola -->
+<path d="M 95,55 C 140,58 260,120 375,185" stroke="#2563eb" stroke-width="2.2" fill="none"/>
+<!-- P₂ horizontal dashed -->
+<line x1="64" y1="185" x2="375" y2="185" style="stroke:var(--text,#444);stroke-dasharray:5,3;stroke-width:1"/>
+<!-- V₁ vertical dashed -->
+<line x1="95" y1="55" x2="95" y2="222" style="stroke:var(--text,#444);stroke-dasharray:5,3;stroke-width:1"/>
+<!-- Endpoint dots -->
+<circle cx="95" cy="55" r="4" style="fill:#e63946"/><text x="100" y="50" class="rv1t" font-size="11" style="fill:#e63946">(P₁,V₁)</text>
+<circle cx="375" cy="185" r="4" style="fill:#e63946"/><text x="340" y="198" class="rv1t" font-size="11" style="fill:#e63946">(P₂,V₂)</text>
+<!-- Labels -->
+<text x="200" y="140" class="rv1t" font-size="12" text-anchor="middle" style="fill:#2563eb">W_rev (blue area)</text>
+<text x="230" y="208" class="rv1t" font-size="11" text-anchor="middle" style="fill:#16a34a">W_irr = P₂(V₂−V₁)</text>
+</svg>
+<figcaption style="font-size:.82rem;color:var(--text,#555);opacity:.7;margin-top:.3rem;">Expansion: reversible work (area under hyperbola, blue) $>$ irreversible work (rectangle at $P_2$, green).</figcaption>
+</figure>
 
 <h3>Compression (from $(P_2,V_2)$ to $(P_1,V_1)$, $P_1 > P_2$)</h3>
 
@@ -129,7 +160,36 @@ $$W_{\text{Rev. Iso. Exp.}} > W_{\text{Irr. Iso. Exp.}}$$
 $$|W_{\text{Rev. Iso. Comp.}}| < |W_{\text{Irr. Iso. Comp.}}|$$
 </div>
 
-<p><em>[Diagram: PV graph showing compression. The irreversible compression (steps from high-pressure state going down along staircases, larger area) requires more work done ON the system than the reversible compression (smooth curve, smaller area). Reversible compression is the minimum work for compression.]</em></p>
+<figure style="text-align:center;margin:1rem 0;">
+<svg viewBox="0 0 430 250" style="width:100%;max-width:430px;display:block;margin:0 auto;" aria-label="Reversible vs irreversible compression PV">
+<style>.rv2ax{stroke:var(--text,#444);fill:none;stroke-width:1.5}.rv2t{fill:var(--text,#444);font-family:Georgia,Times,serif}</style>
+<defs><marker id="rv2a" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0,0 7,2.5 0,5" style="fill:var(--text,#444)"/></marker></defs>
+<line x1="58" y1="222" x2="418" y2="222" class="rv2ax" marker-end="url(#rv2a)"/>
+<line x1="60" y1="226" x2="60" y2="12" class="rv2ax" marker-end="url(#rv2a)"/>
+<text x="421" y="227" class="rv2t" font-size="15" font-style="italic">V</text>
+<text x="44" y="20" class="rv2t" font-size="15" font-style="italic">P</text>
+<line x1="95" y1="218" x2="95" y2="226"/><text x="95" y="237" class="rv2t" font-size="11" text-anchor="middle" font-style="italic">V₁</text>
+<line x1="375" y1="218" x2="375" y2="226"/><text x="375" y="237" class="rv2t" font-size="11" text-anchor="middle" font-style="italic">V₂</text>
+<line x1="56" y1="55" x2="64" y2="55"/><text x="52" y="59" class="rv2t" font-size="11" text-anchor="end" font-style="italic">P₁</text>
+<line x1="56" y1="185" x2="64" y2="185"/><text x="52" y="189" class="rv2t" font-size="11" text-anchor="end" font-style="italic">P₂</text>
+<!-- Irreversible compression area (large, orange, rectangle at P₁) -->
+<rect x="95" y="55" width="280" height="167" style="fill:#f97316;opacity:.18"/>
+<!-- Reversible compression area (smaller, blue, under hyperbola) -->
+<path d="M 95,55 C 140,58 260,120 375,185 L 375,222 L 95,222 Z" style="fill:#2563eb;opacity:.15"/>
+<!-- Isothermal hyperbola -->
+<path d="M 95,55 C 140,58 260,120 375,185" stroke="#2563eb" stroke-width="2.2" fill="none"/>
+<!-- P₁ horizontal dashed -->
+<line x1="64" y1="55" x2="375" y2="55" style="stroke:var(--text,#444);stroke-dasharray:5,3;stroke-width:1"/>
+<!-- Endpoint dots -->
+<circle cx="375" cy="185" r="4" style="fill:#16a34a"/><text x="340" y="200" class="rv2t" font-size="11" style="fill:#16a34a">(P₂,V₂) start</text>
+<circle cx="95" cy="55" r="4" style="fill:#16a34a"/><text x="100" y="50" class="rv2t" font-size="11" style="fill:#16a34a">(P₁,V₁) end</text>
+<!-- Arrow showing compression direction -->
+<text x="240" y="95" class="rv2t" font-size="12" text-anchor="middle" style="fill:#f97316">W_irr (larger)</text>
+<text x="230" y="175" class="rv2t" font-size="11" text-anchor="middle" style="fill:#2563eb">W_rev (smaller)</text>
+<text x="200" y="248" class="rv2t" font-size="10" text-anchor="middle">← compression direction</text>
+</svg>
+<figcaption style="font-size:.82rem;color:var(--text,#555);opacity:.7;margin-top:.3rem;">Compression: irreversible work done on gas (orange, larger) $>$ reversible work (blue, smaller). Reversible compression is the <em>minimum</em> work.</figcaption>
+</figure>
 
 <div class="note">
 <strong>Physical meaning:</strong> In a reversible expansion you extract maximum work; in a reversible compression you do minimum work. This is why reversible processes are ideal limits.

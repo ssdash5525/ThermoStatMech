@@ -126,7 +126,27 @@ For ideal gas: $V = nRT/P \Rightarrow (\partial V/\partial P)_T = -nRT/P^2$:
 <br>(a) Find the final temperature of the right compartment. (b) Find the final temperature and pressure of the left compartment.
 </div>
 <div class="solution">
-<p><em>[Diagram: Box divided by movable partition. Left: heater, n=1, T₀, V₀ → final 3V₀/2, T_L. Right: n=1, T₀, V₀ → final V₀/2, T_R. γ = C_p/C_V = 3R/2R = 1.5]</em></p>
+<figure style="text-align:center;margin:.8rem 0;">
+<svg viewBox="0 0 360 120" style="width:100%;max-width:360px;display:block;margin:0 auto;" aria-label="Container with movable partition, heater on left">
+<style>.pt2t{fill:var(--text,#333);font-family:sans-serif;font-size:11px}</style>
+<defs><marker id="pt2a" markerWidth="5" markerHeight="4" refX="4" refY="2" orient="auto"><polygon points="0,0 5,2 0,4" style="fill:var(--text,#444)"/></marker></defs>
+<!-- Outer box -->
+<rect x="10" y="15" width="340" height="85" rx="4" style="fill:none;stroke:var(--text,#444);stroke-width:2"/>
+<!-- Movable piston (initially at centre, moves right) -->
+<rect x="179" y="15" width="8" height="85" style="fill:var(--text,#444);opacity:.35"/>
+<text x="183" y="11" class="pt2t" text-anchor="middle" font-size="10">piston →</text>
+<!-- Left side: heater, initial state -->
+<text x="55" y="38" class="pt2t" text-anchor="middle" font-weight="bold" style="fill:#e63946">🔥 Heater</text>
+<text x="55" y="52" class="pt2t" text-anchor="middle">n=1, T₀, V₀</text>
+<text x="55" y="66" class="pt2t" text-anchor="middle" style="fill:#e63946">→ final: 3V₀/2, T_L</text>
+<!-- Right side: insulated -->
+<text x="270" y="45" class="pt2t" text-anchor="middle">n=1, T₀, V₀</text>
+<text x="270" y="59" class="pt2t" text-anchor="middle">(adiabatic)</text>
+<text x="270" y="73" class="pt2t" text-anchor="middle" style="fill:#2563eb">→ final: V₀/2, T_R</text>
+<!-- γ label -->
+<text x="183" y="110" class="pt2t" text-anchor="middle">γ = C_P/C_V = 3R/2R = 3/2</text>
+</svg>
+</figure>
 
 <p><strong>(a) Right compartment</strong> (adiabatic compression from $V_0$ to $V_0/2$):</p>
 $$T_0(V_0)^{\gamma-1} = T_R\left(\frac{V_0}{2}\right)^{\gamma-1}$$
