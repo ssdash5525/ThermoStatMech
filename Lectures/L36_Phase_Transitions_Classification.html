@@ -115,9 +115,9 @@
 <tr><td>1st order</td><td>Tent / $\wedge$-shape — continuous but has a sharp <em>kink</em> at $T_r$; non-differentiable</td><td>Latent heat; coexistence at $T_r$</td></tr>
 </table>
 <figure style="text-align:center;margin:1rem 0;">
-<svg viewBox="0 0 500 195" style="width:100%;max-width:500px;display:block;margin:0 auto;" aria-label="g vs T for 1st and 2nd order transitions">
+<svg viewBox="0 0 560 210" style="width:100%;max-width:560px;display:block;margin:0 auto;" aria-label="g vs T for 1st and 2nd order transitions">
 <style>
-.gvax{stroke:var(--text,#444);fill:none;stroke-width:1.3}
+.gvax{stroke:var(--text,#444);fill:none;stroke-width:1.5}
 .gvt{fill:var(--text,#444);font-family:Georgia,Times,serif}
 .gvvl{stroke:var(--text,#444);stroke-width:1;stroke-dasharray:5,3;fill:none}
 </style>
@@ -127,44 +127,44 @@
   </marker>
 </defs>
 <!-- ── Left panel: 1st order ── -->
-<text x="128" y="14" class="gvt" font-size="13" text-anchor="middle" font-weight="bold">1st Order</text>
+<text x="138" y="16" class="gvt" font-size="14" text-anchor="middle" font-weight="bold">1st Order</text>
 <!-- axes -->
-<line x1="22" y1="168" x2="235" y2="168" class="gvax" marker-end="url(#gva1)"/>
-<line x1="24" y1="172" x2="24" y2="20" class="gvax" marker-end="url(#gva1)"/>
-<text x="238" y="172" class="gvt" font-size="13" font-style="italic">T</text>
-<text x="10" y="26" class="gvt" font-size="13" font-style="italic">g</text>
+<line x1="22" y1="175" x2="250" y2="175" class="gvax" marker-end="url(#gva1)"/>
+<line x1="24" y1="179" x2="24" y2="22" class="gvax" marker-end="url(#gva1)"/>
+<text x="254" y="179" class="gvt" font-size="14" font-style="italic">T</text>
+<text x="10" y="28" class="gvt" font-size="14" font-style="italic">g</text>
 <!-- Tr dashed line -->
-<line x1="128" y1="25" x2="128" y2="168" class="gvvl"/>
-<text x="128" y="180" class="gvt" font-size="11" text-anchor="middle" font-style="italic">T<tspan dy="3" font-size="9">r</tspan></text>
-<!-- Phase 1 (stable left, metastable right as dashed) — shallower slope -->
-<path d="M 28,58 C 68,68 105,80 128,88" stroke="#e63946" stroke-width="2.2" fill="none"/>
-<path d="M 128,88 C 155,96 192,107 225,115" stroke="#e63946" stroke-width="1.5" fill="none" stroke-dasharray="5,3"/>
-<!-- Phase 2 (metastable left as dashed, stable right) — steeper slope -->
-<path d="M 28,35 C 68,52 105,74 128,88" stroke="#2563eb" stroke-width="1.5" fill="none" stroke-dasharray="5,3"/>
-<path d="M 128,88 C 155,106 192,135 225,150" stroke="#2563eb" stroke-width="2.2" fill="none"/>
-<!-- Kink label -->
-<circle cx="128" cy="88" r="3.5" fill="#333" style="fill:var(--text,#444)"/>
-<text x="135" y="83" class="gvt" font-size="10" font-style="italic">kink (non-diff.)</text>
+<line x1="138" y1="28" x2="138" y2="175" class="gvvl"/>
+<text x="138" y="191" class="gvt" font-size="12" text-anchor="middle" font-style="italic">Tr</text>
+<!-- Phase 1 (stable left, dashed right) -->
+<path d="M 30,62 C 72,72 110,84 138,93" stroke="#e63946" stroke-width="2.2" fill="none"/>
+<path d="M 138,93 C 162,101 196,112 232,120" stroke="#e63946" stroke-width="1.5" fill="none" stroke-dasharray="5,3"/>
+<!-- Phase 2 (dashed left, stable right) -->
+<path d="M 30,38 C 72,56 110,78 138,93" stroke="#2563eb" stroke-width="1.5" fill="none" stroke-dasharray="5,3"/>
+<path d="M 138,93 C 162,112 196,142 232,158" stroke="#2563eb" stroke-width="2.2" fill="none"/>
+<!-- Kink dot + label -->
+<circle cx="138" cy="93" r="4" style="fill:var(--text,#444)"/>
+<text x="146" y="88" class="gvt" font-size="11" font-style="italic">kink (non-diff.)</text>
 <!-- Phase labels -->
-<text x="55" y="55" class="gvt" font-size="10" style="fill:#e63946">Phase 1</text>
-<text x="55" y="32" class="gvt" font-size="10" style="fill:#2563eb">Phase 2</text>
+<text x="56" y="58" class="gvt" font-size="12" style="fill:#e63946">Phase 1</text>
+<text x="56" y="36" class="gvt" font-size="12" style="fill:#2563eb">Phase 2</text>
 <!-- ── Right panel: 2nd order ── -->
-<text x="373" y="14" class="gvt" font-size="13" text-anchor="middle" font-weight="bold">2nd Order</text>
+<text x="418" y="16" class="gvt" font-size="14" text-anchor="middle" font-weight="bold">2nd Order</text>
 <!-- axes -->
-<line x1="265" y1="168" x2="480" y2="168" class="gvax" marker-end="url(#gva1)"/>
-<line x1="267" y1="172" x2="267" y2="20" class="gvax" marker-end="url(#gva1)"/>
-<text x="483" y="172" class="gvt" font-size="13" font-style="italic">T</text>
-<text x="253" y="26" class="gvt" font-size="13" font-style="italic">g</text>
+<line x1="298" y1="175" x2="530" y2="175" class="gvax" marker-end="url(#gva1)"/>
+<line x1="300" y1="179" x2="300" y2="22" class="gvax" marker-end="url(#gva1)"/>
+<text x="534" y="179" class="gvt" font-size="14" font-style="italic">T</text>
+<text x="286" y="28" class="gvt" font-size="14" font-style="italic">g</text>
 <!-- Tr dashed line -->
-<line x1="373" y1="25" x2="373" y2="168" class="gvvl"/>
-<text x="373" y="180" class="gvt" font-size="11" text-anchor="middle" font-style="italic">T<tspan dy="3" font-size="9">r</tspan></text>
-<!-- Single smooth curve — no kink -->
-<path d="M 272,55 C 315,67 355,78 373,86 S 450,118 478,130" stroke="#16a34a" stroke-width="2.2" fill="none"/>
-<!-- "Smooth" label at Tr -->
-<circle cx="373" cy="86" r="3.5" fill="#333" style="fill:var(--text,#444)"/>
-<text x="380" y="81" class="gvt" font-size="10" font-style="italic" style="fill:#16a34a">smooth (g' cts.)</text>
-<!-- g'' discontinuous label -->
-<text x="270" y="155" class="gvt" font-size="10">g″ has jump at T<tspan dy="3" font-size="8">r</tspan></text>
+<line x1="418" y1="28" x2="418" y2="175" class="gvvl"/>
+<text x="418" y="191" class="gvt" font-size="12" text-anchor="middle" font-style="italic">Tr</text>
+<!-- Single smooth curve -->
+<path d="M 304,58 C 350,70 393,82 418,90 S 500,122 526,135" stroke="#16a34a" stroke-width="2.2" fill="none"/>
+<!-- Smooth dot + label -->
+<circle cx="418" cy="90" r="4" style="fill:var(--text,#444)"/>
+<text x="426" y="86" class="gvt" font-size="11" font-style="italic" style="fill:#16a34a">smooth (g, g' cts.)</text>
+<!-- g'' label -->
+<text x="305" y="162" class="gvt" font-size="11">g'' jumps at Tr</text>
 </svg>
 <figcaption style="font-size:.82rem;color:var(--text,#555);opacity:.7;margin-top:.3rem;">Left: 1st order — $g$ has a kink at $T_r$ (two phases with different slopes meet); $g'$ is discontinuous. Right: 2nd order — $g$ and $g'$ are continuous; only $g''$ jumps.</figcaption>
 </figure>
