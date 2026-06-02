@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>L35 – Random Walk Problems &amp; Black-Body Radiation</title>
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script>
+(function(){
+  function getPreferredTheme(){
+    try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  function updateToggleButtons(){
+    var isDark = document.documentElement.classList.contains('dark');
+    var label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    var icon = isDark ? '☀' : '🌙';
+    document.querySelectorAll('.theme-toggle').forEach(function(btn){
+      btn.textContent = icon;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
+  var theme = getPreferredTheme();
+  if (theme === 'dark') document.documentElement.classList.add('dark');
+  window.toggleTheme = function(){
+    var isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    updateToggleButtons();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateToggleButtons);
+  } else {
+    updateToggleButtons();
+  }
+})();
+</script>
+<link rel="stylesheet" href="../lectures.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html">← Index</a> |
+  <a href="L34_Fermi_Gas_Problems_And_Random_Walk.html">← L34</a> |
+  <a href="L36_Phase_Transitions_Classification.html">L36 →</a>
+  |
+  <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+</nav>
+
+<h1>L35 – Random Walk Problems &amp; Black-Body Radiation</h1>
+<p><em>Topics: 2D triangular lattice random walk PYQ, black-body radiation — spectral energy density, Prevost theory, Kirchhoff's law, Wien displacement law, Stefan-Boltzmann law, emissivity, power loss, Sun-Earth balance, PYQs</em></p>
+
+<h2>1. PYQ — 2D Triangular Lattice Random Walk (Revisited)</h2>
+<div class="pyq">
+<div class="problem">
+<strong>Q (CSIR NET):</strong> A random walker on an infinite 2D triangular lattice moves to any of the nearest-neighbour sites with equal probability. What is the probability of returning to the starting position at the end of exactly 3 steps?<br>
+(a) $1/36$ &ensp; (b) $1/216$ &ensp; (c) $1/18$ &ensp; (d) $1/12$
+</div>
+<div class="solution">
+<p>Each site of a triangular lattice has <strong>6 nearest neighbours</strong>.</p>
+<ul>
+  <li><strong>Step 1:</strong> Walker moves to any neighbour — probability $= 6/6 = 1$.</li>
+  <li><strong>Step 2:</strong> From the new site, must land on a site that is also a neighbour of the origin. On a triangular lattice, the current site shares exactly <strong>2</strong> common neighbours with the origin. Probability $= 2/6 = 1/3$.</li>
+  <li><strong>Step 3:</strong> From this second site, exactly <strong>1</strong> of its 6 neighbours is the origin. Probability $= 1/6$.</li>
+</ul>
+$$P = 1 \times \frac{1}{3} \times \frac{1}{6} = \boxed{\frac{1}{18}} \quad\textbf{Answer: (c)}$$
+</div>
+</div>
+
+<h2>2. Thermal Radiation — Definitions</h2>
+<div class="box">
+<p>Every body at a finite temperature emits electromagnetic radiation. Relevant quantities:</p>
+<ul>
+  <li>$U_\lambda$ — spectral energy density (energy per unit volume per unit wavelength)</li>
+  <li>$U = \displaystyle\int_0^\infty U_\lambda\,d\lambda$ — total energy density (energy per unit volume)</li>
+  <li>$E_\lambda$ — spectral emissive power (energy emitted per unit area per unit time per unit wavelength)</li>
+  <li>$E = \displaystyle\int_0^\infty E_\lambda\,d\lambda$ — total emissive power (power per unit area)</li>
+</ul>
+
+<h3>Modes of Heat Transfer</h3>
+<table>
+<tr><th>Mode</th><th>Medium required?</th><th>Mechanism</th></tr>
+<tr><td>Conduction</td><td>Yes (solid/fluid)</td><td>Direct molecular collisions</td></tr>
+<tr><td>Convection</td><td>Yes (fluid)</td><td>Bulk fluid motion</td></tr>
+<tr><td>Radiation</td><td>No</td><td>Electromagnetic waves; works in vacuum</td></tr>
+</table>
+</div>
+
+<h2>3. Prevost's Theory of Heat Exchange</h2>
+<div class="box">
+<p>Every body simultaneously absorbs and emits radiation at all temperatures. Thermal equilibrium does not mean the emission or absorption stops — it means they balance.</p>
+<ul>
+  <li>If surroundings temperature $T_s >$ body temperature $T_b$: body absorbs more than it emits → body temperature rises.</li>
+  <li>If $T_b > T_s$: body emits more than it absorbs → body temperature falls.</li>
+  <li>At <strong>equilibrium</strong> ($T_b = T_s$): rate of absorption = rate of emission (dynamic equilibrium).</li>
+</ul>
+</div>
+
+<h2>4. Black Body</h2>
+<div class="box">
+<p>An ideal black body absorbs <em>all</em> incident radiation at all wavelengths and all angles.</p>
+
+<table>
+<tr><th>Property</th><th>Black Body</th><th>General Body</th></tr>
+<tr><td>Absorptance $a$</td><td>$a = 1$</td><td>$0 < a < 1$</td></tr>
+<tr><td>Reflectance $R$</td><td>$R = 0$</td><td>$R > 0$</td></tr>
+<tr><td>Transmittance $t$</td><td>$t = 0$</td><td>varies</td></tr>
+</table>
+
+$$a = \frac{I_\text{absorbed}}{I_\text{total}}, \qquad a + R + t = 1$$
+
+<h3>Kirchhoff's Law</h3>
+<div class="result">
+At thermal equilibrium, a good absorber is also a good emitter: $\dfrac{E_\lambda}{\text{absorptance}} = f(\lambda, T)$ — the ratio of emissive power to absorptance is the same universal function for all bodies at temperature $T$.
+</div>
+
+<h3>Ferry's Black Body</h3>
+<p>A practical realisation: a large hollow sphere with a small hole. Radiation entering through the hole undergoes multiple internal reflections and is essentially completely absorbed before it can escape. The small hole acts as a perfect black body.</p>
+</div>
+
+<h2>5. Black-Body Spectrum — Wien Displacement Law</h2>
+<div class="box">
+<p>The spectral emissive power $E_\lambda$ has a characteristic shape at each temperature. For $T_1 < T_2 < T_3$:</p>
+<ol>
+  <li>As $T$ increases, the peak intensity increases (area under curve grows as $T^4$).</li>
+  <li>As $T$ increases, the peak shifts to shorter wavelengths: $\lambda_\text{max} \propto 1/T$.</li>
+</ol>
+
+<div class="result">
+<strong>Wien Displacement Law:</strong>
+$$\boxed{\lambda_\text{max}\,T = b = 2.892 \times 10^{-3}\,\text{m·K} = 0.2892\,\text{cm·K}}$$
+The peak wavelength shifts to shorter (bluer) wavelengths as temperature increases.
+</div>
+</div>
+
+<h2>6. Stefan-Boltzmann Law</h2>
+<div class="box">
+<p>The total emissive power of a perfect black body:</p>
+$$E = \int_0^\infty E_\lambda\,d\lambda \propto T^4$$
+
+<div class="result">
+$$\boxed{E = \sigma T^4}$$
+$$\sigma = 5.67 \times 10^{-8}\,\text{W m}^{-2}\text{K}^{-4} \quad\text{(Stefan-Boltzmann constant)}$$
+</div>
+
+<h3>For a General Body (emissivity $e$, $0 < e \leq 1$)</h3>
+<table>
+<tr><th>Quantity</th><th>Formula</th></tr>
+<tr><td>Emissive power</td><td>$E = \sigma e T^4$</td></tr>
+<tr><td>Total heat emitted</td><td>$Q = \sigma e A T^4 \cdot t$</td></tr>
+<tr><td>Radiated power</td><td>$P = \sigma e A T^4$</td></tr>
+<tr><td>Energy density</td><td>$u = Q/V = \sigma e A T^4 t / V$</td></tr>
+</table>
+<p>For a perfect black body: $e = 1$. For a "grey body": $e < 1$ but independent of $\lambda$.</p>
+</div>
+
+<h2>7. Power Loss by Radiation</h2>
+<div class="box">
+<p>A body at temperature $T_b$ in surroundings at temperature $T_s$:</p>
+<ul>
+  <li>Rate of energy absorbed from surroundings: $P_\text{abs} = \sigma e A T_s^4$</li>
+  <li>Rate of energy emitted by body: $P_\text{emit} = \sigma e A T_b^4$</li>
+</ul>
+
+<div class="result">
+$$\boxed{P_\text{loss} = \sigma e A (T_b^4 - T_s^4)}$$
+Net power loss when $T_b > T_s$ (body is hotter than surroundings).
+</div>
+</div>
+
+<h2>8. Sun-Earth Energy Balance</h2>
+<div class="box">
+<p>Let $R_\odot$ = radius of Sun, $T_\odot$ = surface temperature of Sun, $r$ = Sun-Earth distance, $R_\oplus$ = radius of Earth.</p>
+<ul>
+  <li>Power radiated by Sun: $P_\odot = \sigma T_\odot^4 \cdot 4\pi R_\odot^2$</li>
+  <li>Intensity (flux) at Earth's orbit: $I = P_\odot / (4\pi r^2)$</li>
+  <li>Power intercepted by Earth (disc cross-section $\pi R_\oplus^2$): $P_\text{intercept} = I \cdot \pi R_\oplus^2$</li>
+</ul>
+
+<div class="result">
+$$\frac{P_\odot \cdot \pi R_\oplus^2}{4\pi r^2} = \sigma T_\oplus^4 \cdot 4\pi R_\oplus^2$$
+At equilibrium, intercepted power = power radiated by Earth over its full surface.
+</div>
+</div>
+
+<h2>9. PYQs</h2>
+
+<div class="pyq">
+<div class="problem">
+<strong>Q1:</strong> A black body at temperature $T$ emits radiation with energy density $u$. A certain material at the same temperature $T/2$ emits radiation with energy density $u/256$. What is the emissivity of the material?<br>
+(a) $1/4$ &ensp; (b) $1/8$ &ensp; (c) $1/16$ &ensp; (d) $1/32$
+</div>
+<div class="solution">
+For a black body at $T$: $u_\text{BB}(T) \propto T^4$. So $u_\text{BB}(T/2) \propto (T/2)^4 = T^4/16$.
+
+The ratio $u_\text{BB}(T/2)/u_\text{BB}(T) = 1/16$.
+
+The material at $T/2$ has $u = u_\text{BB}(T)/256$. So:
+$$u_\text{material}(T/2) = e \cdot u_\text{BB}(T/2) \implies \frac{u_\text{BB}(T)}{256} = e \cdot \frac{u_\text{BB}(T)}{16}$$
+$$e = \frac{1}{256} \times 16 = \boxed{\frac{1}{16}} \quad\textbf{Answer: (c)}$$
+</div>
+</div>
+
+<div class="pyq">
+<div class="problem">
+<strong>Q2:</strong> Two perfect black bodies of radii $R_1$ and $R_2$ are at temperatures $T_1 = 1000$ K and $T_2 = 2000$ K respectively, each radiating the same total power of 1 kW. Find $R_1/R_2$.
+</div>
+<div class="solution">
+Equal power: $\sigma T_1^4 \cdot 4\pi R_1^2 = \sigma T_2^4 \cdot 4\pi R_2^2$
+
+$$\frac{R_1^2}{R_2^2} = \frac{T_2^4}{T_1^4} = \left(\frac{2000}{1000}\right)^4 = 2^4 = 16$$
+$$\frac{R_1}{R_2} = \sqrt{16} = \boxed{4} \quad\textbf{Answer: 4}$$
+</div>
+</div>
+
+<div class="pyq">
+<div class="problem">
+<strong>Q3:</strong> The peak wavelength in the spectrum of radiation emitted by a star is $\lambda_\text{max} = 446$ nm. Estimate the surface temperature of the star.
+</div>
+<div class="solution">
+Using Wien's displacement law:
+$$T = \frac{b}{\lambda_\text{max}} = \frac{2.892 \times 10^{-3}\,\text{m·K}}{446 \times 10^{-9}\,\text{m}} = \frac{2.892 \times 10^{-3}}{4.46 \times 10^{-7}}\,\text{K}$$
+$$T = 6484\,\text{K} \approx \boxed{6500\,\text{K}} \quad\textbf{Answer: (a)}$$
+</div>
+</div>
+
+<h2>Summary</h2>
+<div class="key">
+<table>
+<tr><th>Law</th><th>Formula</th><th>Notes</th></tr>
+<tr><td>Wien Displacement</td><td>$\lambda_\text{max} T = 2.892\times10^{-3}$ m·K</td><td>Peak shifts with $T$</td></tr>
+<tr><td>Stefan-Boltzmann (BB)</td><td>$E = \sigma T^4$, $\sigma = 5.67\times10^{-8}$ W m⁻² K⁻⁴</td><td>$e=1$ for black body</td></tr>
+<tr><td>General body</td><td>$P = \sigma e A T^4$</td><td>$0 < e \leq 1$</td></tr>
+<tr><td>Net power loss</td><td>$P_\text{loss} = \sigma e A(T_b^4 - T_s^4)$</td><td>Body hotter than surroundings</td></tr>
+<tr><td>Kirchhoff's Law</td><td>Good absorber ↔ good emitter</td><td>At same $T$ and $\lambda$</td></tr>
+</table>
+</div>
+
+<nav style="margin-top:2rem;">
+  <a href="../index.html">← Index</a> |
+  <a href="L34_Fermi_Gas_Problems_And_Random_Walk.html">← L34</a> |
+  <a href="L36_Phase_Transitions_Classification.html">L36 →</a>
+</nav>
+</body>
+</html>

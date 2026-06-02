@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>L36 – Phase Transitions: Classification</title>
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script>
+(function(){
+  function getPreferredTheme(){
+    try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  function updateToggleButtons(){
+    var isDark = document.documentElement.classList.contains('dark');
+    var label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    var icon = isDark ? '☀' : '🌙';
+    document.querySelectorAll('.theme-toggle').forEach(function(btn){
+      btn.textContent = icon;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
+  var theme = getPreferredTheme();
+  if (theme === 'dark') document.documentElement.classList.add('dark');
+  window.toggleTheme = function(){
+    var isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    updateToggleButtons();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateToggleButtons);
+  } else {
+    updateToggleButtons();
+  }
+})();
+</script>
+<link rel="stylesheet" href="../lectures.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html">← Index</a> |
+  <a href="L35_Random_Walk_Problems_And_Black_Body_Radiation.html">← L35</a> |
+  <a href="L37_First_Order_Phase_Transition.html">L37 →</a>
+  |
+  <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+</nav>
+
+<h1>L36 – Phase Transitions: Ehrenfest Classification</h1>
+<p><em>Topics: Phase transitions, P-T phase diagram, Ehrenfest classification (1st and 2nd order), g vs T graphs, kink and discontinuity, mathematical preliminaries, observable signatures — entropy, volume, heat capacity, thermal expansion, compressibility</em></p>
+
+<h2>1. P-T Phase Diagram</h2>
+<div class="box">
+<p>The P-T diagram shows the regions of stability for different phases (solid, liquid, vapour) separated by coexistence curves. Lines on the diagram represent phase equilibria:</p>
+<ul>
+  <li><strong>Solid-Liquid boundary:</strong> melting curve</li>
+  <li><strong>Liquid-Vapour boundary:</strong> boiling curve (ends at critical point)</li>
+  <li><strong>Solid-Vapour boundary:</strong> sublimation curve</li>
+  <li><strong>Triple point:</strong> all three phases coexist</li>
+</ul>
+<p>A phase transition occurs when the system crosses one of these boundaries by varying $T$ or $P$.</p>
+</div>
+
+<h2>2. Ehrenfest Classification</h2>
+<div class="box">
+<p>Ehrenfest classified phase transitions by the behaviour of the <strong>specific Gibbs free energy</strong> $g = G/m$ and its derivatives at the transition temperature $T_r$.</p>
+
+<div class="result">
+<strong>Rule:</strong> The <em>order</em> of a phase transition is the order of the lowest derivative of $g$ that is <strong>discontinuous</strong> at $T_r$.
+</div>
+
+<h3>g vs T Graphs</h3>
+<table>
+<tr><th>Order</th><th>$g$ vs $T$ shape</th><th>Physical signature</th></tr>
+<tr><td>2nd order</td><td>Smooth inverted-parabola shape — continuous and smooth everywhere, no visible kink</td><td>No latent heat; continuous transition</td></tr>
+<tr><td>1st order</td><td>Tent / $\wedge$-shape — continuous but has a sharp <em>kink</em> at $T_r$; non-differentiable</td><td>Latent heat; coexistence at $T_r$</td></tr>
+</table>
+</div>
+
+<h2>3. Mathematical Aside — Kink vs Discontinuity</h2>
+<div class="box">
+<p>A <strong>kink</strong> is a point where a function is continuous but non-differentiable. The prototype is $f(x) = |x|$ at $x = 0$:</p>
+
+<div class="derivation">
+$$f'(0^+) = \lim_{h\to0^+}\frac{|h| - 0}{h} = \frac{h}{h} = +1$$
+$$f'(0^-) = \lim_{h\to0^-}\frac{|0+h| - 0}{h} = \frac{-h}{h} = -1$$
+Left and right derivatives are finite but unequal $\Rightarrow$ $f$ is <em>non-differentiable</em> at $x=0$, even though $f$ is continuous there.
+</div>
+
+<h3>Logical Implications</h3>
+<div class="note">
+<ol>
+  <li>Differentiable $\Rightarrow$ Continuous</li>
+  <li>Continuous $\not\Rightarrow$ Differentiable (kink is counter-example)</li>
+  <li>Discontinuous $\Rightarrow$ Non-differentiable</li>
+  <li>Non-differentiable $\not\Rightarrow$ Discontinuous (kink is counter-example)</li>
+</ol>
+</div>
+
+<p>Summary: a <em>kink</em> is a non-differentiable point of a <em>continuous</em> function — the derivative exists on each side but jumps in value.</p>
+</div>
+
+<h2>4. Comparison Table: 1st vs 2nd Order</h2>
+<div class="key">
+<table>
+<tr><th>Quantity</th><th>1st Order</th><th>2nd Order</th></tr>
+<tr><td>$g$ (specific Gibbs potential)</td><td>Continuous — but with a <em>kink</em> at $T_r$ ($g$ non-differentiable)</td><td>Continuous — <em>smooth</em> (no kink)</td></tr>
+<tr><td>$g' = \partial g/\partial T|_P$</td><td><strong>Discontinuous</strong> (jump)</td><td>Continuous — but with a <em>kink</em></td></tr>
+<tr><td>$g'' = \partial^2 g/\partial T^2|_P$</td><td><strong>Diverges</strong> to $\pm\infty$ at $T_r$</td><td><strong>Discontinuous</strong> (jump; finite)</td></tr>
+</table>
+<p>The order of the transition is the order of the derivative that first shows a discontinuity.</p>
+</div>
+
+<h2>5. Observable Physical Quantities</h2>
+
+<h3>Specific Entropy $s = -(\partial g/\partial T)_P$</h3>
+<div class="box">
+<table>
+<tr><th>1st order</th><th>2nd order</th></tr>
+<tr>
+  <td>$s = -g'$ is <strong>discontinuous</strong> — jump at $T_r$.<br>$s_\text{vapour} \neq s_\text{liquid}$ — latent heat exists: $L = T_r\,\Delta s$.</td>
+  <td>$s = -g'$ is <strong>continuous with a kink</strong> at $T_r$.<br>No latent heat.</td>
+</tr>
+</table>
+</div>
+
+<h3>Specific Volume $v = (\partial g/\partial P)_T$</h3>
+<div class="box">
+<table>
+<tr><th>1st order</th><th>2nd order</th></tr>
+<tr>
+  <td>$v$ is <strong>discontinuous</strong> — the two phases have different densities.</td>
+  <td>$v$ is continuous but shows a kink at $T_r$.</td>
+</tr>
+</table>
+</div>
+
+<h3>Heat Capacity $C_P = T\!\left(\dfrac{\partial S}{\partial T}\right)_m = T\dfrac{\partial s}{\partial T} = -T\dfrac{\partial^2 g}{\partial T^2}$</h3>
+<div class="box">
+<table>
+<tr><th>1st order</th><th>2nd order</th></tr>
+<tr>
+  <td>$C_P \to \pm\infty$ (diverges) at $T_r$ — because $g'' \to \infty$.</td>
+  <td>$C_P$ has a <strong>finite jump discontinuity</strong> at $T_r$.</td>
+</tr>
+</table>
+</div>
+
+<h3>Volume Expansion Coefficient $\alpha = \dfrac{1}{v}\!\left(\dfrac{\partial v}{\partial T}\right)_P = \dfrac{1}{v}\!\left(\dfrac{\partial^2 g}{\partial T\,\partial P}\right)_P$</h3>
+<div class="box">
+<table>
+<tr><th>1st order</th><th>2nd order</th></tr>
+<tr>
+  <td>$\alpha$ <strong>diverges</strong> to $\infty$ at $T_r$.</td>
+  <td>$\alpha$ has a <strong>finite jump discontinuity</strong> at $T_r$.</td>
+</tr>
+</table>
+</div>
+
+<h3>Isothermal Compressibility $\beta = -\dfrac{1}{v}\!\left(\dfrac{\partial v}{\partial P}\right)_T = -\dfrac{1}{v}\!\left(\dfrac{\partial^2 g}{\partial P^2}\right)_T$</h3>
+<div class="box">
+<table>
+<tr><th>1st order</th><th>2nd order</th></tr>
+<tr>
+  <td>$\beta$ <strong>diverges</strong> to $\infty$ at $T_r$.</td>
+  <td>$\beta$ has a <strong>finite jump discontinuity</strong> at $T_r$.</td>
+</tr>
+</table>
+</div>
+
+<h2>6. Summary of Observable Signatures</h2>
+<div class="key">
+<table>
+<tr><th>Observable</th><th>Relation to $g$</th><th>1st order at $T_r$</th><th>2nd order at $T_r$</th></tr>
+<tr><td>Specific entropy $s$</td><td>$s = -(\partial g/\partial T)_P$</td><td>Discontinuous (jump)</td><td>Continuous (kink)</td></tr>
+<tr><td>Specific volume $v$</td><td>$v = (\partial g/\partial P)_T$</td><td>Discontinuous (jump)</td><td>Continuous (kink)</td></tr>
+<tr><td>Heat capacity $C_P$</td><td>$-T(\partial^2 g/\partial T^2)_P$</td><td>Diverges ($\to\infty$)</td><td>Jump discontinuity (finite)</td></tr>
+<tr><td>Thermal expansion $\alpha$</td><td>$(1/v)(\partial^2 g/\partial T\partial P)$</td><td>Diverges ($\to\infty$)</td><td>Jump discontinuity (finite)</td></tr>
+<tr><td>Compressibility $\beta$</td><td>$-(1/v)(\partial^2 g/\partial P^2)_T$</td><td>Diverges ($\to\infty$)</td><td>Jump discontinuity (finite)</td></tr>
+</table>
+
+<div class="result">
+<strong>Key distinction:</strong> 1st order transitions involve a <em>latent heat</em> and coexistence of phases. 2nd order (continuous) transitions have no latent heat but exhibit divergences/anomalies in response functions like $C_P$, $\alpha$, $\beta$.
+</div>
+</div>
+
+<h2>7. Physical Examples</h2>
+<div class="box">
+<table>
+<tr><th>Transition</th><th>Order</th><th>Examples</th></tr>
+<tr><td>1st order</td><td>Latent heat present; $s$ and $v$ jump</td><td>Melting (solid→liquid), Boiling (liquid→vapour), Sublimation (solid→vapour)</td></tr>
+<tr><td>2nd order (continuous)</td><td>No latent heat; $C_P$ has a finite jump or diverges</td><td>Ferromagnetic transition at Curie temperature, Superconducting transition (zero-field), Bose-Einstein condensation, $\lambda$-transition in He-4</td></tr>
+</table>
+</div>
+
+<nav style="margin-top:2rem;">
+  <a href="../index.html">← Index</a> |
+  <a href="L35_Random_Walk_Problems_And_Black_Body_Radiation.html">← L35</a> |
+  <a href="L37_First_Order_Phase_Transition.html">L37 →</a>
+</nav>
+</body>
+</html>

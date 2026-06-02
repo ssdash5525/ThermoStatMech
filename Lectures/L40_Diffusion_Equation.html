@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>L40 – Diffusion Equation</title>
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script>
+(function(){
+  function getPreferredTheme(){
+    try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  function updateToggleButtons(){
+    var isDark = document.documentElement.classList.contains('dark');
+    var label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    var icon = isDark ? '☀' : '🌙';
+    document.querySelectorAll('.theme-toggle').forEach(function(btn){
+      btn.textContent = icon;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
+  var theme = getPreferredTheme();
+  if (theme === 'dark') document.documentElement.classList.add('dark');
+  window.toggleTheme = function(){
+    var isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    updateToggleButtons();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateToggleButtons);
+  } else {
+    updateToggleButtons();
+  }
+})();
+</script>
+<link rel="stylesheet" href="../lectures.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html">← Index</a> |
+  <a href="L39_Brownian_Motion.html">← L39</a>
+  |
+  <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+</nav>
+
+<h1>L40 – Diffusion Equation</h1>
+<p><em>Topics: Stochastic processes, derivation of the diffusion equation from random walk (Einstein's probabilistic approach), Gaussian solution, diffusion equation with drift (Smoluchowski equation), discrete form, PYQs</em></p>
+
+<h2>1. Recap — Two Expressions for $D$</h2>
+<div class="box">
+$$D = \frac{\Delta^2}{2t} \qquad \text{(kinematic — from irregular motion)}$$
+$$D = \frac{k_BT}{6\pi\eta r} \qquad \text{(Einstein-Stokes — from osmotic pressure)}$$
+<p>These must be equal; equating gives $\Delta^2 = RTt/(3\pi\eta r N_A)$.</p>
+</div>
+
+<h2>2. Stochastic Processes</h2>
+<div class="box">
+<p>In a Brownian motion system: 1 mole of water contains $6.022 \times 10^{23}$ molecules undergoing $\sim 10^{10}$ collisions per second — an enormous number, impossible to track deterministically.</p>
+
+<p>Instead we use a <strong>probabilistic</strong> (stochastic) approach:</p>
+
+<div class="result">
+A <strong>stochastic process</strong> is a random probability distribution or pattern that may be <em>analysed statistically</em> but cannot be <em>predicted precisely</em>. This is the beginning of stochastic mechanics.
+</div>
+
+<p>Let $f(x,t)$ be the particle density (number of particles per unit length) at position $x$ and time $t$. Then:</p>
+<ul>
+  <li>$f(x,t)\,dx$ = number of particles in length $dx$ around $x$ at time $t$</li>
+  <li>$\phi(\Delta)$ = probability that a particle experiences displacement $\Delta$ in time $\varepsilon$ (jump probability density)</li>
+</ul>
+<p>$\varepsilon$ is very small ⟹ in a short time, small displacements are much more probable than large ones. $\phi(\Delta)$ is symmetric: $\phi(\Delta) = \phi(-\Delta)$.</p>
+</div>
+
+<h2>3. Derivation of the Diffusion Equation</h2>
+<div class="box">
+<p>The number of particles in $dx$ at time $t+\varepsilon$ comes from particles at all positions $x+\Delta$ at time $t$ that experienced displacement $-\Delta$ in time $\varepsilon$:</p>
+
+$$f(x, t+\varepsilon)\,dx = dx\int_{-\infty}^{\infty} f(x+\Delta, t)\,\phi(\Delta)\,d\Delta$$
+
+<div class="derivation">
+Taylor expand both sides:
+
+Left side: $f(x,t+\varepsilon) = f(x,t) + \varepsilon\dfrac{\partial f}{\partial t}$
+
+Right side: $f(x+\Delta,t) = f(x,t) + \Delta\dfrac{\partial f}{\partial x} + \dfrac{1}{2}\Delta^2\dfrac{\partial^2 f}{\partial x^2} + \cdots$
+
+Substituting and using:
+<ul>
+  <li>$\displaystyle\int_{-\infty}^{\infty}\phi(\Delta)\,d\Delta = 1$ (normalisation)</li>
+  <li>$\displaystyle\int_{-\infty}^{\infty}\Delta\,\phi(\Delta)\,d\Delta = 0$ (by symmetry $\phi(\Delta) = \phi(-\Delta)$)</li>
+  <li>Higher moments $\int\Delta^n\phi(\Delta)\,d\Delta$ for $n \geq 3$ are negligible for small $\varepsilon$</li>
+</ul>
+
+$$f(x,t) + \varepsilon\frac{\partial f}{\partial t} = f(x,t)\cdot 1 + \frac{\partial f}{\partial x}\cdot 0 + \frac{1}{2}\frac{\partial^2 f}{\partial x^2}\int_{-\infty}^{\infty}\Delta^2\phi(\Delta)\,d\Delta$$
+
+$$\varepsilon\frac{\partial f}{\partial t} = \frac{1}{2}\frac{\partial^2 f}{\partial x^2}\int_{-\infty}^{\infty}\Delta^2\phi(\Delta)\,d\Delta$$
+</div>
+
+<div class="result">
+$$\boxed{\frac{\partial f}{\partial t} = D\frac{\partial^2 f}{\partial x^2}} \quad \textbf{— Diffusion Equation}$$
+
+where the <strong>diffusion coefficient</strong> has the microscopic interpretation:
+$$D = \frac{1}{2\varepsilon}\int_{-\infty}^{\infty}\Delta^2\,\phi(\Delta)\,d\Delta = \frac{\langle\Delta^2\rangle}{2\varepsilon}$$
+(proportional to the mean square displacement per unit time)
+</div>
+
+<div class="note">
+The diffusion equation is mathematically similar to the Schrödinger equation (with imaginary time $t \to -i\tau$). Discretised form:
+$$\frac{f(x,t+\varepsilon)-f(x,t)}{\varepsilon} = \frac{2D}{\Delta^2}\left[\frac{f(x+\Delta,t)+f(x-\Delta,t)}{2} - f(x,t)\right]$$
+The bracket is the average number of particles around $x$ minus the number at $x$ — the system tends to reduce the difference.
+</div>
+</div>
+
+<h2>4. Gaussian Solution of the Diffusion Equation</h2>
+<div class="box">
+<p>If at $t=0$ all $m$ particles are at $x = 0$, the solution is:</p>
+
+<div class="result">
+$$\boxed{f(x,t) = \frac{m}{\sqrt{4\pi Dt}}\,e^{-x^2/(4Dt)}}$$
+A Gaussian that broadens as $\sqrt{t}$ — consistent with $\langle x^2\rangle = 2Dt$.
+</div>
+
+<p>More generally, if particles are initially concentrated at $x = z$:</p>
+$$f(x,t) = \frac{m}{\sqrt{4\pi Dt}}\,e^{-(x-z)^2/(4Dt)}$$
+</div>
+
+<h2>5. Diffusion Equation with Drift — Smoluchowski Equation</h2>
+<div class="box">
+<p>If the jump probability $\phi(\Delta)$ is not symmetric (e.g., there is a net drift due to external force), then $\int\Delta\,\phi(\Delta)\,d\Delta \neq 0$:</p>
+
+$$\varepsilon\frac{\partial f}{\partial t} = \frac{1}{2}\frac{\partial^2 f}{\partial x^2}\int\Delta^2\phi(\Delta)\,d\Delta + \frac{\partial f}{\partial x}\int\Delta\,\phi(\Delta)\,d\Delta$$
+
+<div class="result">
+$$\boxed{\frac{\partial f}{\partial t} = D\frac{\partial^2 f}{\partial x^2} + \mu\frac{\partial f}{\partial x}} \quad \textbf{— Diffusion-Convection (Smoluchowski) Equation}$$
+
+where $\mu = \dfrac{1}{\varepsilon}\displaystyle\int_{-\infty}^{\infty}\Delta\,\phi(\Delta)\,d\Delta$ is the <strong>drift velocity coefficient</strong>.
+</div>
+
+<p>Solution (particles initially at $x=0$ with drift $\mu$):</p>
+$$f(x,t) = \frac{m}{\sqrt{4\pi Dt}}\,e^{-(x-\mu t)^2/(4Dt)}$$
+
+<p>The centre of the Gaussian moves at velocity $\mu$ while it spreads diffusively. The $\mu\,\partial f/\partial x$ term represents the drift/convection.</p>
+</div>
+
+<h2>6. PYQs</h2>
+
+<div class="pyq">
+<div class="problem">
+<strong>Q1 (CSIR NET June 2023):</strong> The dispersion relation of a gas of non-interacting bosons in 2D is $\varepsilon(k) = C\sqrt{|k|}$. At low temperature, the leading dependence of specific heat on temperature $T$ is:<br>
+(a) $T^4$ &ensp; (b) $T^3$ &ensp; (c) $T^2$ &ensp; (d) $T^{3/2}$
+</div>
+<div class="solution">
+Given $\varepsilon = Ck^{1/2}$, so $k \propto \varepsilon^2$.
+
+In 2D, the density of states:
+$$g(\varepsilon) \propto k\,\frac{dk}{d\varepsilon} \propto \varepsilon^2 \times \varepsilon = \varepsilon^3$$
+
+(since $k \propto \varepsilon^2$ and $dk/d\varepsilon \propto \varepsilon$)
+
+For massless bosons (chemical potential $\mu = 0$) at low $T$:
+$$E \propto \int_0^\infty \frac{\varepsilon\cdot\varepsilon^3}{e^{\varepsilon/k_BT}-1}\,d\varepsilon \propto T^5\int_0^\infty\frac{x^4}{e^x-1}\,dx \propto T^5$$
+
+$$\boxed{C_V = \frac{dE}{dT} \propto T^4} \quad \textbf{Answer: (a)}$$
+</div>
+</div>
+
+<div class="pyq">
+<div class="problem">
+<strong>Q2 (CSIR NET June 2023):</strong> In a system of $N$ non-interacting electrons, the energy levels are $\varepsilon_n = n\varepsilon_0$ ($n = 0, 1, 2, \ldots$). A magnetic field which does not affect the energy spectrum but completely polarises the electron spin is applied. The change in the ground state energy of the system is:<br>
+(a) $\frac{1}{2}N^2\varepsilon_0$ &ensp; (b) $N^2\varepsilon_0$ &ensp; (c) $\frac{1}{8}N^2\varepsilon_0$ &ensp; (d) $\frac{1}{4}N^2\varepsilon_0$
+</div>
+<div class="solution">
+<strong>Before polarisation</strong> (spin degeneracy = 2): each level holds 2 electrons. Fill levels $n = 0, 1, \ldots, N/2-1$:
+$$E_0 = 2\sum_{n=0}^{N/2-1}n\varepsilon_0 = 2\varepsilon_0\cdot\frac{(N/2-1)(N/2)}{2} \approx \frac{N^2\varepsilon_0}{4} \quad (N\text{ large})$$
+
+<strong>After polarisation</strong> (spin degeneracy = 1): one electron per level. Fill levels $n = 0, 1, \ldots, N-1$:
+$$E = \sum_{n=0}^{N-1}n\varepsilon_0 = \varepsilon_0\cdot\frac{(N-1)N}{2} \approx \frac{N^2\varepsilon_0}{2}$$
+
+Change in ground state energy:
+$$\Delta E = E - E_0 = \frac{N^2\varepsilon_0}{2} - \frac{N^2\varepsilon_0}{4} = \boxed{\frac{N^2\varepsilon_0}{4}} \quad \textbf{Answer: (d)}$$
+</div>
+</div>
+
+<div class="pyq">
+<div class="problem">
+<strong>Q3 (CSIR NET June 2023):</strong> Two electrons in thermal equilibrium at temperature $T = k_B/\beta$ can occupy 2 sites. The energy of the configuration in which they occupy <em>different</em> sites is $J\vec{S}_1\cdot\vec{S}_2$, while it is $U = 10J$ if they are at the <em>same</em> site. What is the probability for the system to be in the 1st excited state?
+</div>
+<div class="solution">
+<p>For two spin-$\tfrac{1}{2}$ particles on different sites, the total spin $\vec{S} = \vec{S}_1 + \vec{S}_2$:</p>
+$$J\vec{S}_1\cdot\vec{S}_2 = \frac{J}{2}\left[S(S+1) - s_1(s_1+1) - s_2(s_2+1)\right]\hbar^2$$
+
+Using $\hbar = 1$, $s_1 = s_2 = \tfrac{1}{2}$:
+<ul>
+  <li><strong>Singlet</strong> ($S=0$): $E = \tfrac{J}{2}(0 - \tfrac{3}{4} - \tfrac{3}{4}) = -\tfrac{3J}{4}$ — 1 state (ground state)</li>
+  <li><strong>Triplet</strong> ($S=1$): $E = \tfrac{J}{2}(2 - \tfrac{3}{2}) = \tfrac{J}{4}$ — 3 states (1st excited)</li>
+</ul>
+<p>Same site (Pauli: singlet only): $E = U = 10J$ — 2 states (one per site)</p>
+
+Partition function:
+$$Z = e^{-\beta(-3J/4)} + 3e^{-\beta(J/4)} + 2e^{-\beta(10J)} = e^{3\beta J/4} + 3e^{-\beta J/4} + 2e^{-10\beta J}$$
+
+Probability of 1st excited state (triplet):
+$$P = \frac{3\,e^{-\beta J/4}}{e^{3\beta J/4} + 3e^{-\beta J/4} + 2e^{-10\beta J}} = \boxed{\frac{3e^{-\beta J/4}}{3e^{-\beta J/4} + e^{3\beta J/4} + 2e^{-10\beta J}}} \quad \textbf{Answer: (b)}$$
+</div>
+</div>
+
+<h2>Summary</h2>
+<div class="key">
+<table>
+<tr><th>Equation</th><th>Form</th><th>Notes</th></tr>
+<tr><td>Diffusion equation</td><td>$\partial f/\partial t = D\,\partial^2 f/\partial x^2$</td><td>No drift; symmetric $\phi(\Delta)$</td></tr>
+<tr><td>Diffusion-Convection (Smoluchowski)</td><td>$\partial f/\partial t = D\,\partial^2 f/\partial x^2 + \mu\,\partial f/\partial x$</td><td>With drift $\mu$; asymmetric $\phi$</td></tr>
+<tr><td>Gaussian solution (pure diffusion)</td><td>$f = m/\sqrt{4\pi Dt}\;\exp(-x^2/4Dt)$</td><td>Initial $\delta$-source at $x=0$</td></tr>
+<tr><td>With drift</td><td>$f = m/\sqrt{4\pi Dt}\;\exp(-(x-\mu t)^2/4Dt)$</td><td>Centre moves; width spreads as $\sqrt{t}$</td></tr>
+<tr><td>Microscopic $D$</td><td>$D = \langle\Delta^2\rangle/(2\varepsilon)$</td><td>Mean square displacement per unit time</td></tr>
+</table>
+</div>
+
+<nav style="margin-top:2rem;">
+  <a href="../index.html">← Index</a> |
+  <a href="L39_Brownian_Motion.html">← L39</a>
+</nav>
+</body>
+</html>

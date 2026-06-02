@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>L39 – Brownian Motion</title>
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script>
+(function(){
+  function getPreferredTheme(){
+    try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  function updateToggleButtons(){
+    var isDark = document.documentElement.classList.contains('dark');
+    var label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    var icon = isDark ? '☀' : '🌙';
+    document.querySelectorAll('.theme-toggle').forEach(function(btn){
+      btn.textContent = icon;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
+  var theme = getPreferredTheme();
+  if (theme === 'dark') document.documentElement.classList.add('dark');
+  window.toggleTheme = function(){
+    var isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    updateToggleButtons();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateToggleButtons);
+  } else {
+    updateToggleButtons();
+  }
+})();
+</script>
+<link rel="stylesheet" href="../lectures.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html">← Index</a> |
+  <a href="L38_First_Order_Phase_Transition_Continued.html">← L38</a> |
+  <a href="L40_Diffusion_Equation.html">L40 →</a>
+  |
+  <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+</nav>
+
+<h1>L39 – Brownian Motion</h1>
+<p><em>Topics: Discovery (Robert Brown 1827), definition, velocity fluctuations, Einstein's theory (1905), two methods for diffusion coefficient — irregular motion (D = Δ²/2t) and osmotic pressure (D = k_BT/6πηr), mean square displacement</em></p>
+
+<h2>1. Brownian Motion — Discovery and Definition</h2>
+<div class="box">
+<p><strong>Robert Brown (1827)</strong> observed pollen grains suspended in water undergoing ceaseless irregular motion under a microscope.</p>
+
+<div class="result">
+<strong>Brownian motion</strong> is the random motion of particles suspended in a fluid (liquid or gas), resulting from their continuous collision with the fast-moving atoms or molecules of the fluid.
+</div>
+
+<p>Key feature: this is not due to any macroscopic flow — it persists forever and is driven by thermal fluctuations of the surrounding medium.</p>
+
+<h3>Velocity Fluctuations</h3>
+<p>The velocity of a Brownian particle fluctuates. The <em>fluctuation</em> in velocity is:</p>
+$$(\Delta v)^2 = \overline{v^2} - (\bar{v})^2 \quad\text{(variance of velocity)}$$
+
+<p>From equipartition: $\frac{1}{2}m\overline{v^2} = K$ (kinetic energy per degree of freedom) $\;\Rightarrow\; \overline{v^2} = \frac{2K}{m}$</p>
+
+$$\boxed{\overline{v^2} \propto \frac{1}{m}} \qquad \boxed{(\Delta v)^2 \propto \frac{1}{m}}$$
+
+<p>Lighter particles (smaller $m$) have larger velocity fluctuations — they jitter more visibly.</p>
+</div>
+
+<h2>2. Einstein's Experimental Verification (1905)</h2>
+<div class="box">
+<p>In his miraculous year of 1905, Einstein published three landmark papers:</p>
+<ul>
+  <li>Special Theory of Relativity</li>
+  <li>Photoelectric Effect (Nobel Prize 1921)</li>
+  <li><strong>Brownian Motion</strong> — quantitative theoretical treatment</li>
+</ul>
+<p>Einstein's key insight: Brownian particles tend to <em>diffuse</em> into the medium due to their random motion. There must be a connection between the properties of the Brownian motion and the diffusion coefficient $D$.</p>
+<p>Einstein determined $D$ in <strong>two independent ways</strong>, each giving the same result — confirming the theory.</p>
+</div>
+
+<h2>3. Method 1 — Diffusion Coefficient from Irregular Motion</h2>
+<div class="box">
+<p>Consider a cylinder of cross-sectional area $A$ and length $\Delta$, with surfaces $S_1$ (at higher concentration $n_1$) and $S_2$ (at lower concentration $n_2$), with $n_1 > n_2$.</p>
+
+<div class="derivation">
+<p>No. of molecules crossing $S_1$ to the right in time $t$: $= \tfrac{1}{2}n_1 A\Delta$</p>
+<p>No. of molecules crossing $S_2$ to the left in time $t$: $= \tfrac{1}{2}n_2 A\Delta$</p>
+
+Excess number crossing the middle surface $S$ to the right:
+$$= \frac{1}{2}n_1 A\Delta - \frac{1}{2}n_2 A\Delta = \frac{1}{2}(n_1-n_2)A\Delta \quad\cdots(1)$$
+
+Concentration gradient:
+$$\frac{dn}{dx} = \frac{n_1 - n_2}{\Delta} \;\Rightarrow\; n_1 - n_2 = \Delta\frac{dn}{dx} \quad\cdots(2)$$
+
+Substituting (2) into (1):
+$$\text{Excess molecules crossing }S = \frac{1}{2}\frac{dn}{dx}A\Delta^2$$
+
+Excess per unit area per unit time:
+$$= \frac{\Delta^2}{2t}\frac{dn}{dx}$$
+</div>
+
+<p>By Fick's first law, the flux (no. of molecules crossing unit area per unit time) $\propto dn/dx$:</p>
+$$J = D\frac{dn}{dx}$$
+
+Comparing:
+<div class="result">
+$$\boxed{D = \frac{\Delta^2}{2t}}$$
+where $\Delta$ is the mean step size (mean free path of the Brownian particle) and $t$ is the time between collisions.
+</div>
+</div>
+
+<h2>4. Method 2 — Diffusion Coefficient from Osmotic Pressure</h2>
+<div class="box">
+<p>Consider the same cylinder with $n_1 > n_2$. The osmotic pressure from the suspended particles obeys the ideal gas law:</p>
+$$P_1 = n_1 k_B T, \qquad P_2 = n_2 k_B T$$
+$$\Delta P = P_1 - P_2 = (n_1 - n_2)k_B T$$
+
+<p>Force acting on the entire cylinder: $F = \Delta P \cdot A = (n_1-n_2)k_BT\cdot A$</p>
+
+<p>Let the mean concentration be $n$; total number of molecules in cylinder $= nA\Delta$.</p>
+
+<p>Force per particle (osmotic force on each Brownian particle):</p>
+$$f = \frac{(n_1-n_2)k_BTА}{nA\Delta} = \frac{k_BT(n_1-n_2)}{n\Delta}$$
+
+<p>Using $n_1 - n_2 = \Delta\,dn/dx$:</p>
+$$\boxed{f = \frac{k_BT}{n}\frac{dn}{dx}}$$
+
+<p>Assuming each Brownian particle is a <strong>sphere of radius $r$</strong>, Stokes' law gives the viscous drag force:</p>
+$$f_\text{drag} = 6\pi\eta r v$$
+where $\eta$ = coefficient of viscosity and $v$ = drift velocity.
+
+<div class="derivation">
+At steady state, osmotic force = viscous drag:
+$$6\pi\eta r v = \frac{k_BT}{n}\frac{dn}{dx}$$
+$$nv = \frac{k_BT}{6\pi\eta r}\frac{dn}{dx}$$
+</div>
+
+<p>The flux $nv$ (no. of molecules crossing unit area per unit time) equals $D\,dn/dx$ by Fick's law:</p>
+
+<div class="result">
+$$\boxed{D = \frac{k_BT}{6\pi\eta r}} \quad \textbf{— Einstein-Stokes relation}$$
+</div>
+</div>
+
+<h2>5. Mean Square Displacement</h2>
+<div class="box">
+<p>Equating the two expressions for $D$:</p>
+$$\frac{\Delta^2}{2t} = \frac{k_BT}{6\pi\eta r} = \frac{k_BT\cdot N_A}{6\pi\eta r\cdot N_A} = \frac{RT}{6\pi\eta r N_A}$$
+
+<div class="result">
+$$\boxed{\Delta^2 = \frac{RTt}{3\pi\eta r N_A}}$$
+<strong>Mean square displacement of a Brownian particle in time $t$.</strong>
+</div>
+
+<p>This is a remarkable formula: it connects a macroscopic observable ($\Delta^2$ — measurable by microscopy) to Avogadro's number $N_A$. By measuring the mean square displacement, Einstein's theory allows $N_A$ to be determined experimentally.</p>
+
+<p>Perrin (1908) used this to measure $N_A \approx 6.02 \times 10^{23}$ mol$^{-1}$, providing the first direct experimental confirmation of atomic theory.</p>
+</div>
+
+<h2>6. Summary</h2>
+<div class="key">
+<table>
+<tr><th>Quantity</th><th>Expression</th><th>Method</th></tr>
+<tr><td>Diffusion coefficient (kinematic)</td><td>$D = \Delta^2/(2t)$</td><td>Irregular motion of Brownian particles</td></tr>
+<tr><td>Diffusion coefficient (thermodynamic)</td><td>$D = k_BT/(6\pi\eta r)$</td><td>Osmotic pressure / Stokes drag balance</td></tr>
+<tr><td>Mean square displacement</td><td>$\Delta^2 = RTt/(3\pi\eta r N_A)$</td><td>Combining both expressions</td></tr>
+<tr><td>Velocity fluctuation</td><td>$(\Delta v)^2 \propto 1/m$</td><td>Equipartition theorem</td></tr>
+</table>
+</div>
+
+<nav style="margin-top:2rem;">
+  <a href="../index.html">← Index</a> |
+  <a href="L38_First_Order_Phase_Transition_Continued.html">← L38</a> |
+  <a href="L40_Diffusion_Equation.html">L40 →</a>
+</nav>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>L38 – 1st Order Continued, 2nd Order &amp; Ehrenfest Equations</title>
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script>
+(function(){
+  function getPreferredTheme(){
+    try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  function updateToggleButtons(){
+    var isDark = document.documentElement.classList.contains('dark');
+    var label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    var icon = isDark ? '☀' : '🌙';
+    document.querySelectorAll('.theme-toggle').forEach(function(btn){
+      btn.textContent = icon;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
+  var theme = getPreferredTheme();
+  if (theme === 'dark') document.documentElement.classList.add('dark');
+  window.toggleTheme = function(){
+    var isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    updateToggleButtons();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateToggleButtons);
+  } else {
+    updateToggleButtons();
+  }
+})();
+</script>
+<link rel="stylesheet" href="../lectures.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html">← Index</a> |
+  <a href="L37_First_Order_Phase_Transition.html">← L37</a> |
+  <a href="L39_Brownian_Motion.html">L39 →</a>
+  |
+  <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+</nav>
+
+<h1>L38 – 1st Order Continued, 2nd Order &amp; Ehrenfest Equations</h1>
+<p><em>Topics: 1st order review, 2nd order phase transition definition, g vs T graphs, s/v/C_P behaviour, Ehrenfest equations (1st and 2nd), higher-order transitions, physical examples, PYQs on triple point, Raoult's law, Clausius-Clapeyron</em></p>
+
+<h2>1. First Order — Quick Recap</h2>
+<div class="box">
+<table>
+<tr><th>Property</th><th>1st Order behaviour</th></tr>
+<tr><td>$g_l = g_v$</td><td>Continuous — but with a <strong>kink</strong> at $T_r$ (non-differentiable)</td></tr>
+<tr><td>1st order derivative of $g$</td><td><strong>Discontinuous</strong> (jump)</td></tr>
+<tr><td>2nd order derivative of $g$</td><td><strong>Discontinuous</strong> — diverges to $\pm\infty$ at $T_r$</td></tr>
+</table>
+<p>Observable signatures: $s$ and $v$ both jump at $T_r$; $C_P$ diverges to infinity. Examples: Melting, Vaporisation, Sublimation.</p>
+</div>
+
+<h2>2. Second Order Phase Transition — Definition</h2>
+<div class="box">
+<p>A phase transition in which the <strong>2nd order derivative of the specific Gibbs free energy is discontinuous</strong> (but does not diverge to infinity).</p>
+
+<div class="result">
+<table>
+<tr><th>Property</th><th>2nd Order behaviour</th></tr>
+<tr><td>$g_1 = g_2$</td><td><strong>Continuous and Differentiable</strong> — no kink; smooth equality</td></tr>
+<tr><td>1st order derivative of $g$</td><td><strong>Continuous</strong> — but with a kink (non-differentiable)</td></tr>
+<tr><td>2nd order derivative of $g$</td><td><strong>Discontinuous</strong> — but <em>not</em> diverging to infinity (finite jump)</td></tr>
+</table>
+</div>
+
+<p>Because $g'$ is continuous (no jump), both $s = -(\partial g/\partial T)_P$ and $v = (\partial g/\partial P)_T$ are continuous across a 2nd order transition. There is <strong>no latent heat</strong>.</p>
+</div>
+
+<h2>3. Observable Signatures — 2nd Order vs 1st Order</h2>
+<div class="key">
+<table>
+<tr><th>Observable</th><th>1st order at $T_r$</th><th>2nd order at $T_r$</th></tr>
+<tr><td>$s$ (specific entropy)</td><td>Discontinuous — jump $\Delta s = L/T$</td><td>Continuous — kink only</td></tr>
+<tr><td>$v$ (specific volume)</td><td>Discontinuous — two phases have different densities</td><td>Continuous — kink only</td></tr>
+<tr><td>$C_P = -T(\partial^2 g/\partial T^2)_P$</td><td>Diverges to $\infty$ at $T_r$</td><td>Finite jump discontinuity at $T_r$</td></tr>
+<tr><td>$\alpha$ (thermal expansion)</td><td>Diverges to $\infty$</td><td>Finite jump discontinuity</td></tr>
+<tr><td>$\beta$ (compressibility)</td><td>Diverges to $\infty$</td><td>Finite jump discontinuity</td></tr>
+</table>
+</div>
+
+<h2>4. Ehrenfest Equations for 2nd Order Transitions</h2>
+<div class="box">
+<p>For a 2nd order transition, $s$ and $v$ are <strong>continuous</strong> across the coexistence curve. Apply this to two nearby points (A, B) at $(T, P)$ and $(T+dT, P+dP)$:</p>
+
+<h3>Ehrenfest 1st Equation (from continuity of $s$)</h3>
+<div class="derivation">
+$(s_1)_A = (s_2)_A$ and $(s_1)_B = (s_2)_B \;\Rightarrow\; ds_1 = ds_2$
+
+Since $s = f(P,T)$: $ds = \left(\dfrac{\partial s}{\partial P}\right)_T dP + \left(\dfrac{\partial s}{\partial T}\right)_P dT$
+
+Using the Maxwell relation $(\partial s/\partial P)_T = -(\partial v/\partial T)_P$ and $(\partial s/\partial T)_P = C_P/(Tv)$... Actually $C_P = mC_P$, $T(\partial S/\partial T)_P = mC_P$ so $(C_P/T) = (\partial s/\partial T)_P$ (per unit mass):
+$$-\left(\frac{\partial v_1}{\partial T}\right)_P dP + \frac{C_{P1}}{T}dT = -\left(\frac{\partial v_2}{\partial T}\right)_P dP + \frac{C_{P2}}{T}dT$$
+
+$$v(\alpha_2 - \alpha_1)dP = \frac{C_{P2}-C_{P1}}{T}dT$$
+</div>
+
+<div class="result">
+$$\boxed{\frac{dP}{dT} = \frac{C_{P2} - C_{P1}}{Tv(\alpha_2 - \alpha_1)}} \quad \textbf{— Ehrenfest 1st Equation}$$
+</div>
+
+<h3>Ehrenfest 2nd Equation (from continuity of $v$)</h3>
+<div class="derivation">
+$(v_1)_A = (v_2)_A$ and $(v_1)_B = (v_2)_B \;\Rightarrow\; dv_1 = dv_2$
+
+Since $v = f(P,T)$: $dv = \left(\dfrac{\partial v}{\partial P}\right)_T dP + \left(\dfrac{\partial v}{\partial T}\right)_P dT$
+
+Using $\alpha = (1/v)(\partial v/\partial T)_P$ and $\beta = -(1/v)(\partial v/\partial P)_T$:
+$$-v\beta_1 dP + v\alpha_1 dT = -v\beta_2 dP + v\alpha_2 dT$$
+$$dP(\beta_2 - \beta_1) = dT(\alpha_2 - \alpha_1)$$
+</div>
+
+<div class="result">
+$$\boxed{\frac{dP}{dT} = \frac{\alpha_2 - \alpha_1}{\beta_2 - \beta_1}} \quad \textbf{— Ehrenfest 2nd Equation}$$
+</div>
+
+<h3>Comparison with Clausius-Clapeyron</h3>
+<div class="note">
+<table>
+<tr><th>Transition</th><th>Equation for $dP/dT$</th></tr>
+<tr><td>1st order (Clausius-Clapeyron)</td><td>$dP/dT = L / [T(v_v - v_l)]$ — involves latent heat $L$</td></tr>
+<tr><td>2nd order (Ehrenfest 1st)</td><td>$dP/dT = \Delta C_P / [Tv\,\Delta\alpha]$ — involves jump in $C_P$ and $\alpha$</td></tr>
+<tr><td>2nd order (Ehrenfest 2nd)</td><td>$dP/dT = \Delta\alpha / \Delta\beta$ — involves jumps in $\alpha$ and $\beta$</td></tr>
+</table>
+</div>
+</div>
+
+<h2>5. Physical Examples of 2nd Order Transitions</h2>
+<div class="box">
+<ol>
+  <li>Transition from paramagnetic to ferromagnetic at the Curie temperature $T_C$</li>
+  <li>Transition from ferromagnetic to paramagnetic (same boundary, opposite direction)</li>
+  <li>Transition from superconducting state to normal (conducting) state and vice versa</li>
+  <li>Superfluid $\lambda$-transition in He-4 (the $\lambda$-point)</li>
+  <li>Order-disorder transitions in alloys</li>
+</ol>
+<p>In all these cases: no latent heat, no volume discontinuity, but $C_P$ (and other response functions) show a finite jump or sharp anomaly at $T_r$.</p>
+</div>
+
+<h2>6. Higher-Order Transitions (Brief)</h2>
+<div class="note">
+<p>The Ehrenfest classification extends to any integer order $n$:</p>
+<ul>
+  <li><strong>3rd order:</strong> $g$ is smooth (continuous and twice differentiable), $g'$ and $g''$ are continuous, but the <em>3rd derivative</em> of $g$ is discontinuous. Observable: $\partial C_P/\partial T$ has a jump; $C_P$ itself is continuous but has a kink.</li>
+</ul>
+<p>In practice, most experimentally observed phase transitions are 1st or 2nd order. Higher-order transitions are rare and theoretically subtle.</p>
+</div>
+
+<h2>7. PYQs</h2>
+
+<h3>Q1 — Triple Point Temperature</h3>
+<div class="pyq">
+<div class="problem">
+<strong>Q1:</strong> The vapour pressure $P$ (in mm of Hg) of a solid at temperature $T$ is expressed by $\ln P = 23 - 3863/T$, and that of its liquid phase by $\ln P = 19 - 3063/T$. The triple point temperature of the material is:<br>
+(a) 200 K &ensp; (b) 195 K &ensp; (c) 300 K &ensp; (d) 260 K
+</div>
+<div class="solution">
+At the triple point, the vapour pressures of solid and liquid phases are equal:
+$$23 - \frac{3863}{T} = 19 - \frac{3063}{T}$$
+$$4 = \frac{3863 - 3063}{T} = \frac{800}{T}$$
+$$T = \frac{800}{4} = \boxed{200\,\text{K}} \quad \textbf{Answer: (a)}$$
+</div>
+</div>
+
+<h3>Q2 — Binary Mixture (Raoult's Law)</h3>
+<div class="pyq">
+<div class="problem">
+<strong>Q2:</strong> A binary liquid mixture of A and B. Let $x_A$ be the mole fraction of A and $x_B = 1 - x_A$. Given $P_A^\circ$ and $P_B^\circ$ are the pure-component vapour pressures. Express the total vapour pressure.
+</div>
+<div class="solution">
+Raoult's Law: $P_A = P_A^\circ x_A$, $P_B = P_B^\circ x_B = P_B^\circ(1-x_A)$
+$$P = P_A + P_B = P_A^\circ x_A + P_B^\circ(1-x_A)$$
+$$\boxed{P = (P_A^\circ - P_B^\circ)\,x_A + P_B^\circ}$$
+This is a linear function of $x_A$.
+</div>
+</div>
+
+<h3>Q3 — Clausius-Clapeyron with Ideal Gas Approximation</h3>
+<div class="pyq">
+<div class="problem">
+<strong>Q3:</strong> The condition for liquid and vapour phases of a substance to be in equilibrium is given by the Clausius-Clapeyron equation: $dP/dT = Q/(T\,V_\text{vap})$, where $V_\text{vap}$ is the volume per particle of the vapour phase and $Q$ is the latent heat (constant). If the vapour obeys the ideal gas law $PV = RT$ (per mole), which plot of $\ln P$ vs $T$ is correct?
+</div>
+<div class="solution">
+With $V_\text{vap} \approx RT/P$ (ideal gas, neglecting liquid volume):
+$$\frac{dP}{dT} = \frac{Q}{T \cdot (RT/P)} = \frac{PQ}{RT^2}$$
+$$\frac{d(\ln P)}{dT} = \frac{1}{P}\frac{dP}{dT} = \frac{Q}{RT^2} > 0 \quad \text{(always positive)}$$
+
+So $\ln P$ is always <em>increasing</em> with $T$.
+
+Integrating: $\ln P = -Q/(RT) + \text{const}$
+
+Behaviour:
+<ul>
+  <li>As $T \to 0$: $\ln P \to -\infty$ (vapour pressure vanishes)</li>
+  <li>As $T \to \infty$: $\ln P \to \text{const}$ (saturates)</li>
+  <li>Slope $d(\ln P)/dT = Q/(RT^2)$ is large at small $T$ and decreases with $T$</li>
+</ul>
+The graph is a <strong>concave-up increasing curve</strong> starting from $-\infty$ at $T=0$, rising steeply then flattening. <strong>Answer: (b)</strong> — the curve that starts at lower-left and increases with decreasing slope.
+</div>
+</div>
+
+<nav style="margin-top:2rem;">
+  <a href="../index.html">← Index</a> |
+  <a href="L37_First_Order_Phase_Transition.html">← L37</a> |
+  <a href="L39_Brownian_Motion.html">L39 →</a>
+</nav>
+</body>
+</html>

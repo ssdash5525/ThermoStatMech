@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>L37 – First Order Phase Transition</title>
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script>
+(function(){
+  function getPreferredTheme(){
+    try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  function updateToggleButtons(){
+    var isDark = document.documentElement.classList.contains('dark');
+    var label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    var icon = isDark ? '☀' : '🌙';
+    document.querySelectorAll('.theme-toggle').forEach(function(btn){
+      btn.textContent = icon;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
+  var theme = getPreferredTheme();
+  if (theme === 'dark') document.documentElement.classList.add('dark');
+  window.toggleTheme = function(){
+    var isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    updateToggleButtons();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateToggleButtons);
+  } else {
+    updateToggleButtons();
+  }
+})();
+</script>
+<link rel="stylesheet" href="../lectures.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html">← Index</a> |
+  <a href="L36_Phase_Transitions_Classification.html">← L36</a> |
+  <a href="L38_First_Order_Phase_Transition_Continued.html">L38 →</a>
+  |
+  <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+</nav>
+
+<h1>L37 – First Order Phase Transition</h1>
+<p><em>Topics: Liquid-vapour equilibrium, specific Gibbs potential, equilibrium condition g_l = g_v, coexistence curve derivation, Clausius-Clapeyron equation, latent heat, pressure effect on melting point, Le Chatelier's principle</em></p>
+
+<h2>1. Setup — Liquid-Vapour Equilibrium</h2>
+<div class="box">
+<p>Consider a single-component system where a mass $m_l$ of liquid is in equilibrium with a mass $m_v$ of vapour.</p>
+
+<p>Define the <strong>specific (intensive) Gibbs free energy</strong>:</p>
+$$\boxed{g = \frac{G}{m}} \quad\text{(specific Gibbs potential, per unit mass)}$$
+
+<p>Let $g_l$ and $g_v$ be the specific Gibbs free energies of the liquid and vapour phases respectively.</p>
+
+<p>Total Gibbs free energy of the composite system at any instant:</p>
+$$G = G_l + G_v = m_l g_l + m_v g_v$$
+</div>
+
+<h2>2. Equilibrium Condition — $g_l = g_v$</h2>
+<div class="box">
+<div class="derivation">
+At equilibrium, the total Gibbs free energy is minimised: $\delta G = 0$
+$$\delta G = g_l\,\delta m_l + g_v\,\delta m_v = 0$$
+
+Mass conservation: $\delta m_l + \delta m_v = 0 \;\Rightarrow\; \delta m_v = -\delta m_l$
+
+Substituting:
+$$(g_l - g_v)\,\delta m_l = 0$$
+
+Since $\delta m_l$ is arbitrary:
+</div>
+
+<div class="result">
+$$\boxed{g_l = g_v}$$
+<strong>The specific Gibbs free energy is equal for all phases in equilibrium (single-component system).</strong>
+</div>
+
+<p>This is why $g$ is <em>continuous</em> across a first-order transition even though its first derivatives are not.</p>
+</div>
+
+<h2>3. The Coexistence Curve — Two-Point Argument</h2>
+<div class="box">
+<p>Consider two points A and B on the liquid-vapour coexistence curve in the P-T diagram, separated by $(dT, dP)$.</p>
+
+<p>At both points, both phases coexist:</p>
+$$(g_l)_A = (g_v)_A \qquad \text{and} \qquad (g_l)_B = (g_v)_B$$
+
+Subtracting:
+$$(g_l)_A - (g_l)_B = (g_v)_A - (g_v)_B \;\Rightarrow\; (dg)_l = (dg)_v$$
+
+From $dG = V\,dP - S\,dT$, dividing by $m$:
+$$dg = v\,dP - s\,dT$$
+
+where $v = V/m$ is specific volume and $s = S/m$ is specific entropy. Applying this to both phases:
+<div class="derivation">
+$$v_l\,dP - s_l\,dT = v_v\,dP - s_v\,dT$$
+$$(s_v - s_l)\,dT = (v_v - v_l)\,dP$$
+</div>
+
+<div class="result">
+$$\boxed{\frac{dP}{dT} = \frac{s_v - s_l}{v_v - v_l} = \frac{\Delta s}{\Delta v}}$$
+This is the <strong>slope of the coexistence curve</strong> in the P-T diagram.
+</div>
+</div>
+
+<h2>4. Physical Consequences — Discontinuities</h2>
+<div class="box">
+<p>From the P-T phase diagram, the coexistence curve has a finite non-zero slope: $dP/dT \neq 0$.</p>
+
+Therefore:
+$$\frac{s_v - s_l}{v_v - v_l} \neq 0 \;\Rightarrow\; s_v \neq s_l \;\text{ and }\; v_v \neq v_l$$
+
+<div class="result">
+In a 1st order phase transition, both the <strong>specific entropy</strong> and the <strong>specific volume</strong> are discontinuous across the transition. The two phases have different entropies and densities.
+</div>
+
+<p>Connecting to the Gibbs potential:
+$v = (\partial g/\partial P)_T$ is discontinuous $\;\Rightarrow\;$ 1st derivative of $g$ w.r.t. $P$ is discontinuous.<br>
+$s = -(\partial g/\partial T)_P$ is discontinuous $\;\Rightarrow\;$ 1st derivative of $g$ w.r.t. $T$ is discontinuous.</p>
+
+<div class="key">
+<strong>1st order phase transition definition:</strong>
+<ul>
+  <li>$g$ itself is continuous (equality $g_l = g_v$ holds on coexistence curve)</li>
+  <li>The <em>first derivatives</em> of $g$ are discontinuous</li>
+</ul>
+Examples: Melting, Vaporisation, Sublimation.
+</div>
+</div>
+
+<h2>5. Clausius-Clapeyron Equation</h2>
+<div class="box">
+<p>The entropy discontinuity is connected to the <strong>latent heat</strong> $L$ (heat absorbed per unit mass at constant $T$):</p>
+$$L = \frac{Q}{m} = \frac{T\,\Delta S}{m} = T\,\Delta s \;\Rightarrow\; \Delta s = \frac{L}{T}$$
+
+Substituting into the slope formula:
+
+<div class="result">
+$$\boxed{\frac{dP}{dT} = \frac{L}{T(v_v - v_l)}}$$
+<strong>Clausius-Clapeyron Equation</strong>
+</div>
+
+<div class="note">
+For a 1st order transition, both $L$ (numerator) and $v_v - v_l$ (denominator) are finite and non-zero, so $dP/dT$ is finite — the coexistence curve has a well-defined finite slope.
+</div>
+</div>
+
+<h2>6. Pressure Effect on Melting Point</h2>
+<div class="box">
+<p>From the Clausius-Clapeyron equation at the solid-liquid boundary, how melting point changes with pressure depends on which phase is denser.</p>
+
+<h3>Most Substances (liquid less dense than solid)</h3>
+<div class="example">
+$\rho_\text{liquid} < \rho_\text{solid}$ $\;\Rightarrow\;$ $v_l > v_s$ $\;\Rightarrow\;$ $v_v - v_l > 0$ (here $v$ stands for the liquid, replacing $v_v$ with $v_l$ and $v_l$ with $v_s$):
+$$\frac{dP}{dT} = \frac{L}{T(v_l - v_s)} > 0$$
+Increasing pressure $\;\Rightarrow\;$ melting point <strong>increases</strong>. The solid-liquid boundary has a positive slope in P-T.
+</div>
+
+<h3>Water (anomaly — liquid more dense than ice)</h3>
+<div class="example">
+$\rho_\text{liquid} > \rho_\text{ice}$ $\;\Rightarrow\;$ $v_\text{ice} > v_\text{water}$ $\;\Rightarrow\;$ $v_l - v_s < 0$:
+$$\frac{dP}{dT} < 0$$
+Increasing pressure $\;\Rightarrow\;$ melting point <strong>decreases</strong>. This is why ice melts under a skate blade, and why the solid-liquid boundary for water has a negative slope in P-T.
+</div>
+</div>
+
+<h2>7. Le Chatelier's Principle</h2>
+<div class="box">
+<p>When an external constraint is applied to a system in equilibrium, the system responds in a direction that opposes the change.</p>
+
+<div class="example">
+<strong>Reaction:</strong> $1R \rightleftharpoons 2P$
+
+<strong>Effect of increasing pressure:</strong>
+<ul>
+  <li>Pressure $\uparrow$ $\;\Rightarrow\;$ Volume $\downarrow$ $\;\Rightarrow\;$ Concentration $\uparrow$</li>
+  <li>System counters by reducing number of moles $\;\Rightarrow\;$ <strong>backward direction</strong> (2P → 1R) is favoured</li>
+  <li>Concentration increases, no. of moles decreases</li>
+</ul>
+
+<strong>Effect of decreasing pressure:</strong>
+<ul>
+  <li>Pressure $\downarrow$ $\;\Rightarrow\;$ Volume $\uparrow$ $\;\Rightarrow\;$ Concentration $\downarrow$</li>
+  <li>System counters by increasing number of moles $\;\Rightarrow\;$ <strong>forward direction</strong> (1R → 2P) is favoured</li>
+</ul>
+</div>
+
+<p>Applied to phase transitions: increasing pressure on solid favours the denser phase (liquid for most substances, solid for water-ice).</p>
+</div>
+
+<h2>8. Summary — 1st Order Phase Transition</h2>
+<div class="key">
+<table>
+<tr><th>Property</th><th>Behaviour</th></tr>
+<tr><td>$g$ (specific Gibbs potential)</td><td>Continuous — but has a <em>kink</em> (non-differentiable) at $T_r$</td></tr>
+<tr><td>$g' = \partial g/\partial T|_P$</td><td><strong>Discontinuous</strong> (step jump at $T_r$)</td></tr>
+<tr><td>$g'' = \partial^2 g/\partial T^2|_P$</td><td><strong>Diverges</strong> to $\pm\infty$ at $T_r$</td></tr>
+<tr><td>Specific entropy $s$</td><td>Discontinuous — jump $\Delta s = L/T$</td></tr>
+<tr><td>Specific volume $v$</td><td>Discontinuous — phases have different densities</td></tr>
+<tr><td>Latent heat $L$</td><td><strong>Non-zero</strong> — absorbed/released during transition</td></tr>
+<tr><td>Coexistence curve slope</td><td>Finite: $dP/dT = L/[T(v_v - v_l)]$</td></tr>
+</table>
+
+<div class="result">
+<strong>The kink in $g$ (at $T_r$ for 1st order):</strong> At a kink, the function is continuous but the left and right derivatives differ — exactly like $|x|$ at $x=0$ where $f'(0^+) = +1$ but $f'(0^-) = -1$. So $g$ itself is continuous across the 1st order transition, but $\partial g/\partial T$ jumps (is discontinuous).
+</div>
+</div>
+
+<nav style="margin-top:2rem;">
+  <a href="../index.html">← Index</a> |
+  <a href="L36_Phase_Transitions_Classification.html">← L36</a> |
+  <a href="L38_First_Order_Phase_Transition_Continued.html">L38 →</a>
+</nav>
+</body>
+</html>
