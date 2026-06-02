@@ -144,7 +144,66 @@ $$dU = T\,dS - P\,dV$$
 </div>
 
 <h3>Carnot Cycle on T-S Diagram</h3>
-<p><em>[Diagram: Left — PV graph of Carnot cycle ABCDA (two isotherms + two adiabats). Right — TS graph of the same cycle = a rectangle. A=(S₁,T₁) → B=(S₂,T₁) (isothermal expansion at T₁) → C=(S₂,T₂) (adiabatic compression, S=const, vertical line down) → D=(S₁,T₂) (isothermal compression at T₂) → A. Area enclosed = rectangle = (S₂-S₁)(T₁-T₂). Q_abs = T₁(S₂-S₁) (area under AB). W = enclosed area.]</em></p>
+<figure style="text-align:center;margin:1.2rem 0;">
+<svg viewBox="0 0 430 258" style="width:100%;max-width:430px;display:block;margin:0 auto;" aria-label="Carnot cycle on T-S diagram">
+<style>
+.tsax{stroke:var(--text,#444);fill:none;stroke-width:1.5}
+.tst{fill:var(--text,#444);font-family:Georgia,Times,serif}
+</style>
+<defs>
+  <marker id="tsa1" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+    <polygon points="0,0 7,2.5 0,5" style="fill:var(--text,#444)"/>
+  </marker>
+</defs>
+<!-- Axes -->
+<line x1="60" y1="228" x2="415" y2="228" class="tsax" marker-end="url(#tsa1)"/>
+<line x1="62" y1="232" x2="62" y2="12" class="tsax" marker-end="url(#tsa1)"/>
+<text x="418" y="233" class="tst" font-size="15" font-style="italic">S</text>
+<text x="46" y="20" class="tst" font-size="15" font-style="italic">T</text>
+<!-- Tick marks and labels on axes -->
+<line x1="110" y1="224" x2="110" y2="232" style="stroke:var(--text,#444);stroke-width:1.2"/>
+<line x1="350" y1="224" x2="350" y2="232" style="stroke:var(--text,#444);stroke-width:1.2"/>
+<text x="110" y="245" class="tst" font-size="13" text-anchor="middle" font-style="italic">S₁</text>
+<text x="350" y="245" class="tst" font-size="13" text-anchor="middle" font-style="italic">S₂</text>
+<line x1="58" y1="70" x2="66" y2="70" style="stroke:var(--text,#444);stroke-width:1.2"/>
+<line x1="58" y1="192" x2="66" y2="192" style="stroke:var(--text,#444);stroke-width:1.2"/>
+<text x="50" y="74" class="tst" font-size="13" text-anchor="end" font-style="italic">T₁</text>
+<text x="50" y="196" class="tst" font-size="13" text-anchor="end" font-style="italic">T₂</text>
+<!-- Dashed guides from corners to axes -->
+<line x1="62" y1="70" x2="110" y2="70" style="stroke:var(--text,#444);stroke-dasharray:4,3;stroke-width:1"/>
+<line x1="62" y1="192" x2="110" y2="192" style="stroke:var(--text,#444);stroke-dasharray:4,3;stroke-width:1"/>
+<line x1="110" y1="192" x2="110" y2="228" style="stroke:var(--text,#444);stroke-dasharray:4,3;stroke-width:1"/>
+<line x1="350" y1="192" x2="350" y2="228" style="stroke:var(--text,#444);stroke-dasharray:4,3;stroke-width:1"/>
+<!-- Shaded rectangle interior (W = enclosed area) -->
+<rect x="110" y="70" width="240" height="122" style="fill:#2563eb;opacity:.11"/>
+<!-- Rectangle sides with color + direction arrows -->
+<!-- A→B: top, isothermal T₁ (red, rightward) -->
+<line x1="110" y1="70" x2="350" y2="70" stroke="#e63946" stroke-width="2.5"/>
+<polygon points="222,66 232,70 222,74" style="fill:#e63946"/>
+<!-- B→C: right, adiabatic (grey, downward) -->
+<line x1="350" y1="70" x2="350" y2="192" style="stroke:var(--text,#666);stroke-width:2.5"/>
+<polygon points="346,133 350,143 354,133" style="fill:var(--text,#666)"/>
+<!-- C→D: bottom, isothermal T₂ (blue, leftward) -->
+<line x1="350" y1="192" x2="110" y2="192" stroke="#2563eb" stroke-width="2.5"/>
+<polygon points="228,188 218,192 228,196" style="fill:#2563eb"/>
+<!-- D→A: left, adiabatic (grey, upward) -->
+<line x1="110" y1="192" x2="110" y2="70" style="stroke:var(--text,#666);stroke-width:2.5"/>
+<polygon points="106,128 110,118 114,128" style="fill:var(--text,#666)"/>
+<!-- Corner point labels -->
+<text x="96" y="64" class="tst" font-size="13" font-weight="bold">A</text>
+<text x="355" y="64" class="tst" font-size="13" font-weight="bold">B</text>
+<text x="355" y="207" class="tst" font-size="13" font-weight="bold">C</text>
+<text x="96" y="207" class="tst" font-size="13" font-weight="bold">D</text>
+<!-- W label -->
+<text x="230" y="133" class="tst" font-size="12" text-anchor="middle" font-style="italic">W = (T₁−T₂)(S₂−S₁)</text>
+<!-- Process labels -->
+<text x="230" y="60" class="tst" font-size="10" text-anchor="middle" style="fill:#e63946">Isothermal T₁  (absorbs Q₁ = T₁(S₂−S₁))</text>
+<text x="230" y="215" class="tst" font-size="10" text-anchor="middle" style="fill:#2563eb">Isothermal T₂  (rejects Q₂ = T₂(S₂−S₁))</text>
+<text x="365" y="133" class="tst" font-size="10" font-style="italic">S = const</text>
+<text x="68" y="133" class="tst" font-size="10" font-style="italic">S = const</text>
+</svg>
+<figcaption style="font-size:.82rem;color:var(--text,#555);opacity:.7;margin-top:.3rem;">Carnot cycle on a T–S diagram is a rectangle. Enclosed area = $W$. Efficiency $\eta = W/Q_1 = (T_1-T_2)/T_1$.</figcaption>
+</figure>
 
 <div class="result">
 <strong>Key result for cyclic process:</strong>
@@ -161,7 +220,38 @@ $$\text{Area under PV graph} = \text{Area under TS graph} = W$$
 </table>
 <p>Since $C_p > C_V$: $T/C_V > T/C_p$, so:</p>
 <div class="result">Slope of isochoric curve $>$ slope of isobaric curve on T-S diagram</div>
-<em>[Diagram: T-S graph with two curves starting from same point. Isochoric (steeper curve, blue) and isobaric (shallower curve, green). Both increase monotonically.]</em>
+<figure style="text-align:center;margin:.8rem 0;">
+<svg viewBox="0 0 340 210" style="width:100%;max-width:340px;display:block;margin:0 auto;" aria-label="Isochoric vs isobaric slopes on T-S diagram">
+<style>
+.sl2ax{stroke:var(--text,#444);fill:none;stroke-width:1.5}
+.sl2t{fill:var(--text,#444);font-family:Georgia,Times,serif}
+</style>
+<defs>
+  <marker id="sl2a" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+    <polygon points="0,0 7,2.5 0,5" style="fill:var(--text,#444)"/>
+  </marker>
+</defs>
+<line x1="55" y1="178" x2="318" y2="178" class="sl2ax" marker-end="url(#sl2a)"/>
+<line x1="57" y1="182" x2="57" y2="12" class="sl2ax" marker-end="url(#sl2a)"/>
+<text x="321" y="183" class="sl2t" font-size="14" font-style="italic">S</text>
+<text x="40" y="20" class="sl2t" font-size="14" font-style="italic">T</text>
+<!-- Common starting point -->
+<circle cx="90" cy="155" r="3" style="fill:var(--text,#444)"/>
+<!-- Isochoric (V=const): steeper curve (blue) -->
+<path d="M 90,155 C 120,130 175,85 280,42" stroke="#2563eb" stroke-width="2.2" fill="none"/>
+<!-- Isobaric (P=const): shallower curve (green) -->
+<path d="M 90,155 C 125,138 195,112 295,88" stroke="#16a34a" stroke-width="2.2" fill="none"/>
+<!-- Labels -->
+<text x="285" y="36" class="sl2t" font-size="12" style="fill:#2563eb" font-style="italic">V = const</text>
+<text x="285" y="50" class="sl2t" font-size="10" style="fill:#2563eb">(steeper)</text>
+<text x="285" y="83" class="sl2t" font-size="12" style="fill:#16a34a" font-style="italic">P = const</text>
+<text x="285" y="97" class="sl2t" font-size="10" style="fill:#16a34a">(shallower)</text>
+<!-- Slope annotation -->
+<text x="130" y="100" class="sl2t" font-size="10" style="fill:#2563eb" font-style="italic">dT/dS = T/C_V</text>
+<text x="155" y="140" class="sl2t" font-size="10" style="fill:#16a34a" font-style="italic">dT/dS = T/C_P</text>
+</svg>
+<figcaption style="font-size:.82rem;color:var(--text,#555);opacity:.7;margin-top:.2rem;">Both curves start from the same point; $C_P > C_V$ ⟹ isochoric slope $T/C_V >$ isobaric slope $T/C_P$.</figcaption>
+</figure>
 </div>
 
 <h2>4. T-S Diagram Problems</h2>
@@ -171,7 +261,57 @@ $$\text{Area under PV graph} = \text{Area under TS graph} = W$$
 <br><strong>(a) $\dfrac{1}{3}$</strong> &nbsp; (b) $\dfrac{1}{2}$ &nbsp; (c) $\dfrac{1}{5}$ &nbsp; (d) $\dfrac{1}{4}$
 </div>
 <div class="solution">
-<p><em>[T-S diagram: Triangle with vertices A=$(S_1, T_1)$ (bottom-left), B=$(S_1, 2T_1)$ (top-left), C=$(3S_1, T_1)$ (bottom-right). The enclosed area = work done $W$.]</em></p>
+<figure style="text-align:center;margin:.8rem 0;">
+<svg viewBox="0 0 370 230" style="width:100%;max-width:370px;display:block;margin:0 auto;" aria-label="T-S triangle cycle">
+<style>
+.tr3ax{stroke:var(--text,#444);fill:none;stroke-width:1.5}
+.tr3t{fill:var(--text,#444);font-family:Georgia,Times,serif}
+</style>
+<defs>
+  <marker id="tr3a" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+    <polygon points="0,0 7,2.5 0,5" style="fill:var(--text,#444)"/>
+  </marker>
+</defs>
+<line x1="58" y1="195" x2="348" y2="195" class="tr3ax" marker-end="url(#tr3a)"/>
+<line x1="60" y1="199" x2="60" y2="12" class="tr3ax" marker-end="url(#tr3a)"/>
+<text x="351" y="200" class="tr3t" font-size="14" font-style="italic">S</text>
+<text x="44" y="20" class="tr3t" font-size="14" font-style="italic">T</text>
+<!-- Tick marks -->
+<line x1="105" y1="191" x2="105" y2="199" style="stroke:var(--text,#444);stroke-width:1.2"/>
+<line x1="265" y1="191" x2="265" y2="199" style="stroke:var(--text,#444);stroke-width:1.2"/>
+<text x="105" y="211" class="tr3t" font-size="12" text-anchor="middle" font-style="italic">S₁</text>
+<text x="265" y="211" class="tr3t" font-size="12" text-anchor="middle" font-style="italic">3S₁</text>
+<line x1="56" y1="155" x2="64" y2="155" style="stroke:var(--text,#444);stroke-width:1.2"/>
+<line x1="56" y1="75" x2="64" y2="75" style="stroke:var(--text,#444);stroke-width:1.2"/>
+<text x="52" y="159" class="tr3t" font-size="12" text-anchor="end" font-style="italic">T₁</text>
+<text x="52" y="79" class="tr3t" font-size="12" text-anchor="end" font-style="italic">2T₁</text>
+<!-- Dashed guides -->
+<line x1="60" y1="155" x2="105" y2="155" style="stroke:var(--text,#444);stroke-dasharray:4,3;stroke-width:1"/>
+<line x1="60" y1="75" x2="105" y2="75" style="stroke:var(--text,#444);stroke-dasharray:4,3;stroke-width:1"/>
+<line x1="105" y1="155" x2="105" y2="195" style="stroke:var(--text,#444);stroke-dasharray:4,3;stroke-width:1"/>
+<line x1="265" y1="155" x2="265" y2="195" style="stroke:var(--text,#444);stroke-dasharray:4,3;stroke-width:1"/>
+<!-- Triangle shaded -->
+<polygon points="105,75 105,155 265,155" style="fill:#2563eb;opacity:.13"/>
+<!-- Triangle sides with arrows -->
+<!-- A(S₁,T₁)=(105,155) B(S₁,2T₁)=(105,75) C(3S₁,T₁)=(265,155) -->
+<!-- A→B: vertical left side (upward) -->
+<line x1="105" y1="155" x2="105" y2="75" stroke="#7c3aed" stroke-width="2.2"/>
+<polygon points="101,112 105,102 109,112" style="fill:#7c3aed"/>
+<!-- B→C: hypotenuse (top-left to bottom-right) -->
+<line x1="105" y1="75" x2="265" y2="155" stroke="#e63946" stroke-width="2.2"/>
+<polygon points="180,113 188,118 181,124" style="fill:#e63946"/>
+<!-- C→A: bottom horizontal (leftward) -->
+<line x1="265" y1="155" x2="105" y2="155" stroke="#2563eb" stroke-width="2.2"/>
+<polygon points="192,151 182,155 192,159" style="fill:#2563eb"/>
+<!-- Corner labels -->
+<text x="91" y="162" class="tr3t" font-size="13" font-weight="bold">A</text>
+<text x="91" y="70" class="tr3t" font-size="13" font-weight="bold">B</text>
+<text x="270" y="162" class="tr3t" font-size="13" font-weight="bold">C</text>
+<!-- W label -->
+<text x="165" y="132" class="tr3t" font-size="12" text-anchor="middle" font-style="italic">W = ½·2S₁·T₁ = S₁T₁</text>
+</svg>
+<figcaption style="font-size:.82rem;color:var(--text,#555);opacity:.7;margin-top:.2rem;">$W = \tfrac{1}{2}\times 2S_1\times T_1 = S_1T_1$; $Q_\text{abs} = 3S_1T_1$; $\eta = \tfrac{1}{3}$.</figcaption>
+</figure>
 $$W = \text{Area of triangle} = \frac{1}{2} \times \text{base} \times \text{height} = \frac{1}{2} \times 2S_1 \times T_1 = T_1S_1$$
 <p>$Q_{\text{abs}}$ = heat absorbed (area under the upper paths A→B→C):</p>
 $$Q_{\text{abs}} = T_1 \cdot S_1 \text{ (area under AB, rect.)} + 2S_1 \cdot T_1 \text{ (area under BC, rect.)} = T_1S_1 + 2T_1S_1 = 3T_1S_1$$

@@ -58,6 +58,46 @@
   <li><strong>Triple point:</strong> all three phases coexist</li>
 </ul>
 <p>A phase transition occurs when the system crosses one of these boundaries by varying $T$ or $P$.</p>
+<figure style="text-align:center;margin:1rem 0;">
+<svg viewBox="0 0 398 250" style="width:100%;max-width:398px;display:block;margin:0 auto;" aria-label="P-T phase diagram">
+<style>
+.ptax{stroke:var(--text,#444);fill:none;stroke-width:1.5}
+.ptt{fill:var(--text,#444);font-family:Georgia,Times,serif}
+</style>
+<defs>
+  <marker id="pta1" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+    <polygon points="0,0 7,2.5 0,5" style="fill:var(--text,#444)"/>
+  </marker>
+</defs>
+<!-- Axes -->
+<line x1="58" y1="230" x2="385" y2="230" class="ptax" marker-end="url(#pta1)"/>
+<line x1="60" y1="234" x2="60" y2="12" class="ptax" marker-end="url(#pta1)"/>
+<text x="387" y="235" class="ptt" font-size="15" font-style="italic">T</text>
+<text x="44" y="20" class="ptt" font-size="15" font-style="italic">P</text>
+<!-- Melting curve: TP → top (nearly vertical, slight right lean) -->
+<path d="M 160,178 C 161,140 163,68 164,14" style="stroke:var(--text,#444);stroke-width:2.2;fill:none"/>
+<!-- Boiling curve: TP → CP -->
+<path d="M 160,178 C 202,160 270,112 310,88" style="stroke:var(--text,#444);stroke-width:2.2;fill:none"/>
+<!-- Sublimation curve: TP → lower left -->
+<path d="M 160,178 C 132,197 105,212 75,230" style="stroke:var(--text,#444);stroke-width:2.2;fill:none"/>
+<!-- Triple point -->
+<circle cx="160" cy="178" r="4.5" fill="#e63946"/>
+<text x="145" y="194" class="ptt" font-size="11" style="fill:#e63946">Triple</text>
+<text x="148" y="206" class="ptt" font-size="11" style="fill:#e63946">Point</text>
+<!-- Critical point -->
+<circle cx="310" cy="88" r="4.5" fill="#e63946"/>
+<text x="315" y="84" class="ptt" font-size="11" style="fill:#e63946">C.P.</text>
+<!-- Region labels -->
+<text x="98" y="95" class="ptt" font-size="14" font-weight="bold" font-style="italic" text-anchor="middle">SOLID</text>
+<text x="225" y="82" class="ptt" font-size="14" font-weight="bold" font-style="italic" text-anchor="middle">LIQUID</text>
+<text x="272" y="185" class="ptt" font-size="14" font-weight="bold" font-style="italic" text-anchor="middle">GAS</text>
+<!-- Curve labels -->
+<text x="86" y="160" class="ptt" font-size="10" transform="rotate(-58,86,160)" text-anchor="middle">Sublimation</text>
+<text x="152" y="88" class="ptt" font-size="10" transform="rotate(-85,152,88)" text-anchor="middle">Melting</text>
+<text x="235" y="130" class="ptt" font-size="10" transform="rotate(-20,235,130)" text-anchor="middle">Boiling</text>
+</svg>
+<figcaption style="font-size:.82rem;color:var(--text,#555);opacity:.7;margin-top:.3rem;">P–T phase diagram. All three curves meet at the triple point. The boiling curve terminates at the critical point C.P.</figcaption>
+</figure>
 </div>
 
 <h2>2. Ehrenfest Classification</h2>
@@ -74,6 +114,60 @@
 <tr><td>2nd order</td><td>Smooth inverted-parabola shape — continuous and smooth everywhere, no visible kink</td><td>No latent heat; continuous transition</td></tr>
 <tr><td>1st order</td><td>Tent / $\wedge$-shape — continuous but has a sharp <em>kink</em> at $T_r$; non-differentiable</td><td>Latent heat; coexistence at $T_r$</td></tr>
 </table>
+<figure style="text-align:center;margin:1rem 0;">
+<svg viewBox="0 0 500 195" style="width:100%;max-width:500px;display:block;margin:0 auto;" aria-label="g vs T for 1st and 2nd order transitions">
+<style>
+.gvax{stroke:var(--text,#444);fill:none;stroke-width:1.3}
+.gvt{fill:var(--text,#444);font-family:Georgia,Times,serif}
+.gvvl{stroke:var(--text,#444);stroke-width:1;stroke-dasharray:5,3;fill:none}
+</style>
+<defs>
+  <marker id="gva1" markerWidth="6" markerHeight="4" refX="5" refY="2" orient="auto">
+    <polygon points="0,0 6,2 0,4" style="fill:var(--text,#444)"/>
+  </marker>
+</defs>
+<!-- ── Left panel: 1st order ── -->
+<text x="128" y="14" class="gvt" font-size="13" text-anchor="middle" font-weight="bold">1st Order</text>
+<!-- axes -->
+<line x1="22" y1="168" x2="235" y2="168" class="gvax" marker-end="url(#gva1)"/>
+<line x1="24" y1="172" x2="24" y2="20" class="gvax" marker-end="url(#gva1)"/>
+<text x="238" y="172" class="gvt" font-size="13" font-style="italic">T</text>
+<text x="10" y="26" class="gvt" font-size="13" font-style="italic">g</text>
+<!-- Tr dashed line -->
+<line x1="128" y1="25" x2="128" y2="168" class="gvvl"/>
+<text x="128" y="180" class="gvt" font-size="11" text-anchor="middle" font-style="italic">T<tspan dy="3" font-size="9">r</tspan></text>
+<!-- Phase 1 (stable left, metastable right as dashed) — shallower slope -->
+<path d="M 28,58 C 68,68 105,80 128,88" stroke="#e63946" stroke-width="2.2" fill="none"/>
+<path d="M 128,88 C 155,96 192,107 225,115" stroke="#e63946" stroke-width="1.5" fill="none" stroke-dasharray="5,3"/>
+<!-- Phase 2 (metastable left as dashed, stable right) — steeper slope -->
+<path d="M 28,35 C 68,52 105,74 128,88" stroke="#2563eb" stroke-width="1.5" fill="none" stroke-dasharray="5,3"/>
+<path d="M 128,88 C 155,106 192,135 225,150" stroke="#2563eb" stroke-width="2.2" fill="none"/>
+<!-- Kink label -->
+<circle cx="128" cy="88" r="3.5" fill="#333" style="fill:var(--text,#444)"/>
+<text x="135" y="83" class="gvt" font-size="10" font-style="italic">kink (non-diff.)</text>
+<!-- Phase labels -->
+<text x="55" y="55" class="gvt" font-size="10" style="fill:#e63946">Phase 1</text>
+<text x="55" y="32" class="gvt" font-size="10" style="fill:#2563eb">Phase 2</text>
+<!-- ── Right panel: 2nd order ── -->
+<text x="373" y="14" class="gvt" font-size="13" text-anchor="middle" font-weight="bold">2nd Order</text>
+<!-- axes -->
+<line x1="265" y1="168" x2="480" y2="168" class="gvax" marker-end="url(#gva1)"/>
+<line x1="267" y1="172" x2="267" y2="20" class="gvax" marker-end="url(#gva1)"/>
+<text x="483" y="172" class="gvt" font-size="13" font-style="italic">T</text>
+<text x="253" y="26" class="gvt" font-size="13" font-style="italic">g</text>
+<!-- Tr dashed line -->
+<line x1="373" y1="25" x2="373" y2="168" class="gvvl"/>
+<text x="373" y="180" class="gvt" font-size="11" text-anchor="middle" font-style="italic">T<tspan dy="3" font-size="9">r</tspan></text>
+<!-- Single smooth curve — no kink -->
+<path d="M 272,55 C 315,67 355,78 373,86 S 450,118 478,130" stroke="#16a34a" stroke-width="2.2" fill="none"/>
+<!-- "Smooth" label at Tr -->
+<circle cx="373" cy="86" r="3.5" fill="#333" style="fill:var(--text,#444)"/>
+<text x="380" y="81" class="gvt" font-size="10" font-style="italic" style="fill:#16a34a">smooth (g' cts.)</text>
+<!-- g'' discontinuous label -->
+<text x="270" y="155" class="gvt" font-size="10">g″ has jump at T<tspan dy="3" font-size="8">r</tspan></text>
+</svg>
+<figcaption style="font-size:.82rem;color:var(--text,#555);opacity:.7;margin-top:.3rem;">Left: 1st order — $g$ has a kink at $T_r$ (two phases with different slopes meet); $g'$ is discontinuous. Right: 2nd order — $g$ and $g'$ are continuous; only $g''$ jumps.</figcaption>
+</figure>
 </div>
 
 <h2>3. Mathematical Aside — Kink vs Discontinuity</h2>

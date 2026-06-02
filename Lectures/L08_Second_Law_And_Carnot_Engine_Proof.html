@@ -106,12 +106,64 @@ All reversible heat engines operating between the same two temperatures have the
 
 <p>The Carnot engine is the ideal reversible engine consisting of four reversible steps on a PV diagram:</p>
 
-<p><em>[Diagram: PV graph with 4 points A, B, C, D connected by:
-- A→B: Reversible Isothermal Expansion at $T_1$ (gas absorbs $Q_1$ from hot source, expands along isotherm)
-- B→C: Reversible Adiabatic Expansion ($T_1 \to T_2$, no heat exchange)
-- C→D: Reversible Isothermal Compression at $T_2$ (gas rejects $Q_2$ to cold sink)
-- D→A: Reversible Adiabatic Compression ($T_2 \to T_1$, no heat exchange)
-Also shown: Source $T_1 \to Q_1 \to$ Heat Engine $\to W \to$, and $Q_2 \to$ Sink $T_2$. The area enclosed ABCDA = net work $W$ done.]</em></p>
+<figure style="text-align:center;margin:1.2rem 0;">
+<svg viewBox="0 0 555 295" style="width:100%;max-width:555px;display:block;margin:0 auto;" aria-label="Carnot cycle on PV diagram">
+<style>
+.cntx{fill:var(--text,#444);font-family:Georgia,Times,serif}
+.cnax{stroke:var(--text,#444);fill:none;stroke-width:1.5}
+</style>
+<defs>
+  <marker id="cnta" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+    <polygon points="0,0 7,2.5 0,5" style="fill:var(--text,#444)"/>
+  </marker>
+  <marker id="cntq1" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+    <polygon points="0,0 7,2.5 0,5" style="fill:#e63946"/>
+  </marker>
+  <marker id="cntq2" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+    <polygon points="0,0 7,2.5 0,5" style="fill:#2563eb"/>
+  </marker>
+</defs>
+<!-- Axes -->
+<line x1="62" y1="252" x2="515" y2="252" class="cnax" marker-end="url(#cnta)"/>
+<line x1="64" y1="256" x2="64" y2="15" class="cnax" marker-end="url(#cnta)"/>
+<text x="518" y="257" class="cntx" font-size="16" font-style="italic">V</text>
+<text x="48" y="24" class="cntx" font-size="16" font-style="italic">P</text>
+<!-- Shaded enclosed area -->
+<path d="M 130,55 C 182,57 252,105 292,124 C 318,141 365,174 388,192 C 340,202 248,216 188,228 C 163,213 135,122 130,55 Z" style="fill:#2563eb;opacity:.13"/>
+<!-- A→B: isothermal expansion at T₁ (red) -->
+<path d="M 130,55 C 182,57 252,105 292,124" stroke="#e63946" stroke-width="2.2" fill="none"/>
+<!-- B→C: adiabatic expansion (orange) -->
+<path d="M 292,124 C 318,141 365,174 388,192" stroke="#f97316" stroke-width="2.2" fill="none"/>
+<!-- C→D: isothermal compression at T₂ (blue) -->
+<path d="M 388,192 C 340,202 248,216 188,228" stroke="#2563eb" stroke-width="2.2" fill="none"/>
+<!-- D→A: adiabatic compression (purple) -->
+<path d="M 188,228 C 163,213 135,122 130,55" stroke="#7c3aed" stroke-width="2.2" fill="none"/>
+<!-- Direction arrows at curve midpoints -->
+<polygon points="209,82 219,87 210,92" style="fill:#e63946"/>
+<polygon points="336,157 346,163 338,169" style="fill:#f97316"/>
+<polygon points="293,210 283,215 292,220" style="fill:#2563eb"/>
+<polygon points="154,161 146,151 157,151" style="fill:#7c3aed"/>
+<!-- Point labels -->
+<text x="116" y="50" class="cntx" font-size="14" font-weight="bold">A</text>
+<text x="296" y="117" class="cntx" font-size="14" font-weight="bold">B</text>
+<text x="393" y="190" class="cntx" font-size="14" font-weight="bold">C</text>
+<text x="172" y="238" class="cntx" font-size="14" font-weight="bold">D</text>
+<!-- Process labels -->
+<text x="195" y="60" class="cntx" font-size="11" style="fill:#e63946">Isothermal T₁ (absorbs Q₁)</text>
+<text x="363" y="148" class="cntx" font-size="11" style="fill:#f97316">Adiabatic</text>
+<text x="245" y="248" class="cntx" font-size="11" style="fill:#2563eb">Isothermal T₂ (rejects Q₂)</text>
+<text x="65" y="162" class="cntx" font-size="11" style="fill:#7c3aed">Adiabatic</text>
+<!-- Q₁ arrow (heat into cycle from hot source, above A→B region) -->
+<line x1="212" y1="18" x2="212" y2="42" stroke="#e63946" stroke-width="1.5" marker-end="url(#cntq1)"/>
+<text x="218" y="14" class="cntx" font-size="12" font-style="italic" style="fill:#e63946">Q₁ in</text>
+<!-- Q₂ arrow (heat leaving cycle to cold sink, below C→D) -->
+<line x1="300" y1="228" x2="300" y2="248" stroke="#2563eb" stroke-width="1.5" marker-end="url(#cntq2)"/>
+<text x="306" y="268" class="cntx" font-size="12" font-style="italic" style="fill:#2563eb">Q₂ out</text>
+<!-- W label in enclosed area -->
+<text x="252" y="162" class="cntx" font-size="13" font-style="italic" text-anchor="middle">W = area</text>
+</svg>
+<figcaption style="font-size:.82rem;color:var(--text,#555);opacity:.7;margin-top:.3rem;">Carnot cycle ABCDA on a P–V diagram. A→B and C→D are isotherms; B→C and D→A are adiabats. Shaded area = net work $W = Q_1 - Q_2$.</figcaption>
+</figure>
 
 <div class="note">
 Since it is a cyclic process: $\Delta U = 0 \Rightarrow Q = W$ (net heat = net work)
